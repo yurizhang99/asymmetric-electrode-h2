@@ -16,9 +16,15 @@ const I18N = {
     k2_l: 'TOC Mineralization', k2_s: 'Conditioned real oilfield brine',
     k3_l: 'Net Electricity', k3_s: 'After H<sub>2</sub> credit (per kg TOC)',
     k4_l: 'Net Cost (RMB kg<sup>&minus;1</sup> TOC)', k4_s: 'Net profit under surplus RE (H<sub>2</sub> credit &gt; power)',
-    toc_h: 'Contents', toc_abs: 'Abstract', toc_sim: '1. Asymmetric Mechanism', toc_fig: '2. Main Figures (1–6)',
-    toc_mv: '3. Operating Window', toc_pilot: '4. 2 kW Pilot &amp; TEA', toc_si: '5. Supplementary (SI)', toc_meth: 'Methods &amp; Citation',
+    toc_h: 'Contents', toc_abs: 'Abstract', toc_story: 'Story Walkthrough', toc_sim: '1. Asymmetric Mechanism', toc_fig: '2. Main Figures (1–6)',
+    toc_mv: '3. Experimental Data &amp; Window', toc_pilot: '4. 2 kW Pilot &amp; TEA', toc_si: '5. Supplementary &amp; SEM', toc_meth: 'Methods &amp; Citation',
     abs_h: 'Abstract',
+    story_h: 'Guided Story: From Chloride Competition to 2 kW Pilot',
+    story_p: 'Scroll naturally through the four mechanistic milestones below (or click any step) — the figure on the left transitions automatically to match each stage of the discovery.',
+    pl_h: 'Interactive Experimental Data Explorer (Exact Table S8, Plotly.js)',
+    pl_p: 'Select any of the 7 experimental series below to inspect real triplicate-mean measurements (hover, box-zoom, toggle traces, or export CSV).',
+    sem_h: 'Before / After 60 h Electrolysis SEM Comparison (Drag Curtain)',
+    sem_p: 'Drag the vertical divider left or right to directly inspect electrode surface integrity before and after five 12 h cycles.',
     sim_h: '1. Geometric Transport–Ohmic Balance',
     sim_p: 'Retaining Cl<sup>&minus;</sup> in the anolyte preserves low ohmic resistance and drives indirect organic mineralization, while tuning macroscopic electrode asymmetry (S<sub>a/c</sub>) and 3D mesh architecture governs cathodic OCl<sup>&minus;</sup> accessibility. Click a regime preset below, drag any parameter, or scrub directly across the COMSOL trade-off plot (Figs. 4–5).',
     preset_lbl: 'Regime presets:',
@@ -60,9 +66,15 @@ const I18N = {
     k2_l: 'TOC 去除率', k2_s: '青海油田采出水实测',
     k3_l: '扣除产氢后净电耗', k3_s: '每 kg TOC 净耗电',
     k4_l: '净处理成本 (元/kg TOC)', k4_s: '绿电情景净盈利（产氢收益 &gt; 电费）',
-    toc_h: '目录', toc_abs: '摘要', toc_sim: '1. 非对称传质机理', toc_fig: '2. 主文图集 (1–6)',
-    toc_mv: '3. 操作窗口与电极雷达', toc_pilot: '4. 2 kW 中试与经济性', toc_si: '5. 补充材料 (SI)', toc_meth: '方法与引用',
+    toc_h: '目录', toc_abs: '摘要', toc_story: '故事线导读', toc_sim: '1. 非对称传质机理', toc_fig: '2. 主文图集 (1–6)',
+    toc_mv: '3. 真实实验图与操作窗口', toc_pilot: '4. 2 kW 中试与经济性', toc_si: '5. 补充材料与 SEM 对比', toc_meth: '方法与引用',
     abs_h: '摘要 (Abstract)',
+    story_h: '滚动叙事导读：从活性氯竞争到 2 kW 中试验证',
+    story_p: '顺着右侧四步研究主线自然向下滚动（或直接点击任意步骤），左侧主图将自动切换并对应每一阶段的核心发现。',
+    pl_h: '真实实验曲线交互浏览器（Table S8 原数据 · Plotly.js）',
+    pl_p: '切换全部 7 组实验条件，支持悬停读数、框选局部放大、开关单条曲线及一键导出 CSV 原始数据表。',
+    sem_h: '电解前后 60 h 电极 SEM 形貌对比滑帘（左右拖动）',
+    sem_p: '按住中间竖线左右拖动，直观对比 2205 不锈钢阴极与 Ti/Ti₄O₇ 阳极在 5 轮 12 h 循环前后的表面完整性。',
     sim_h: '1. 几何调控的传质—欧姆平衡',
     sim_p: '点击下方典型工况预设即可平滑过渡演示，或自由拖动滑块与右侧 COMSOL 权衡曲线，直观观察宏观面积比 (S<sub>a/c</sub>) 与 3D 网孔如何平衡 OCl<sup>&minus;</sup> 抑制与欧姆电阻（Figs. 4–5）。',
     preset_lbl: '工况预设（平滑动画切换）：',
@@ -207,6 +219,30 @@ function updateLoupeButtonText() {
     : `2.5× Magnifier: ${loupeEnabled ? 'On' : 'Off'}`;
 }
 
+const FIG_SI_LINKS = {
+  1: [{ id: 'Fig. S34', label: '2 kW Pilot Unit Photos (Fig. S34)', img: 'assets/si/figS34.png' }],
+  2: [
+    { id: 'Fig. S2', label: 'Counter-Electrode LSV (Fig. S2)', img: 'assets/si/figS2.png' },
+    { id: 'Fig. S5', label: '8-Metric Radar (Fig. S5)', img: 'assets/si/figS5.png' },
+    { id: 'Fig. S7', label: 'Ni₃O₂(OH)₄ Corrosion XRD (Fig. S7)', img: 'assets/si/figS7.png' },
+    { id: 'Fig. S9', label: 'Post-60 h SS Cathode SEM (Fig. S9)', img: 'assets/si/figS9.png' }
+  ],
+  3: [
+    { id: 'Fig. S20', label: 'PCA & Correlation Diagnostics (Fig. S20)', img: 'assets/si/figS20.png' },
+    { id: 'Fig. S21', label: 'Ridge CV Diagnostics (Fig. S21)', img: 'assets/si/figS21.png' }
+  ],
+  4: [{ id: 'Fig. S22', label: 'LC-MS Phenol Pathways (Fig. S22)', img: 'assets/si/figS22.png' }],
+  5: [
+    { id: 'Fig. S23', label: '3D COMSOL Geometries (Fig. S23)', img: 'assets/si/figS23.png' },
+    { id: 'Fig. S26', label: 'Cathodic OCl⁻ Normal Flux (Fig. S26)', img: 'assets/si/figS26.png' },
+    { id: 'Fig. S32', label: 'Mesh Gap OCl⁻ Map (Fig. S32)', img: 'assets/si/figS32.png' }
+  ],
+  6: [
+    { id: 'Fig. S34', label: 'Containerized 2 kW Pilot (Fig. S34)', img: 'assets/si/figS34.png' },
+    { id: 'Fig. S36', label: 'Salt-Boundary Perturbation (Fig. S36)', img: 'assets/si/figS36.png' }
+  ]
+};
+
 function renderFigure(figId) {
   activeFig = figId;
   const f = FIGURES[figId];
@@ -227,6 +263,25 @@ function renderFigure(figId) {
     pills.appendChild(btn);
   });
   selectPanel(0);
+
+  // Linked SI Evidence Hotspots
+  const bar = document.getElementById('si-links-bar');
+  bar.innerHTML = '';
+  const links = FIG_SI_LINKS[figId] || [];
+  if (links.length) {
+    const lbl = document.createElement('span');
+    lbl.className = 'panel-strip-lbl';
+    lbl.textContent = currentLang === 'zh' ? '关联补充证据：' : 'Linked SI Evidence:';
+    bar.appendChild(lbl);
+    links.forEach((lk) => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'si-link-chip';
+      chip.textContent = `${lk.label} ↗`;
+      chip.addEventListener('click', () => openLightboxWith(lk.img, lk.label));
+      bar.appendChild(chip);
+    });
+  }
 }
 
 function selectPanel(idx) {
@@ -1113,6 +1168,188 @@ function initScrollSpy() {
   sections.forEach((s) => observer.observe(s));
 }
 
+// --- 6. Scrollytelling, Exact Table S8 Plotly Explorer & SEM Curtain Slider ---
+const STORY_STEPS = [
+  { img: 'assets/figures/fig4.png', label: '<strong>Fig. 4</strong> · Salinity shifts oxidation from •OH (0.25 M) to mobile OCl⁻ (1.0 M NaCl), creating cathodic electron competition.' },
+  { img: 'assets/figures/fig5.png', label: '<strong>Fig. 5</strong> · 3D COMSOL resolves the geometric trade-off between OCl⁻ exclusion and catholyte ohmic loss, peaking near Sₐ/c ≈ 2.' },
+  { img: 'assets/si/figS32.png',    label: '<strong>Fig. S32</strong> · Open 10-mesh 2205 SS relieves edge current crowding while flushing H₂ bubbles without confined stagnant zones.' },
+  { img: 'assets/figures/fig6.png', label: '<strong>Fig. 6</strong> · 8 L, 2 kW pilot sustains 95.55% / 90.23% FE_HER and 95.70%–99.17% TOC removal over 100 h on real Qinghai oilfield brine.' }
+];
+
+function initScrollytelling() {
+  const steps = Array.from(document.querySelectorAll('#scrolly-steps .story-step'));
+  const imgEl = document.getElementById('scrolly-img');
+  const lblEl = document.getElementById('scrolly-label');
+  let activeStep = 0;
+
+  function setStep(idx) {
+    activeStep = idx;
+    const s = STORY_STEPS[idx];
+    steps.forEach((el, i) => el.classList.toggle('active', i === idx));
+    imgEl.style.opacity = '0.35';
+    setTimeout(() => {
+      imgEl.src = s.img;
+      lblEl.innerHTML = s.label;
+      imgEl.style.opacity = '1';
+    }, 110);
+  }
+
+  steps.forEach((el, idx) => el.addEventListener('click', () => setStep(idx)));
+  document.getElementById('scrolly-sticky').addEventListener('click', () => {
+    const s = STORY_STEPS[activeStep];
+    openLightboxWith(s.img, s.label.replace(/<[^>]+>/g, ''));
+  });
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) setStep(Number(entry.target.dataset.step));
+    });
+  }, { rootMargin: '-32% 0px -48% 0px' });
+  steps.forEach((el) => obs.observe(el));
+}
+
+// Verbatim Supplementary Table S8 Experimental Data (27 rows across 7 series)
+const TABLE_S8 = {
+  sac: {
+    xTitle: 'Anode-to-Cathode Area Ratio (Sₐ/c)',
+    x: ['0.75', '1.00', '1.50', '2.00', '3.00'],
+    v: [9.59, 10.07, 10.94, 11.31, 12.63],
+    eta: [67.81, 68.15, 73.09, 78.79, 76.67],
+    fe: [96.71, 96.64, 97.00, 98.02, 97.86],
+    ee: [15.52, 14.78, 13.69, 13.43, 11.98]
+  },
+  j: {
+    xTitle: 'Current Density (mA cm⁻²)',
+    x: ['30', '50', '70', '100'],
+    v: [10.13, 11.31, 13.86, 15.99],
+    eta: [71.29, 78.79, 82.35, 86.12],
+    fe: [98.79, 98.02, 96.98, 97.72],
+    ee: [15.48, 13.43, 10.70, 9.25]
+  },
+  ph: {
+    xTitle: 'Initial pH',
+    x: ['pH 3', 'pH ~6', 'pH 9', 'pH 11'],
+    v: [11.23, 11.31, 11.41, 11.99],
+    eta: [77.97, 78.79, 68.88, 68.63],
+    fe: [98.14, 98.02, 98.18, 98.16],
+    ee: [13.52, 13.43, 13.22, 12.59]
+  },
+  phenol: {
+    xTitle: 'Initial Phenol Concentration (mg L⁻¹)',
+    x: ['50', '100', '150', '200'],
+    v: [12.59, 11.31, 11.26, 11.19],
+    eta: [78.79, 67.99, 74.27, 76.34],
+    fe: [97.34, 98.02, 98.08, 98.95],
+    ee: [11.68, 13.43, 13.68, 14.09]
+  },
+  cl: {
+    xTitle: 'Initial Cl⁻ Concentration (mol L⁻¹)',
+    x: ['0.25', '0.50', '0.75', '1.00'],
+    v: [11.31, 8.73, 7.18, 6.55],
+    eta: [82.83, 78.79, 67.90, 64.39],
+    fe: [98.02, 97.02, 91.66, 90.51],
+    ee: [13.43, 17.11, 19.80, 21.48]
+  },
+  mesh: {
+    xTitle: '2205 SS Mesh Architecture (Sₐ/c = 2)',
+    x: ['4-Mesh', '10-Mesh', '20-Mesh'],
+    v: [10.67, 9.70, 9.54],
+    eta: [70.14, 72.03, 69.35],
+    fe: [97.46, 97.14, 96.83],
+    ee: [14.08, 15.46, 15.64]
+  },
+  temp: {
+    xTitle: 'Temperature (2.0 M Cl⁻, 800 mg L⁻¹ phenol)',
+    x: ['20 °C', '60 °C', '80 °C'],
+    v: [5.15, 4.01, 3.76],
+    eta: [79.56, 92.04, 94.58],
+    fe: [85.82, 84.40, 79.08],
+    ee: [36.85, 49.30, 51.04]
+  }
+};
+
+function renderPlotlyS8(seriesKey = 'sac') {
+  const el = document.getElementById('plotly-s8');
+  if (!el || typeof Plotly === 'undefined') return;
+  const s = TABLE_S8[seriesKey];
+  const traces = [
+    { x: s.x, y: s.fe, name: 'FE_HER (%)', type: 'scatter', mode: 'lines+markers', line: { color: '#0d766e', width: 2.2 }, marker: { size: 7 } },
+    { x: s.x, y: s.eta, name: 'η_TOC (%)', type: 'scatter', mode: 'lines+markers', line: { color: '#133c68', width: 2.2 }, marker: { size: 7, symbol: 'square' } },
+    { x: s.x, y: s.ee, name: 'EE_total (%)', type: 'scatter', mode: 'lines+markers', line: { color: '#78716c', width: 1.8, dash: 'dot' }, marker: { size: 6, symbol: 'diamond' } },
+    { x: s.x, y: s.v, name: 'Cell Voltage (V)', yaxis: 'y2', type: 'scatter', mode: 'lines+markers', line: { color: '#b8511a', width: 2.2, dash: 'dash' }, marker: { size: 7, symbol: 'triangle-up' } }
+  ];
+  const layout = {
+    font: { family: '"Times New Roman", Times, serif', size: 12.5, color: '#1a1918' },
+    paper_bgcolor: '#ffffff', plot_bgcolor: '#ffffff',
+    margin: { l: 56, r: 58, t: 22, b: 52 },
+    hovermode: 'x unified',
+    legend: { orientation: 'h', y: 1.14, x: 0 },
+    xaxis: { title: s.xTitle, showgrid: false, linecolor: '#a8a29e' },
+    yaxis: { title: 'Efficiency / Selectivity (%)', range: [0, 105], gridcolor: '#f4f2ee', linecolor: '#a8a29e' },
+    yaxis2: { title: 'Average Cell Voltage (V)', overlaying: 'y', side: 'right', range: [0, 18], showgrid: false, linecolor: '#b8511a', titlefont: { color: '#b8511a' }, tickfont: { color: '#b8511a' } }
+  };
+  Plotly.newPlot(el, traces, layout, { responsive: true, displaylogo: false, modeBarButtonsToRemove: ['lasso2d', 'select2d'] });
+}
+
+function downloadTableS8CSV() {
+  const rows = [['Series', 'Condition', 'Cell_Voltage_V', 'eta_TOC_pct', 'FE_HER_pct', 'EE_total_pct']];
+  Object.entries(TABLE_S8).forEach(([k, s]) => {
+    s.x.forEach((cond, i) => rows.push([k, cond, s.v[i], s.eta[i], s.fe[i], s.ee[i]]));
+  });
+  const csv = rows.map((r) => r.join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Table_S8_Experimental_Metrics.csv';
+  a.click();
+}
+
+function initCompareSlider() {
+  const stage = document.getElementById('compare-stage');
+  const overlay = document.getElementById('compare-overlay');
+  const divider = document.getElementById('compare-divider');
+  const handle = document.getElementById('compare-handle');
+  let dragging = false;
+
+  function setPct(pct) {
+    const p = Math.max(4, Math.min(96, pct));
+    overlay.style.width = `${p}%`;
+    divider.style.left = `${p}%`;
+    handle.style.left = `${p}%`;
+  }
+  function updateFromClientX(clientX) {
+    const rect = stage.getBoundingClientRect();
+    setPct(((clientX - rect.left) / rect.width) * 100);
+  }
+  stage.addEventListener('pointerdown', (e) => { dragging = true; stage.setPointerCapture(e.pointerId); updateFromClientX(e.clientX); });
+  stage.addEventListener('pointermove', (e) => { if (dragging) updateFromClientX(e.clientX); });
+  stage.addEventListener('pointerup', () => { dragging = false; });
+
+  const SEM_PAIRS = {
+    ss: {
+      before: 'assets/si/figS8.png', after: 'assets/si/figS9.png',
+      l: 'Before (Fresh · Fig. S8)', r: 'After 60 h (5 cycles · Fig. S9)',
+      note: '2205 duplex SS cathode remains corrosion-free and structurally intact after five consecutive 12 h cycles (60 h total, 1.0 M NaCl, 400 mg L⁻¹ phenol, 50 mA cm⁻²).'
+    },
+    anode: {
+      before: 'assets/si/figS10.png', after: 'assets/si/figS11.png',
+      l: 'Before (Fresh · Fig. S10)', r: 'After 60 h (5 cycles · Fig. S11)',
+      note: 'Ti/Ti₄O₇ anode exhibits only mild localized coating delamination above its conductive SnO₂-Sb interlayer after 60 h of continuous high-salinity cycling.'
+    }
+  };
+  document.querySelectorAll('#sem-pair-pills .seg-btn').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('#sem-pair-pills .seg-btn').forEach((x) => x.classList.remove('active'));
+    b.classList.add('active');
+    const p = SEM_PAIRS[b.dataset.sem];
+    document.getElementById('compare-before').src = p.before;
+    document.getElementById('compare-after').src = p.after;
+    document.getElementById('compare-tag-l').textContent = p.l;
+    document.getElementById('compare-tag-r').textContent = p.r;
+    document.getElementById('compare-note').textContent = p.note;
+    setPct(50);
+  }));
+}
+
 // --- Boot ---
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btn-en').addEventListener('click', () => applyLanguage('en'));
@@ -1212,8 +1449,15 @@ document.addEventListener('DOMContentLoaded', () => {
     catch { copyBtn.textContent = 'Copy'; }
   });
 
+  document.querySelectorAll('#plotly-var-pills .seg-btn').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('#plotly-var-pills .seg-btn').forEach((x) => x.classList.remove('active'));
+    b.classList.add('active'); renderPlotlyS8(b.dataset.series);
+  }));
+  document.getElementById('download-s8-csv').addEventListener('click', downloadTableS8CSV);
+
   renderFigure(1);
   updateLoupeButtonText();
+  initScrollytelling();
   updateSimulator();
   requestAnimationFrame(drawReactorFrame);
   updateOperatingWindow();
@@ -1222,5 +1466,8 @@ document.addEventListener('DOMContentLoaded', () => {
   updatePilotAndTEA();
   renderSIGrid('all');
   renderTableS10();
+  initCompareSlider();
   initScrollSpy();
+  if (typeof Plotly !== 'undefined') { renderPlotlyS8('sac'); }
+  else { window.addEventListener('load', () => renderPlotlyS8('sac')); }
 });

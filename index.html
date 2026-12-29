@@ -6,6 +6,7 @@
   <title>Asymmetric Electrode Strategy for Chloride-Rich Wastewater Electrolysis</title>
   <meta name="description" content="Interactive research companion for 'Asymmetric Electrode Strategy Enables Efficient Hydrogen Evolution and Organic Mineralization in Chloride-Rich Wastewater Electrolysis: Mechanistic Insights and Pilot-Scale Validation'." />
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
 </head>
 <body>
 
@@ -89,11 +90,12 @@
       <div class="toc-title" data-i18n="toc_h">Contents</div>
       <ul class="toc-list" id="toc-list">
         <li><a href="#abstract" class="active" data-i18n="toc_abs">Abstract</a></li>
+        <li><a href="#story" data-i18n="toc_story">Story Walkthrough</a></li>
         <li><a href="#mechanism" data-i18n="toc_sim">1. Asymmetric Mechanism</a></li>
         <li><a href="#figures" data-i18n="toc_fig">2. Main Figures (1–6)</a></li>
-        <li><a href="#operating-window" data-i18n="toc_mv">3. Operating Window</a></li>
+        <li><a href="#operating-window" data-i18n="toc_mv">3. Experimental Data &amp; Window</a></li>
         <li><a href="#pilot" data-i18n="toc_pilot">4. 2 kW Pilot &amp; TEA</a></li>
-        <li><a href="#supplementary" data-i18n="toc_si">5. Supplementary (SI)</a></li>
+        <li><a href="#supplementary" data-i18n="toc_si">5. Supplementary &amp; SEM</a></li>
         <li><a href="#methods" data-i18n="toc_meth">Methods &amp; Citation</a></li>
       </ul>
     </aside>
@@ -110,6 +112,42 @@
           <p>
             Here, we establish an electrochemical mass-transport balance in a spatially asymmetric divided Ti/Ti<sub>4</sub>O<sub>7</sub>|stainless-steel (SS) reactor, using macroscopic geometry to restrict cathodic OCl<sup>&minus;</sup> delivery while containing ohmic loss. Near an anode-to-cathode area ratio of 2 with a 10-mesh SS cathode, the cell achieves 94.59% total organic carbon (TOC) removal at 3.76 V in saline phenol wastewater (80 &deg;C). Scaled to an 8 L, 2 kW pilot unit treating conditioned Qinghai oilfield produced water over 100 h, it sustains 95.55% (10 mA cm<sup>&minus;2</sup>) and 90.23% (50 mA cm<sup>&minus;2</sup>) FE<sub>HER</sub> with 95.70%–99.17% TOC removal, cutting net electricity demand to 15.81 kWh kg<sup>&minus;1</sup> TOC and enabling net-negative-cost, low-carbon H<sub>2</sub> production under surplus renewable power.
           </p>
+        </div>
+      </section>
+
+      <!-- Scrollytelling Narrative Walkthrough -->
+      <section id="story" class="art-section">
+        <h2 data-i18n="story_h">Guided Story: From Chloride Competition to 2 kW Pilot</h2>
+        <p class="sec-lead" data-i18n="story_p">Scroll naturally through the four mechanistic milestones below (or click any step) — the figure on the left transitions automatically to match each stage of the discovery.</p>
+
+        <div class="scrolly-grid">
+          <div class="scrolly-sticky" id="scrolly-sticky" title="Click to view full resolution">
+            <img id="scrolly-img" src="assets/figures/fig4.png" alt="Story stage visual" />
+            <div class="scrolly-fig-label" id="scrolly-label"><strong>Fig. 4</strong> · Salinity shifts oxidation from &bull;OH (0.25 M) to mobile OCl<sup>&minus;</sup> (1.0 M NaCl).</div>
+          </div>
+
+          <div class="scrolly-steps" id="scrolly-steps">
+            <div class="story-step active" data-step="0">
+              <div class="story-step-kicker">Step 01 · The Chloride Dilemma</div>
+              <h3>Why high salinity cuts voltage yet erodes H<sub>2</sub> selectivity</h3>
+              <p>At 0.25 M NaCl, DMPO EPR shows classic &bull;OH oxidation. Raising salinity to 1.0 M NaCl slashes cell voltage via higher conductivity, but expands the aqueous OCl<sup>&minus;</sup> pool — which recirculates to the cathode and steals electrons from HER.</p>
+            </div>
+            <div class="story-step" data-step="1">
+              <div class="story-step-kicker">Step 02 · Macroscopic Asymmetry (S<sub>a/c</sub> &approx; 2)</div>
+              <h3>Restricting OCl<sup>&minus;</sup> delivery without fragile Cl<sup>&minus;</sup>-blocking membranes</h3>
+              <p>3D COMSOL Multiphysics resolves the geometric trade-off: shrinking the cathode relative to the anode (S<sub>a/c</sub> = 0.75 &rarr; 3.0) localizes the near-cathode OCl<sup>&minus;</sup> depletion zone (preserving 94%–97% FE<sub>HER</sub>), while excessive asymmetry crowds edge fields (63.5 &rarr; 148 V m<sup>&minus;1</sup>) and inflates catholyte resistance (0.11 &rarr; 0.26 &Omega;). The crossover defines S<sub>a/c</sub> &approx; 2.</p>
+            </div>
+            <div class="story-step" data-step="2">
+              <div class="story-step-kicker">Step 03 · 3D Flow-Engineered 10-Mesh Cathode</div>
+              <h3>Relieving edge crowding while flushing H<sub>2</sub> bubbles cleanly</h3>
+              <p>Replacing a solid plate with an open 10-mesh 2205 SS cathode lowers total solution resistance (0.274 &rarr; 0.261 &Omega;) and enhances convective bubble detachment without creating the confined stagnant near-wire reaction zones seen in finer 20-mesh lattices.</p>
+            </div>
+            <div class="story-step" data-step="3">
+              <div class="story-step-kicker">Step 04 · 100 h, 2 kW Real Oilfield Brine Pilot</div>
+              <h3>Net-negative-cost H<sub>2</sub> recovery from real produced water</h3>
+              <p>Scaled to an 8 L, 2 kW unit treating conditioned Qinghai oilfield produced water (~153 g L<sup>&minus;1</sup> Cl<sup>&minus;</sup>, 2,000 mg L<sup>&minus;1</sup> TOC) at 80 &deg;C, the stack sustains 95.55% / 90.23% FE<sub>HER</sub> and 95.70%–99.17% TOC removal, cutting net electricity demand to 15.81 kWh kg<sup>&minus;1</sup> TOC.</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -244,6 +282,8 @@
           <div class="panel-readout">
             <strong id="panel-title"></strong> — <span id="panel-desc"></span>
           </div>
+
+          <div class="si-links-bar" id="si-links-bar"></div>
         </div>
       </section>
 
@@ -253,6 +293,28 @@
         <p class="sec-lead" data-i18n="mv_p">
           Principal component analysis across 69 run-level records captures 93.49% of total variance (PC1 = 73.29%, PC2 = 20.19%). Drag directly on the 2D contour surface, click Ridge drivers to animate their effect, or compare all four stable electrode pairs on the interactive radar chart (Figs. 2–3, Table S7).
         </p>
+
+        <!-- Real Plotly.js Experimental Data Explorer (100% Exact Table S8 Data + CSV Export) -->
+        <div class="interactive-plate">
+          <div class="plotly-toolbar-row">
+            <div>
+              <div class="sub-h" data-i18n="pl_h">Interactive Experimental Data Explorer (Exact Table S8, Plotly.js)</div>
+              <div class="sub-p" style="margin-bottom: 0;" data-i18n="pl_p">Select any of the 7 experimental series below to inspect real triplicate-mean measurements (hover, box-zoom, toggle traces, or export CSV).</div>
+            </div>
+            <button class="seg-btn" id="download-s8-csv" type="button">Download Table S8 (.csv)</button>
+          </div>
+          <div class="seg" id="plotly-var-pills" style="margin-bottom: 1rem;">
+            <button class="seg-btn active" data-series="sac" type="button">S<sub>a/c</sub></button>
+            <button class="seg-btn" data-series="j" type="button">Current density</button>
+            <button class="seg-btn" data-series="ph" type="button">Initial pH</button>
+            <button class="seg-btn" data-series="phenol" type="button">Phenol</button>
+            <button class="seg-btn" data-series="cl" type="button">Cl<sup>&minus;</sup></button>
+            <button class="seg-btn" data-series="mesh" type="button">SS Mesh</button>
+            <button class="seg-btn" data-series="temp" type="button">Temperature</button>
+          </div>
+          <div id="plotly-s8" class="plotly-box"></div>
+          <p class="footnote">100% verbatim triplicate means from Supplementary Table S8 (27 experimental rows across 7 operating/structural variables; zero interpolation).</p>
+        </div>
 
         <!-- Interactive 2D Contour Surface Plate -->
         <div class="interactive-plate">
@@ -428,10 +490,36 @@
 
       <!-- Section 5: Supplementary Information -->
       <section id="supplementary" class="art-section">
-        <h2 data-i18n="si_h">5. Selected Supplementary Information</h2>
+        <h2 data-i18n="si_h">5. Selected Supplementary Information &amp; SEM Comparison</h2>
         <p class="sec-lead" data-i18n="si_p">
-          Curated supporting figures (Figs. S1–S37) and sortable quantitative tables (Tables S7, S9, S10) from the Electronic Supplementary Information. Click any figure for fullscreen inspection.
+          Drag the curtain slider below to compare real electrode SEM/EDS morphology before and after 60 h of cycling, browse curated SI figures (Figs. S1–S37), and inspect sortable quantitative tables (Tables S7, S9, S10).
         </p>
+
+        <!-- Before / After SEM Curtain Comparison Slider -->
+        <div class="interactive-plate" style="margin-bottom: 2rem;">
+          <div class="plotly-toolbar-row" style="margin-bottom: 0.75rem;">
+            <div>
+              <div class="sub-h" data-i18n="sem_h">Before / After 60 h Electrolysis SEM Comparison (Drag Curtain)</div>
+              <div class="sub-p" style="margin-bottom: 0;" data-i18n="sem_p">Drag the vertical divider left or right to directly inspect electrode surface integrity before and after five 12 h cycles.</div>
+            </div>
+            <div class="seg" id="sem-pair-pills" style="margin-top: 0;">
+              <button class="seg-btn active" data-sem="ss" type="button">2205 SS Cathode (S8 &harr; S9)</button>
+              <button class="seg-btn" data-sem="anode" type="button">Ti/Ti<sub>4</sub>O<sub>7</sub> Anode (S10 &harr; S11)</button>
+            </div>
+          </div>
+
+          <div class="compare-stage" id="compare-stage">
+            <img class="compare-base" id="compare-after" src="assets/si/figS9.png" alt="After 60 h electrolysis SEM" />
+            <div class="compare-overlay" id="compare-overlay">
+              <img id="compare-before" src="assets/si/figS8.png" alt="Before electrolysis SEM" />
+            </div>
+            <div class="compare-divider" id="compare-divider"></div>
+            <div class="compare-handle" id="compare-handle">&harr;</div>
+            <span class="compare-tag left" id="compare-tag-l">Before (Fresh · Fig. S8)</span>
+            <span class="compare-tag right" id="compare-tag-r">After 60 h (5 cycles · Fig. S9)</span>
+          </div>
+          <p class="footnote" id="compare-note">2205 duplex SS cathode remains corrosion-free and structurally intact after five consecutive 12 h cycles (60 h total, 1.0 M NaCl, 400 mg L<sup>&minus;1</sup> phenol, 50 mA cm<sup>&minus;2</sup>).</p>
+        </div>
 
         <div class="seg" id="si-filter-pills">
           <button class="seg-btn active" data-cat="all" type="button">All (12)</button>
