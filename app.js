@@ -453,18 +453,17 @@ function drawReactorFrame() {
     ctx.restore();
   }
 
-  // OCl- particles (amber dots migrating in catholyte; restricted at higher S_a/c)
+  // OCl- particles (amber dots in bottom-to-top convective flow 15 mL min-1; restricted near cathode at higher S_a/c)
   const activeOcl = nacl === 'low' ? 4 : Math.round(7 + (3.2 - sac) * 5.5);
   const stopX = cathX - (sac >= 1.9 ? 38 + (sac - 1.9) * 26 : 6);
   for (let i = 0; i < Math.min(oclParticles.length, activeOcl); i++) {
     const p = oclParticles[i];
     if (simState.running) {
-      p.x += p.vx * (0.55 + j / 100);
-      p.y += p.vy;
-      if (p.y < 52 || p.y > 214) p.vy *= -1;
-      if (p.x > stopX) {
-        p.x = 286 + Math.random() * 14;
-        p.y = 54 + Math.random() * 156;
+      p.x += p.vx * (0.45 + j / 120);
+      p.y -= 0.22; // Bottom-to-top convective recirculation (inlet bottom -> outlet top)
+      if (p.y < 52 || p.x > stopX) {
+        p.x = 286 + Math.random() * 60;
+        p.y = 195 + Math.random() * 20;
       }
     }
     const alpha = Math.max(0.22, 1 - (p.x - 284) / (cathX - 280));
@@ -556,8 +555,8 @@ function drawReactorFrame() {
   ctx.fillText('Nafion 117 membrane (10 mm gap) · Qualitative schematic (COMSOL trends)', 280, 256);
 
   ctx.fillStyle = '#4b5563';
-  ctx.fillText('Anolyte (oxidation)', 180, 228);
-  ctx.fillText('Catholyte (OCl⁻ ● · H₂ ○)', 364, 228);
+  ctx.fillText('Anolyte ↑ (15 mL/min)', 180, 228);
+  ctx.fillText('Catholyte ↑ (OCl⁻ ● · H₂ ○)', 364, 228);
 
   requestAnimationFrame(drawReactorFrame);
 }
@@ -585,16 +584,19 @@ function initTradeoffScrub() {
 const owState = { cl: 2.0, ph: 800, t: 80, j: 50 };
 
 function evalOperatingModel(cl, ph, temp, j) {
-  // Anchored to Fig. 3c & 3d standardized ridge weights (Cl +0.67, Cl*Ph +0.40, Ph*T +0.23, T +0.22, j*Cl -0.17)
+  // Anchored to Fig. 3c-d & SI experimental anchors:
+  // - 0.25 M Cl-, 100 mg/L phenol, 20 °C, 50 mA cm-2 -> 10.07 V, ~79% TOC (S_a/c=2)
+  // - 2.00 M Cl-, 800 mg/L phenol, 20 °C, 50 mA cm-2 -> 5.15 V, 79.56% TOC
+  // - 2.00 M Cl-, 800 mg/L phenol, 80 °C, 50 mA cm-2 -> 3.76 V, 94.59% TOC
+  // Note: Higher phenol raises MCE & PC1, while lowering fractional η_TOC at fixed Cl-/T (Fig. S15).
   const nCl = (cl - 0.25) / 1.75;
   const nPh = (ph - 50) / 750;
   const nT = (temp - 20) / 60;
   const nJ = (j - 30) / 70;
 
   const pc1 = -0.65 + 2.75 * nCl + 1.55 * nCl * nPh + 0.95 * nPh * nT + 0.92 * nT + 0.45 * nPh - 0.38 * nJ * nCl;
-  // Voltage anchored: 0.25M/100mg/20C/50mA -> ~10.07V; 2.0M/800mg/80C/50mA -> 3.76V
-  const volt = Math.max(3.1, 10.15 - 3.65 * Math.pow(nCl, 0.72) - 2.35 * nT - 0.35 * nPh + 1.45 * (nJ - 0.285));
-  const toc = Math.max(58, Math.min(99.2, 68.2 + 12.5 * nCl + 9.2 * nT + 4.8 * nPh + 2.4 * nJ));
+  const volt = Math.max(3.10, 10.07 - 4.92 * Math.pow(nCl, 0.58) - 1.39 * nT + 1.40 * (nJ - 0.2857));
+  const toc = Math.max(58, Math.min(99.2, 79.2 + 5.8 * nCl - 5.4 * nPh + 15.0 * nT + 2.6 * (nJ - 0.2857)));
   return { pc1, volt, toc };
 }
 
@@ -780,20 +782,26 @@ const S10_ROWS = [
   { src: 'This work (Ti/Ti₄O₇|SS)', ww: 'Conditioned oilfield brine', proc: 'Asymmetric H₂-coupled', j: 50, ec: 24.32, cost: 15.08, co2: 10.38, ecTxt: '24.32*', costTxt: '15.08*', co2Txt: '10.38*', ours: true }
 ];
 
+// Exact SI accounting parameters (Supplementary Methods):
+// Grid: C_g = 0.50 RMB/kWh, C_GH = 10 RMB/kg H2, EF_g = 0.5366 kg CO2/kWh, EF_EH = 30 kg CO2/kg H2
+// Surplus RE: C_RE = 0.00 RMB/kWh, C_EH = 20 RMB/kg H2, EF_RE = 0.008 kg CO2/kWh, EF_REH = 0.4 kg CO2/kg H2
+// Reproduces exact Main Fig. 6 & Text values:
+// 10 mA cm-2: Net EC 15.81 kWh/kg, Grid 10.47 RMB / 6.13 kg CO2, RE -5.30 RMB / 0.10 kg CO2
+// 50 mA cm-2: Net EC 24.32 kWh/kg, Grid 15.08 RMB / 10.38 kg CO2, RE -6.03 RMB / 0.17 kg CO2
 const PILOT = {
-  '10': { volt: '3.5–3.6 V', fe: '95.55%', toc: '95.70%', ee: '84.64%', ec: 15.81, grossKwh: 26.8, h2KgPerKgToc: 0.266 },
-  '50': { volt: '4.6–4.7 V', fe: '90.23%', toc: '99.17%', ee: '65.33%', ec: 24.32, grossKwh: 38.6, h2KgPerKgToc: 0.330 }
+  '10': { volt: '3.5–3.6 V', fe: '95.55%', toc: '95.70%', ee: '84.64%', ec: 15.81, grossKwh: 26.24, h2KgPerKgToc: 0.2650 },
+  '50': { volt: '4.6–4.7 V', fe: '90.23%', toc: '99.17%', ee: '65.33%', ec: 24.32, grossKwh: 36.19, h2KgPerKgToc: 0.3015 }
 };
 
-const pilotState = { j: '10', power: 're', ep: 0.10, h2p: 30, cf: 0.01 };
+const pilotState = { j: '10', power: 're', ep: 0.00, h2p: 20, cf: 0.008 };
 let benchHitPoints = [];
 
 function updatePilotAndTEA() {
   const d = PILOT[pilotState.j];
-  // Net cost = grossKwh * ep - h2Kg * h2p (calibrated to -5.30 @ 0.10/30 for 10mA and -6.03 @ 0.10/30 for 50mA)
+  const h2CarbonOffset = pilotState.power === 're' ? 0.4 : 30.0;
   const netCost = d.grossKwh * pilotState.ep - d.h2KgPerKgToc * pilotState.h2p;
   const breakEven = (d.h2KgPerKgToc * pilotState.h2p) / d.grossKwh;
-  const carbon = d.ec * pilotState.cf;
+  const carbon = Math.max(0, d.grossKwh * pilotState.cf - d.h2KgPerKgToc * h2CarbonOffset);
 
   document.getElementById('tea-volt').textContent = d.volt;
   document.getElementById('tea-fe').textContent = d.fe;
@@ -805,7 +813,7 @@ function updatePilotAndTEA() {
 
   document.getElementById('tea-ep-val').innerHTML = `${pilotState.ep.toFixed(2)} RMB kWh<sup>&minus;1</sup>`;
   document.getElementById('tea-h2p-val').innerHTML = `${pilotState.h2p} RMB kg<sup>&minus;1</sup> H<sub>2</sub>`;
-  document.getElementById('tea-cf-val').innerHTML = `${pilotState.cf.toFixed(2)} kg CO<sub>2</sub> kWh<sup>&minus;1</sup>`;
+  document.getElementById('tea-cf-val').innerHTML = `${pilotState.cf.toFixed(3)} kg CO<sub>2</sub> kWh<sup>&minus;1</sup>`;
   document.getElementById('tea-calc-cost').innerHTML = `${netCost < 0 ? '&minus;' : ''}${Math.abs(netCost).toFixed(2)} RMB kg<sup>&minus;1</sup>`;
   document.getElementById('tea-breakeven').innerHTML = `${breakEven.toFixed(2)} RMB kWh<sup>&minus;1</sup>`;
 
@@ -1071,11 +1079,12 @@ document.addEventListener('DOMContentLoaded', () => {
     b.classList.add('active');
     pilotState.power = b.dataset.power;
     if (b.dataset.power === 're') {
-      pilotState.ep = 0.10; pilotState.cf = 0.01;
+      pilotState.ep = 0.00; pilotState.h2p = 20; pilotState.cf = 0.008;
     } else {
-      pilotState.ep = 0.65; pilotState.cf = 0.39;
+      pilotState.ep = 0.50; pilotState.h2p = 10; pilotState.cf = 0.5366;
     }
     document.getElementById('tea-ep').value = pilotState.ep;
+    document.getElementById('tea-h2p').value = pilotState.h2p;
     document.getElementById('tea-cf').value = pilotState.cf;
     updatePilotAndTEA();
   }));
