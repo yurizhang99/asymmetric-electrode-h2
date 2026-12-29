@@ -1,130 +1,94 @@
 /* ==========================================================================
-   Interactive Scientific Companion — Asymmetric Electrode Strategy (2026)
-   Zero-dependency Distill-style interactive instruments + editorial minimalism
+   Distill-Style Interactive Scientific Companion — Asymmetric Electrolysis
+   HiDPI Canvas rendering, contour isolines, scroll-spy TOC, exact SI TEA math
    ========================================================================== */
 
 const I18N = {
   en: {
-    nav_figures: 'Figures',
-    nav_simulator: 'Mechanism',
-    nav_multivariate: 'Data &amp; Statistics',
-    nav_pilot: 'Pilot &amp; TEA',
-    nav_si: 'Supplementary',
-    nav_methods: 'Methods &amp; Cite',
-    meta_top: 'Interactive Research Companion · Manuscript &amp; Figure Explorer',
-    paper_note: 'Companion site for interactive figure inspection and mechanistic verification',
-    btn_figures: 'Figures 1–6',
-    btn_sim: 'S<sub>a/c</sub> Interactive Model',
-    btn_pilot: '2 kW Pilot &amp; TEA',
-    btn_si: 'Supplementary (SI)',
-    btn_cite: 'BibTeX',
-    abstract_h: 'Abstract',
-    k1_l: 'Pilot FE<sub>HER</sub>',
-    k1_s: '10 &amp; 50 mA cm<sup>&minus;2</sup> (100 h)',
-    k2_l: 'TOC Removal',
-    k2_s: 'Conditioned oilfield brine',
-    k3_l: 'Net Electricity',
-    k3_s: 'After H<sub>2</sub> credit (per kg TOC)',
-    k4_l: 'Net Cost (RMB kg<sup>&minus;1</sup> TOC)',
-    k4_s: 'Net profit under surplus RE (H<sub>2</sub> credit &gt; power)',
-    fig_h: 'Main Figures',
-    fig_p: 'Inspect Figures 1–6 at full resolution. Enable the 2.5&times; optical magnifier for fine axis inspection, click for fullscreen zoom, or select individual panels below.',
-    btn_full: 'Fullscreen',
-    zoom_lbl: 'Click to zoom',
-    panel_lbl: 'Panels:',
-    sim_h: 'Interactive Transport–Ohmic Trade-off (Figs. 4–5)',
-    sim_p: 'Adjust area ratio (S<sub>a/c</sub>), current density (j), 2205 SS cathode geometry, and salinity—or drag directly on the trade-off curve—to observe real-time OCl<sup>&minus;</sup> crossover suppression vs. catholyte ohmic loss.',
-    c_sac: 'Area ratio (S<sub>a/c</sub>)',
-    c_j: 'Current density (j)',
-    c_mesh: 'Cathode geometry',
-    c_nacl: 'Salinity regime',
-    m_fe: 'Simulated FE<sub>HER</sub>',
-    m_rohm: 'Total resistance R<sub>ohm,total</sub>',
-    m_rcath: 'Catholyte resistance R<sub>catholyte</sub>',
-    m_efield: 'Peak electric field |E|',
-    mv_h: 'Operating Window Explorer &amp; Multivariate Decomposition',
-    mv_p: 'Interactively explore the 2D PC1 response surface (Fig. 3c), inspect standardized Ridge regression drivers (&alpha; = 2.69, R&sup2; = 0.9942 across 69 runs; Fig. 3d), and compare electrode pairs (Fig. 2).',
+    nav_sim: 'Mechanism', nav_fig: 'Figures', nav_mv: 'Operating Window',
+    nav_pilot: 'Pilot &amp; TEA', nav_si: 'Supplementary', nav_meth: 'Methods',
+    kicker: 'Interactive Research Companion',
+    hero_lead: 'Mechanistic insights and 100 h, 2 kW pilot-scale validation showing how macroscopic anode-to-cathode asymmetry (S<sub>a/c</sub> &approx; 2) and 3D stainless-steel mesh cathodes decouple anodic organic mineralization from cathodic OCl<sup>&minus;</sup> competition in real saline brines.',
+    by_authors: 'Authors', by_scope: 'System &amp; Validation', by_nav: 'Quick Access',
+    ql_sim: 'Interactive Model', ql_fig: 'Figures 1–6', ql_si: 'SI Figures &amp; Tables', ql_bib: 'BibTeX',
+    k1_l: 'Pilot FE<sub>HER</sub>', k1_s: '10 &amp; 50 mA cm<sup>&minus;2</sup> across 100 h',
+    k2_l: 'TOC Mineralization', k2_s: 'Conditioned real oilfield brine',
+    k3_l: 'Net Electricity', k3_s: 'After H<sub>2</sub> credit (per kg TOC)',
+    k4_l: 'Net Cost (RMB kg<sup>&minus;1</sup> TOC)', k4_s: 'Net profit under surplus RE (H<sub>2</sub> credit &gt; power)',
+    toc_h: 'Contents', toc_abs: 'Abstract', toc_sim: '1. Asymmetric Mechanism', toc_fig: '2. Main Figures (1–6)',
+    toc_mv: '3. Operating Window', toc_pilot: '4. 2 kW Pilot &amp; TEA', toc_si: '5. Supplementary (SI)', toc_meth: 'Methods &amp; Citation',
+    abs_h: 'Abstract',
+    sim_h: '1. Geometric Transport–Ohmic Balance',
+    sim_p: 'Retaining Cl<sup>&minus;</sup> in the anolyte preserves low ohmic resistance and drives indirect organic mineralization, while tuning macroscopic electrode asymmetry (S<sub>a/c</sub>) and 3D mesh architecture governs cathodic OCl<sup>&minus;</sup> accessibility. Vary the parameters below—or drag directly across the trade-off curve—to explore the underlying physical balance (Figs. 4–5).',
+    c_sac: 'Area ratio (S<sub>a/c</sub>)', c_j: 'Current density (j)', c_mesh: 'Cathode geometry', c_nacl: 'Salinity regime',
+    m_fe: 'Simulated FE<sub>HER</sub>', m_rohm: 'Total resistance R<sub>ohm,total</sub>', m_rcath: 'Catholyte resistance R<sub>catholyte</sub>', m_efield: 'Peak electric field |E|',
+    fig_h: '2. Main Manuscript Figures',
+    fig_p: 'Inspect Figures 1–6 at full resolution. Toggle the 2.5&times; optical magnifier to read fine axis scales and spectra inline, click any figure for fullscreen zoom, or select individual panels below.',
+    btn_full: 'Fullscreen', panel_lbl: 'Panel breakdown:',
+    mv_h: '3. Operating Window &amp; Multivariate Decomposition',
+    mv_p: 'Principal component analysis across 69 run-level records (23 conditions in triplicate) captures 93.49% of total variance, separating an efficiency–selectivity axis (PC1 = 73.29%) from throughput–kinetics (PC2 = 20.19%). Explore the 2D response surface and Ridge regression drivers below (Figs. 2–3).',
     surf_h: 'Interactive PC1 Response Surface (Cl<sup>&minus;</sup> &times; Phenol, Fig. 3c)',
-    surf_p: 'Click or drag directly on the contour map—or adjust the sliders—to inspect how salinity, organic load, and temperature shift cell voltage and efficiency.',
-    ridge_h: 'Standardized Ridge Regression Coefficients (Fig. 3d)',
-    ridge_p: 'Click any term to view its physical interpretation (PC1 = 73.29%, PC2 = 20.19%).',
+    surf_p: 'Click or drag directly on the contour map to probe salinity and organic loading.',
+    ridge_h: 'Standardized Ridge Regression Drivers (Fig. 3d)',
+    ridge_p: '&alpha; = 2.69, in-sample R&sup2; = 0.9942. Click any predictor or interaction to inspect its role.',
     pair_h: 'Stable Electrode Pairs (120 min, Fig. 2c–d)',
-    pair_p: 'Ti/Ti<sub>4</sub>O<sub>7</sub>|2205 SS sustains &gt;95% FE<sub>HER</sub> across 60 h (5 &times; 12 h cycles).',
+    pair_p: 'Ti/Ti<sub>4</sub>O<sub>7</sub>|2205 SS sustains &gt;95% FE<sub>HER</sub> across five 12 h cycles (60 h).',
     shift_h: 'Salinity-Driven Oxidant Shift (Fig. 4)',
-    pilot_h: 'Pilot-Scale Validation (8 L, 2 kW, 100 h) &amp; Scenario Analysis',
-    pilot_p: 'Conditioned Qinghai oilfield produced water treated at 80 &deg;C with Ti/Ti<sub>4</sub>O<sub>7</sub>|10-mesh SS (S<sub>a/c</sub> = 2.0). Evaluated within an electrolysis-only system boundary (Fig. 6).',
-    scen_j: 'Current density:',
-    scen_p: 'Electricity source:',
+    pilot_h: '4. 8 L / 2 kW Pilot Validation &amp; Economic Sensitivity',
+    pilot_p: 'Validated over 100 h of repeated-batch electrolysis on conditioned Qinghai oilfield produced water (80 &deg;C, S<sub>a/c</sub> = 2.0, 10-mesh SS) within an electrolysis-only accounting boundary (Fig. 6).',
+    scen_j: 'Current density:', scen_p: 'Scenario preset:',
     bench_h: 'Interactive Literature Benchmark (Fig. 6f, Table S10)',
-    bench_p: 'Hover any point to inspect literature citation, wastewater matrix, electricity demand, and cost. Our pilot points update live with the sensitivity sliders.',
-    tea_sens_h: 'Techno-Economic Sensitivity Calculator',
-    tea_sens_p: 'Adjust electricity price, H<sub>2</sub> credit, and grid carbon factor to test break-even conditions.',
-    si_h: 'Selected Supplementary Information',
-    si_p: 'Key supporting figures and tables from the Electronic Supplementary Information (Figs. S1–S37, Tables S1–S10).',
+    bench_p: 'Hover any marker for citation, wastewater matrix, electricity demand, and cost.',
+    tea_sens_h: 'Sensitivity Calculator (SI Equations)',
+    tea_sens_p: 'Test electricity price, H<sub>2</sub> credit, and emission factor to find the net-negative-cost threshold.',
+    si_h: '5. Selected Supplementary Information',
+    si_p: 'Curated supporting figures (Figs. S1–S37) and sortable quantitative tables (Tables S7, S9, S10) from the Electronic Supplementary Information. Click any figure for fullscreen inspection.',
     si_tbl_title: 'Key Supplementary Data Tables',
-    si_tbl_desc: 'Full quantitative data extracted directly from the Electronic Supplementary Information.',
-    si_tables_h: 'Index of Supplementary Tables (Tables S1–S10)',
+    si_tbl_desc: 'Switch tabs to inspect Tables S7, S9, and S10 (click numeric headers in Table S10 to sort).',
+    si_tables_h: 'Complete Index of Supplementary Tables (Tables S1–S10)',
     meth_h: 'Methods &amp; Citation'
   },
   zh: {
-    nav_figures: '论文主图',
-    nav_simulator: '机理模拟',
-    nav_multivariate: '操作窗口与统计',
-    nav_pilot: '中试与经济性',
-    nav_si: '补充材料 (SI)',
-    nav_methods: '方法与引用',
-    meta_top: '论文交互式伴随网页 · 图解与机理核查',
-    paper_note: '面向审稿人与读者的交互式文献及高清图解指南',
-    btn_figures: '查看主图 1–6',
-    btn_sim: 'S<sub>a/c</sub> 动态模拟',
-    btn_pilot: '2 kW 中试与经济性',
-    btn_si: '补充材料 (SI)',
-    btn_cite: '引用 BibTeX',
-    abstract_h: '摘要 (Abstract)',
-    k1_l: '中试平均 FE<sub>HER</sub>',
-    k1_s: '10 / 50 mA cm<sup>&minus;2</sup>（连续 100 h）',
-    k2_l: 'TOC 去除率',
-    k2_s: '青海油田采出水实测',
-    k3_l: '扣除产氢后净电耗',
-    k3_s: '每 kg TOC 净耗电',
-    k4_l: '净处理成本 (元/kg TOC)',
-    k4_s: '绿电情景净盈利（产氢收益 &gt; 电费）',
-    fig_h: '论文主图 (Figures 1–6)',
-    fig_p: '开启 2.5&times; 光学放大镜可悬停细查坐标轴与谱峰细节，点击图片全屏缩放，下方切换各分图解读。',
-    btn_full: '全屏查看',
-    zoom_lbl: '点击全屏',
-    panel_lbl: '分图：',
-    sim_h: '实时动态传质—欧姆权衡模拟器（Figs. 4–5）',
-    sim_p: '调节面积比 (S<sub>a/c</sub>)、电流密度 (j)、不锈钢网目数与盐度，或直接拖动右侧权衡曲线，实时观察 OCl<sup>&minus;</sup> 跨室抑制、H<sub>2</sub> 析出动态与欧姆损耗变化。',
-    c_sac: '面积比 (S<sub>a/c</sub>)',
-    c_j: '电流密度 (j)',
-    c_mesh: '阴极结构',
-    c_nacl: '盐度区间',
-    m_fe: '模拟 FE<sub>HER</sub>',
-    m_rohm: '总溶液电阻 R<sub>ohm,total</sub>',
-    m_rcath: '阴极室电阻 R<sub>catholyte</sub>',
-    m_efield: '峰值电场强度 |E|',
-    mv_h: '交互式操作窗口响应面与多变量统计分解',
-    mv_p: '在 2D 响应面上直接点击/拖动探索 Cl<sup>&minus;</sup>、苯酚浓度与温度对槽压及效率的影响（Fig. 3c），并查看岭回归驱动因子（Fig. 3d）与电极筛选表（Fig. 2）。',
-    surf_h: '交互式 PC1 响应面 (Cl<sup>&minus;</sup> &times; Phenol, Fig. 3c)',
-    surf_p: '直接在等高线图上点击/拖动或调节右侧滑块，实时预测综合得分 PC1、估算槽压与 TOC 去除率。',
-    ridge_h: '标准化岭回归系数 (Fig. 3d)',
-    ridge_p: '点击任意项查看其物理化学含义（PC1 = 73.29%，PC2 = 20.19%）。',
+    nav_sim: '机理模拟', nav_fig: '论文主图', nav_mv: '操作窗口',
+    nav_pilot: '中试与经济性', nav_si: '补充材料', nav_meth: '方法与引用',
+    kicker: '论文交互式伴随导读',
+    hero_lead: '结合三维多物理场机理研究与 100 h、2 kW 集装箱式中试验证，揭示宏观非对称电极几何 (S<sub>a/c</sub> &approx; 2) 与三维不锈钢网阴极如何在高盐有机废水中解耦阳极深度矿化与阴极 OCl<sup>&minus;</sup> 竞争副反应。',
+    by_authors: '作者', by_scope: '体系与验证规模', by_nav: '快速跳转',
+    ql_sim: '交互机理模型', ql_fig: '主图 1–6', ql_si: '补充图集与数据表', ql_bib: 'BibTeX 引用',
+    k1_l: '中试平均 FE<sub>HER</sub>', k1_s: '10 / 50 mA cm<sup>&minus;2</sup>（连续 100 h）',
+    k2_l: 'TOC 去除率', k2_s: '青海油田采出水实测',
+    k3_l: '扣除产氢后净电耗', k3_s: '每 kg TOC 净耗电',
+    k4_l: '净处理成本 (元/kg TOC)', k4_s: '绿电情景净盈利（产氢收益 &gt; 电费）',
+    toc_h: '目录', toc_abs: '摘要', toc_sim: '1. 非对称传质机理', toc_fig: '2. 主文图集 (1–6)',
+    toc_mv: '3. 操作窗口与统计', toc_pilot: '4. 2 kW 中试与经济性', toc_si: '5. 补充材料 (SI)', toc_meth: '方法与引用',
+    abs_h: '摘要 (Abstract)',
+    sim_h: '1. 几何调控的传质—欧姆平衡',
+    sim_p: '在阳极室保留高浓度 Cl<sup>&minus;</sup> 可显著降低溶液欧姆电阻并驱动间接有机矿化，而通过宏观面积比 (S<sub>a/c</sub>) 与 3D 网孔结构可定向限制阴极 OCl<sup>&minus;</sup> 副反应。拖动下方参数或直接拖动权衡曲线体验动态平衡（Figs. 4–5）。',
+    c_sac: '面积比 (S<sub>a/c</sub>)', c_j: '电流密度 (j)', c_mesh: '阴极结构', c_nacl: '盐度区间',
+    m_fe: '模拟 FE<sub>HER</sub>', m_rohm: '总溶液电阻 R<sub>ohm,total</sub>', m_rcath: '阴极室电阻 R<sub>catholyte</sub>', m_efield: '峰值电场强度 |E|',
+    fig_h: '2. 论文主图 (Figures 1–6)',
+    fig_p: '浏览全部 6 张高清主图。可开启 2.5&times; 光学放大镜悬停细查坐标轴与谱峰，点击全屏缩放，或在下方切换分图解读。',
+    btn_full: '全屏查看', panel_lbl: '分图导读：',
+    mv_h: '3. 操作窗口响应面与多变量统计分解',
+    mv_p: '基于 69 组实验记录的主成分分析解释了 93.49% 的总方差（PC1 = 73.29%，PC2 = 20.19%）。直接在下方 2D 等高线响应面上点击/拖动探索操作区间（Figs. 2–3）。',
+    surf_h: '交互式 PC1 响应面等高线 (Cl<sup>&minus;</sup> &times; Phenol, Fig. 3c)',
+    surf_p: '直接在等高线图上点击或拖动准星，实时观察盐度、苯酚浓度与温度的影响。',
+    ridge_h: '标准化岭回归特征重要性 (Fig. 3d)',
+    ridge_p: '&alpha; = 2.69，样本内 R&sup2; = 0.9942。点击任意自变量或交互项查看物理解读。',
     pair_h: '稳定电极对 120 min 性能对比 (Fig. 2c–d)',
     pair_p: 'Ti/Ti<sub>4</sub>O<sub>7</sub>|2205 SS 在 60 h（5 &times; 12 h）循环中保持 &gt;95% FE<sub>HER</sub>。',
     shift_h: '盐度驱动的氧化剂转变 (Fig. 4)',
-    pilot_h: '8 L / 2 kW 中试验证（100 h）与交互式经济敏感性分析',
-    pilot_p: '80 &deg;C 下处理青海油田采出水（S<sub>a/c</sub> = 2.0, 10-mesh SS），支持悬停查看文献散点对标并自定义电价/氢价敏感性计算（Fig. 6）。',
-    scen_j: '电流密度：',
-    scen_p: '电力情景预设：',
+    pilot_h: '4. 8 L / 2 kW 中试验证与技术经济敏感性',
+    pilot_p: '80 &deg;C 下对青海油田采出水连续运行 100 h 验证（S<sub>a/c</sub> = 2.0, 10-mesh SS），在纯电解系统边界内核算能耗、成本与碳排（Fig. 6）。',
+    scen_j: '电流密度：', scen_p: '情景预设：',
     bench_h: '交互式文献对标散点图 (Fig. 6f, Table S10)',
-    bench_p: '悬停任意数据点查看文献来源、废水类型、能耗与成本；拖动右侧经济参数可实时联动更新本工作成本。',
-    tea_sens_h: '技术经济与碳排放敏感性计算器',
-    tea_sens_p: '自由调节电价、副产氢收益与电网碳排因子，实时测算盈亏平衡电价（负成本阈值）。',
-    si_h: '精选补充材料图集与数据表 (Supplementary Information)',
-    si_p: '精选自补充材料（Figs. S1–S37, Tables S1–S10）的核心图集与可排序定量数据表。',
+    bench_p: '悬停任意数据点查看文献来源、废水类型、电耗与成本。',
+    tea_sens_h: '技术经济敏感性计算器（SI 原始方程）',
+    tea_sens_p: '自由调节电价、副产氢收益与排放因子，实时测算负成本盈亏平衡电价。',
+    si_h: '5. 精选补充材料图集与数据表',
+    si_p: '精选自补充材料（Figs. S1–S37, Tables S7, S9, S10）的核心支撑图与可排序数据表。点击图片可全屏缩放。',
     si_tbl_title: '核心补充数据表 (Tables S7, S9, S10)',
-    si_tbl_desc: '直接提取自补充材料的原始定量数据，Table S10 支持点击表头排序。',
+    si_tbl_desc: '点击标签切换数据表；Table S10 支持点击数值表头动态排序。',
     si_tables_h: '补充数据表完整目录 (Tables S1–S10)',
     meth_h: '方法学摘要与引用'
   }
@@ -142,22 +106,33 @@ function applyLanguage(lang) {
   updateLoupeButtonText();
 }
 
-// --- Tooltip helper ---
-const tooltipEl = () => document.getElementById('chart-tooltip');
-function showTooltip(x, y, html) {
-  const tt = tooltipEl();
-  tt.innerHTML = html;
-  tt.style.display = 'block';
-  const left = Math.min(window.innerWidth - 275, x + 14);
-  const top = Math.max(10, y - 14);
-  tt.style.left = `${left}px`;
-  tt.style.top = `${top}px`;
-}
-function hideTooltip() {
-  tooltipEl().style.display = 'none';
+// --- HiDPI Canvas Setup Helper ---
+function prepHiDPI(canvas, logicalW, logicalH) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const targetW = Math.round(logicalW * dpr);
+  const targetH = Math.round(logicalH * dpr);
+  if (canvas.width !== targetW || canvas.height !== targetH) {
+    canvas.width = targetW;
+    canvas.height = targetH;
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
 }
 
-// --- 1. Main Figures + 2.5x Optical Loupe Magnifier ---
+// --- Tooltip ---
+function showTooltip(x, y, html) {
+  const tt = document.getElementById('chart-tooltip');
+  tt.innerHTML = html;
+  tt.style.display = 'block';
+  tt.style.left = `${Math.min(window.innerWidth - 285, x + 14)}px`;
+  tt.style.top = `${Math.max(10, y - 14)}px`;
+}
+function hideTooltip() {
+  document.getElementById('chart-tooltip').style.display = 'none';
+}
+
+// --- 1. Main Figures + 2.5x Loupe ---
 const FIGURES = {
   1: {
     img: 'assets/figures/fig1.png',
@@ -242,7 +217,7 @@ function updateLoupeButtonText() {
 function renderFigure(figId) {
   activeFig = figId;
   const f = FIGURES[figId];
-  document.querySelectorAll('#fig-tabs .fig-tab').forEach((b) => b.classList.toggle('active', Number(b.dataset.fig) === figId));
+  document.querySelectorAll('#fig-tabs .tab-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.fig) === figId));
   const img = document.getElementById('fig-img');
   img.src = f.img;
   img.alt = f.heading;
@@ -254,7 +229,7 @@ function renderFigure(figId) {
   f.panels.forEach((p, idx) => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'panel-btn' + (idx === 0 ? ' active' : '');
+    btn.className = 'seg-btn' + (idx === 0 ? ' active' : '');
     btn.textContent = p.id;
     btn.addEventListener('click', () => selectPanel(idx));
     pills.appendChild(btn);
@@ -264,7 +239,7 @@ function renderFigure(figId) {
 
 function selectPanel(idx) {
   const p = FIGURES[activeFig].panels[idx];
-  document.querySelectorAll('#panel-pills .panel-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  document.querySelectorAll('#panel-pills .seg-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
   document.getElementById('panel-title').textContent = p.title;
   document.getElementById('panel-desc').textContent = p.desc;
 }
@@ -274,21 +249,16 @@ function initLoupe() {
   const img = document.getElementById('fig-img');
   const lens = document.getElementById('loupe-lens');
   const ZOOM = 2.5;
-
   stage.addEventListener('mousemove', (e) => {
     if (!loupeEnabled) { lens.style.display = 'none'; return; }
     const rect = img.getBoundingClientRect();
-    const stageRect = stage.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
-      lens.style.display = 'none';
-      return;
-    }
+    const sRect = stage.getBoundingClientRect();
+    const x = e.clientX - rect.left, y = e.clientY - rect.top;
+    if (x < 0 || y < 0 || x > rect.width || y > rect.height) { lens.style.display = 'none'; return; }
     lens.style.display = 'block';
     const r = lens.offsetWidth / 2;
-    lens.style.left = `${e.clientX - stageRect.left - r}px`;
-    lens.style.top = `${e.clientY - stageRect.top - r}px`;
+    lens.style.left = `${e.clientX - sRect.left - r}px`;
+    lens.style.top = `${e.clientY - sRect.top - r}px`;
     lens.style.backgroundImage = `url('${img.src}')`;
     lens.style.backgroundSize = `${rect.width * ZOOM}px ${rect.height * ZOOM}px`;
     lens.style.backgroundPosition = `${-(x * ZOOM - r)}px ${-(y * ZOOM - r)}px`;
@@ -296,7 +266,7 @@ function initLoupe() {
   stage.addEventListener('mouseleave', () => { lens.style.display = 'none'; });
 }
 
-// --- 2. Live Animated S_a/c & 3D Mesh Transport Physics Simulator ---
+// --- 2. HiDPI Animated Reactor Mechanism Simulator ---
 const simState = { sac: 2.0, j: 50, mesh: '10', nacl: 'high', running: true };
 
 function lerpCurve(x, pts) {
@@ -326,8 +296,7 @@ function computeSimMetrics() {
   const mod = MESH_MOD[mesh];
   const rohm = Math.max(0.20, lerpCurve(sac, PLATE_ROHM) + mod.rohm);
   const rcath = Math.max(0.09, lerpCurve(sac, PLATE_RCATH) + mod.rcath);
-  const jScale = 0.65 + (j / 50) * 0.35;
-  const efield = lerpCurve(sac, EFIELD) * mod.eScale * jScale;
+  const efield = lerpCurve(sac, EFIELD) * mod.eScale * (0.65 + (j / 50) * 0.35);
   const jPenalty = nacl === 'high' ? Math.max(0, (j - 50) * 0.032) : Math.max(0, (j - 50) * 0.012);
   const fe = Math.max(85, Math.min(99.2, (nacl === 'high' ? lerpCurve(sac, FE_HIGH) : lerpCurve(sac, FE_LOW)) + mod.fe - jPenalty));
   return { rohm, rcath, efield, fe, mod };
@@ -360,7 +329,6 @@ function updateSimulator() {
     descEl.textContent = `Localizes the near-cathode OCl⁻ depletion zone (FE_HER ${fe.toFixed(2)}%) while containing catholyte ohmic resistance (${rcath.toFixed(3)} Ω; total ${rohm.toFixed(3)} Ω).`;
   }
 
-  // Update trade-off SVG cursor
   const t = (sac - 0.75) / (3.0 - 0.75);
   const cx = 42 + t * (368 - 42);
   const normPeak = Math.abs((sac - 2.0) / 1.25);
@@ -371,67 +339,50 @@ function updateSimulator() {
   document.getElementById('tradeoff-dot').setAttribute('cy', cy.toFixed(1));
 }
 
-// Live Particle Simulation on Reactor Canvas (Qualitative mechanistic schematic)
 const oclParticles = Array.from({ length: 24 }, (_, i) => ({
-  x: 288 + (i * 19) % 170,
-  y: 52 + (i * 29) % 162,
-  vx: 0.35 + (i % 4) * 0.10,
-  vy: ((i % 3) - 1) * 0.12
+  x: 288 + (i * 19) % 160, y: 60 + (i * 29) % 150, vx: 0.34 + (i % 4) * 0.10
 }));
-
 const h2Bubbles = Array.from({ length: 28 }, (_, i) => ({
-  x: 462,
-  y: 70 + (i * 11) % 130,
-  r: 1.4 + (i % 4) * 0.65,
-  phase: i * 1.1,
-  side: i % 3 === 0 ? 'back' : 'front', // front = membrane-facing active side; back = mesh-vented downstream
-  age: (i * 17) % 100
+  x: 462, y: 70 + (i * 11) % 130, r: 1.4 + (i % 4) * 0.65, phase: i * 1.1, side: i % 3 === 0 ? 'back' : 'front'
 }));
-
 let animTick = 0;
 
 function drawReactorFrame() {
   const canvas = document.getElementById('reactor-canvas');
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const W = canvas.width, H = canvas.height;
+  const W = 560, H = 276;
+  const ctx = prepHiDPI(canvas, W, H);
   const { sac, j, mesh, nacl } = simState;
   const { fe } = computeSimMetrics();
   if (simState.running) animTick += 0.04;
 
   ctx.clearRect(0, 0, W, H);
-
-  // Outer cell & chamber background
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(20, 24, 520, 214);
-  ctx.fillStyle = '#f9fafb';
+  ctx.fillStyle = '#fafaf9';
   ctx.fillRect(21, 25, 259, 212);
-  ctx.strokeStyle = '#d1d5db';
-  ctx.lineWidth = 1.2;
+  ctx.strokeStyle = '#d6d3d1';
+  ctx.lineWidth = 1.1;
   ctx.strokeRect(20, 24, 520, 214);
 
   // Membrane
   ctx.save();
   ctx.setLineDash([5, 3]);
-  ctx.strokeStyle = '#6b7280';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(280, 24);
-  ctx.lineTo(280, 238);
-  ctx.stroke();
+  ctx.strokeStyle = '#78716c';
+  ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.moveTo(280, 24); ctx.lineTo(280, 238); ctx.stroke();
   ctx.restore();
 
-  // Geometry
   const anodeTop = 58, anodeH = 148, midY = anodeTop + anodeH / 2;
   const cathH = Math.max(44, Math.min(168, anodeH / sac));
   const cathY = midY - cathH / 2;
   const cathX = 468, cathW = mesh === 'plate' ? 14 : 18;
 
-  // Depletion zone halo near cathode (stronger at higher S_a/c)
-  const depRadius = 18 + sac * 18;
-  const grad = ctx.createRadialGradient(cathX, midY, 4, cathX, midY, depRadius + 30);
-  grad.addColorStop(0, 'rgba(4, 120, 87, 0.08)');
-  grad.addColorStop(1, 'rgba(4, 120, 87, 0)');
+  // Depletion zone halo
+  const depR = 18 + sac * 18;
+  const grad = ctx.createRadialGradient(cathX, midY, 4, cathX, midY, depR + 30);
+  grad.addColorStop(0, 'rgba(15, 118, 110, 0.09)');
+  grad.addColorStop(1, 'rgba(15, 118, 110, 0)');
   ctx.fillStyle = grad;
   ctx.fillRect(284, 26, 254, 210);
 
@@ -444,7 +395,7 @@ function drawReactorFrame() {
     const isEdge = sac > 2.25 && (i === 0 || i === nLines - 1);
     ctx.save();
     ctx.setLineDash([3, 3]);
-    ctx.strokeStyle = isEdge ? '#b91c1c' : '#9ca3af';
+    ctx.strokeStyle = isEdge ? '#9f1239' : '#a8a29e';
     ctx.lineWidth = isEdge ? 1.5 : 1;
     ctx.beginPath();
     ctx.moveTo(78, y1);
@@ -453,14 +404,14 @@ function drawReactorFrame() {
     ctx.restore();
   }
 
-  // OCl- particles (amber dots in bottom-to-top convective flow 15 mL min-1; restricted near cathode at higher S_a/c)
+  // OCl- particles (bottom-to-top convective recirculation)
   const activeOcl = nacl === 'low' ? 4 : Math.round(7 + (3.2 - sac) * 5.5);
   const stopX = cathX - (sac >= 1.9 ? 38 + (sac - 1.9) * 26 : 6);
   for (let i = 0; i < Math.min(oclParticles.length, activeOcl); i++) {
     const p = oclParticles[i];
     if (simState.running) {
       p.x += p.vx * (0.45 + j / 120);
-      p.y -= 0.22; // Bottom-to-top convective recirculation (inlet bottom -> outlet top)
+      p.y -= 0.22;
       if (p.y < 52 || p.x > stopX) {
         p.x = 286 + Math.random() * 60;
         p.y = 195 + Math.random() * 20;
@@ -468,100 +419,74 @@ function drawReactorFrame() {
     }
     const alpha = Math.max(0.22, 1 - (p.x - 284) / (cathX - 280));
     ctx.fillStyle = `rgba(180, 83, 9, ${alpha.toFixed(2)})`;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, 2.3, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.beginPath(); ctx.arc(p.x, p.y, 2.3, 0, Math.PI * 2); ctx.fill();
   }
 
   // Anode
-  ctx.fillStyle = '#1e40af';
+  ctx.fillStyle = '#0f4c81';
   ctx.fillRect(64, anodeTop, 14, anodeH);
 
-  // Cathode (plate or mesh)
-  ctx.fillStyle = mesh === 'plate' ? '#111827' : '#f3f4f6';
+  // Cathode
+  ctx.fillStyle = mesh === 'plate' ? '#1c1917' : '#f5f5f4';
   ctx.fillRect(cathX, cathY, cathW, cathH);
-  ctx.strokeStyle = '#111827';
+  ctx.strokeStyle = '#1c1917';
   ctx.lineWidth = 1.5;
   ctx.strokeRect(cathX, cathY, cathW, cathH);
   if (mesh !== 'plate') {
     const step = mesh === '4' ? 16 : mesh === '10' ? 9 : 5;
-    ctx.strokeStyle = '#374151';
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = '#44403c';
+    ctx.lineWidth = 0.9;
     for (let y = cathY + step; y < cathY + cathH - 2; y += step) {
-      ctx.beginPath();
-      ctx.moveTo(cathX, y);
-      ctx.lineTo(cathX + cathW, y);
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cathX, y); ctx.lineTo(cathX + cathW, y); ctx.stroke();
     }
-    ctx.beginPath();
-    ctx.moveTo(cathX + cathW / 2, cathY);
-    ctx.lineTo(cathX + cathW / 2, cathY + cathH);
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cathX + cathW / 2, cathY); ctx.lineTo(cathX + cathW / 2, cathY + cathH); ctx.stroke();
   }
 
-  // Physically grounded H2 bubble schematic:
-  // - Flat plate: bubbles nucleate on the membrane-facing active surface (left of cathode) & edges, rising slower near boundary layer
-  // - 3D mesh: bubbles nucleate on front & vent cleanly through open mesh pores to downstream side with faster convective detachment
+  // H2 bubbles (membrane-facing active surface; mesh venting downstream; Stokes-like buoyancy)
   const activeH2 = Math.max(8, Math.min(h2Bubbles.length, Math.round(6 + (j / 100) * 18 + (fe - 90) * 0.5)));
-  const topCutoff = 52; // Stop cleanly below header labels
+  const topCutoff = 52;
   const meshVentFactor = mesh === 'plate' ? 0.82 : mesh === '10' ? 1.18 : mesh === '4' ? 1.08 : 0.95;
 
   for (let i = 0; i < activeH2; i++) {
     const b = h2Bubbles[i];
     const isBackVented = mesh !== 'plate' && b.side === 'back';
-
     if (simState.running) {
-      // Buoyancy: larger bubbles rise faster (v ~ r^1.4), gently modulated by current density & mesh flushing
       const buoyancyVy = (0.28 + 0.19 * Math.pow(b.r, 1.35)) * (0.75 + j / 160) * meshVentFactor;
       b.y -= buoyancyVy;
-      // Subtle horizontal drift away from electrode + gentle sinusoidal wobble
-      const driftX = isBackVented ? 0.14 : -0.10;
-      b.x += driftX + Math.sin(animTick * 1.4 + b.phase) * 0.12;
-      b.age += 1;
-
+      b.x += (isBackVented ? 0.14 : -0.10) + Math.sin(animTick * 1.4 + b.phase) * 0.12;
       if (b.y < topCutoff || b.x < cathX - 38 || b.x > cathX + cathW + 34) {
-        // Respawn along active cathode surface
         b.y = cathY + 4 + Math.random() * Math.max(10, cathH - 8);
         b.r = 1.3 + Math.random() * (mesh === 'plate' ? 2.1 : 1.6);
-        b.x = isBackVented
-          ? cathX + cathW + 2 + Math.random() * 5
-          : cathX - 2 - Math.random() * 4;
-        b.age = 0;
+        b.x = isBackVented ? cathX + cathW + 2 + Math.random() * 5 : cathX - 2 - Math.random() * 4;
       }
     }
-
-    // Smooth fade-out as bubbles reach top water line so they never overlap text
     const fadeTop = Math.max(0, Math.min(1, (b.y - topCutoff) / 22));
-    ctx.strokeStyle = `rgba(4, 120, 87, ${(0.85 * fadeTop).toFixed(2)})`;
-    ctx.fillStyle = `rgba(236, 253, 245, ${(0.45 * fadeTop).toFixed(2)})`;
+    ctx.strokeStyle = `rgba(15, 118, 110, ${(0.88 * fadeTop).toFixed(2)})`;
+    ctx.fillStyle = `rgba(240, 253, 250, ${(0.5 * fadeTop).toFixed(2)})`;
     ctx.lineWidth = 1.05;
-    ctx.beginPath();
-    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
+    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   }
 
-  // Crisp labels
-  ctx.font = '700 11px "Times New Roman", Times, serif';
-  ctx.fillStyle = '#111827';
+  // Crisp Times New Roman labels
+  ctx.font = '700 11.5px "Times New Roman", Times, serif';
+  ctx.fillStyle = '#1c1917';
   ctx.textAlign = 'center';
   ctx.fillText('Ti/Ti₄O₇ anode (+)', 71, 42);
   ctx.fillText(`${MESH_MOD[mesh].label} (−)`, 476, 42);
 
   ctx.font = '400 10.5px "Times New Roman", Times, serif';
-  ctx.fillStyle = '#6b7280';
+  ctx.fillStyle = '#78716c';
   ctx.fillText('18.0 cm²', 71, 228);
   ctx.fillText(`${(18 / sac).toFixed(1)} cm²`, 476, 228);
-  ctx.fillText('Nafion 117 membrane (10 mm gap) · Qualitative schematic (COMSOL trends)', 280, 256);
+  ctx.fillText('Nafion 117 membrane (10 mm gap) · Qualitative schematic (COMSOL trends)', 280, 257);
 
-  ctx.fillStyle = '#4b5563';
+  ctx.fillStyle = '#57534e';
   ctx.fillText('Anolyte ↑ (15 mL/min)', 180, 228);
   ctx.fillText('Catholyte ↑ (OCl⁻ ● · H₂ ○)', 364, 228);
 
   requestAnimationFrame(drawReactorFrame);
 }
 
-// Make Trade-off SVG directly scrubbable by click/drag!
 function initTradeoffScrub() {
   const svg = document.getElementById('tradeoff-svg');
   let dragging = false;
@@ -580,105 +505,128 @@ function initTradeoffScrub() {
   window.addEventListener('mouseup', () => { dragging = false; });
 }
 
-// --- 3. Interactive 2D PC1 Response Surface Explorer (Fig. 3c) ---
+// --- 3. HiDPI 2D PC1 Response Surface with Contour Isolines ---
 const owState = { cl: 2.0, ph: 800, t: 80, j: 50 };
 
 function evalOperatingModel(cl, ph, temp, j) {
-  // Anchored to Fig. 3c-d & SI experimental anchors:
-  // - 0.25 M Cl-, 100 mg/L phenol, 20 °C, 50 mA cm-2 -> 10.07 V, ~79% TOC (S_a/c=2)
-  // - 2.00 M Cl-, 800 mg/L phenol, 20 °C, 50 mA cm-2 -> 5.15 V, 79.56% TOC
-  // - 2.00 M Cl-, 800 mg/L phenol, 80 °C, 50 mA cm-2 -> 3.76 V, 94.59% TOC
-  // Note: Higher phenol raises MCE & PC1, while lowering fractional η_TOC at fixed Cl-/T (Fig. S15).
   const nCl = (cl - 0.25) / 1.75;
   const nPh = (ph - 50) / 750;
   const nT = (temp - 20) / 60;
   const nJ = (j - 30) / 70;
-
   const pc1 = -0.65 + 2.75 * nCl + 1.55 * nCl * nPh + 0.95 * nPh * nT + 0.92 * nT + 0.45 * nPh - 0.38 * nJ * nCl;
   const volt = Math.max(3.10, 10.07 - 4.92 * Math.pow(nCl, 0.58) - 1.39 * nT + 1.40 * (nJ - 0.2857));
   const toc = Math.max(58, Math.min(99.2, 79.2 + 5.8 * nCl - 5.4 * nPh + 15.0 * nT + 2.6 * (nJ - 0.2857)));
   return { pc1, volt, toc };
 }
 
+function colormapDistill(norm) {
+  // Muted warm-cream -> soft-teal -> deep Distill slate-blue
+  const t = Math.max(0, Math.min(1, norm));
+  const r = Math.round(250 - 235 * Math.pow(t, 0.85));
+  const g = Math.round(248 - 172 * Math.pow(t, 1.05));
+  const b = Math.round(242 - 113 * Math.pow(t, 1.15));
+  return `rgb(${r},${g},${b})`;
+}
+
 function drawSurfaceCanvas() {
   const canvas = document.getElementById('surface-canvas');
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const W = canvas.width, H = canvas.height;
-  const pad = { l: 52, r: 54, t: 18, b: 40 };
+  const W = 460, H = 285;
+  const ctx = prepHiDPI(canvas, W, H);
+  const pad = { l: 54, r: 54, t: 18, b: 42 };
   const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
 
   ctx.clearRect(0, 0, W, H);
 
-  // Render smooth contour heatmap (PC1 score from -1 to 6)
-  const cols = 46, rows = 32;
+  const cols = 64, rows = 44;
   const cw = pw / cols, ch = ph / rows;
+  const grid = [];
   for (let i = 0; i < cols; i++) {
+    grid[i] = [];
     const cl = 0.25 + (i / (cols - 1)) * 1.75;
     for (let k = 0; k < rows; k++) {
       const phenol = 50 + (k / (rows - 1)) * 750;
-      const { pc1 } = evalOperatingModel(cl, phenol, owState.t, owState.j);
-      const norm = Math.max(0, Math.min(1, (pc1 + 1) / 7));
-      // Scientific sequential slate-blue palette (high contrast, clean)
-      const r = Math.round(244 - norm * 214);
-      const g = Math.round(247 - norm * 183);
-      const b = Math.round(252 - norm * 77);
-      ctx.fillStyle = `rgb(${r},${g},${b})`;
-      ctx.fillRect(pad.l + i * cw, pad.t + ph - (k + 1) * ch, cw + 0.8, ch + 0.8);
+      const val = evalOperatingModel(cl, phenol, owState.t, owState.j).pc1;
+      grid[i][k] = val;
+      ctx.fillStyle = colormapDistill((val + 1) / 7);
+      ctx.fillRect(pad.l + i * cw, pad.t + ph - (k + 1) * ch, cw + 0.6, ch + 0.6);
     }
   }
 
-  // Border & Ticks
-  ctx.strokeStyle = '#9ca3af';
+  // Subtle contour isolines (PC1 = 0, 1, 2, 3, 4, 5)
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+  ctx.lineWidth = 0.9;
+  const levels = [0, 1, 2, 3, 4, 5];
+  levels.forEach((lv) => {
+    ctx.beginPath();
+    for (let i = 0; i < cols - 1; i++) {
+      for (let k = 0; k < rows - 1; k++) {
+        const v00 = grid[i][k], v10 = grid[i + 1][k], v01 = grid[i][k + 1];
+        if ((v00 < lv && v10 >= lv) || (v00 >= lv && v10 < lv)) {
+          const x = pad.l + (i + (lv - v00) / (v10 - v00)) * cw;
+          const y = pad.t + ph - (k + 0.5) * ch;
+          ctx.moveTo(x, y - ch * 0.45); ctx.lineTo(x, y + ch * 0.45);
+        }
+        if ((v00 < lv && v01 >= lv) || (v00 >= lv && v01 < lv)) {
+          const x = pad.l + (i + 0.5) * cw;
+          const y = pad.t + ph - (k + (lv - v00) / (v01 - v00)) * ch;
+          ctx.moveTo(x - cw * 0.45, y); ctx.lineTo(x + cw * 0.45, y);
+        }
+      }
+    }
+    ctx.stroke();
+  });
+
+  // Frame & axes
+  ctx.strokeStyle = '#a8a29e';
   ctx.lineWidth = 1;
   ctx.strokeRect(pad.l, pad.t, pw, ph);
 
-  ctx.fillStyle = '#4b5563';
+  ctx.fillStyle = '#57534e';
   ctx.font = '400 11px "Times New Roman", Times, serif';
   ctx.textAlign = 'center';
   [0.25, 0.75, 1.25, 1.75, 2.0].forEach((v) => {
     const x = pad.l + ((v - 0.25) / 1.75) * pw;
     ctx.fillText(v.toFixed(2), x, pad.t + ph + 15);
   });
-  ctx.font = '600 11.5px "Times New Roman", Times, serif';
+  ctx.font = '700 11.5px "Times New Roman", Times, serif';
   ctx.fillText('Initial Cl⁻ (mol L⁻¹)', pad.l + pw / 2, H - 8);
 
   ctx.font = '400 11px "Times New Roman", Times, serif';
   ctx.textAlign = 'right';
   [50, 250, 450, 650, 800].forEach((v) => {
     const y = pad.t + ph - ((v - 50) / 750) * ph;
-    ctx.fillText(String(v), pad.l - 6, y + 3);
+    ctx.fillText(String(v), pad.l - 7, y + 3);
   });
   ctx.save();
-  ctx.translate(14, pad.t + ph / 2);
+  ctx.translate(15, pad.t + ph / 2);
   ctx.rotate(-Math.PI / 2);
   ctx.textAlign = 'center';
-  ctx.font = '600 11.5px "Times New Roman", Times, serif';
+  ctx.font = '700 11.5px "Times New Roman", Times, serif';
   ctx.fillText('Initial Phenol (mg L⁻¹)', 0, 0);
   ctx.restore();
 
   // Colorbar
   const cbX = pad.l + pw + 12, cbW = 10;
   for (let y = 0; y < ph; y++) {
-    const norm = 1 - y / ph;
-    ctx.fillStyle = `rgb(${Math.round(244 - norm * 214)},${Math.round(247 - norm * 183)},${Math.round(252 - norm * 77)})`;
+    ctx.fillStyle = colormapDistill(1 - y / ph);
     ctx.fillRect(cbX, pad.t + y, cbW, 1.5);
   }
-  ctx.strokeStyle = '#9ca3af';
+  ctx.strokeStyle = '#a8a29e';
   ctx.strokeRect(cbX, pad.t, cbW, ph);
   ctx.textAlign = 'left';
   ctx.font = '400 10.5px "Times New Roman", Times, serif';
-  ctx.fillStyle = '#4b5563';
+  ctx.fillStyle = '#57534e';
   ctx.fillText('6', cbX + 14, pad.t + 6);
   ctx.fillText('2.5', cbX + 14, pad.t + ph / 2 + 3);
   ctx.fillText('-1', cbX + 14, pad.t + ph);
 
-  // Active Operating Point Crosshair
+  // Active Crosshair
   const px = pad.l + ((owState.cl - 0.25) / 1.75) * pw;
   const py = pad.t + ph - ((owState.ph - 50) / 750) * ph;
   ctx.save();
   ctx.setLineDash([3, 3]);
-  ctx.strokeStyle = '#111827';
+  ctx.strokeStyle = '#1c1917';
   ctx.beginPath();
   ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t + ph);
   ctx.moveTo(pad.l, py); ctx.lineTo(pad.l + pw, py);
@@ -686,12 +634,9 @@ function drawSurfaceCanvas() {
   ctx.restore();
 
   ctx.fillStyle = '#ffffff';
-  ctx.strokeStyle = '#111827';
+  ctx.strokeStyle = '#1c1917';
   ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.arc(px, py, 5.5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
+  ctx.beginPath(); ctx.arc(px, py, 5.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 }
 
 function updateOperatingWindow() {
@@ -699,7 +644,6 @@ function updateOperatingWindow() {
   document.getElementById('ow-ph-val').innerHTML = `${owState.ph} mg L<sup>&minus;1</sup>`;
   document.getElementById('ow-t-val').innerHTML = `${owState.t} &deg;C`;
   document.getElementById('ow-j-val').innerHTML = `${owState.j} mA cm<sup>&minus;2</sup>`;
-
   const { pc1, volt, toc } = evalOperatingModel(owState.cl, owState.ph, owState.t, owState.j);
   document.getElementById('ow-pc1').textContent = pc1.toFixed(2);
   document.getElementById('ow-volt').textContent = `${volt.toFixed(2)} V`;
@@ -712,14 +656,12 @@ function initSurfaceInteraction() {
   let dragging = false;
   function pick(e) {
     const rect = canvas.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * canvas.width;
-    const y = ((e.clientY - rect.top) / rect.height) * canvas.height;
-    const pad = { l: 52, r: 54, t: 18, b: 40 };
-    const pw = canvas.width - pad.l - pad.r, ph = canvas.height - pad.t - pad.b;
-    const nCl = Math.max(0, Math.min(1, (x - pad.l) / pw));
-    const nPh = Math.max(0, Math.min(1, 1 - (y - pad.t) / ph));
-    owState.cl = Math.round((0.25 + nCl * 1.75) * 20) / 20;
-    owState.ph = Math.round((50 + nPh * 750) / 25) * 25;
+    const x = ((e.clientX - rect.left) / rect.width) * 460;
+    const y = ((e.clientY - rect.top) / rect.height) * 285;
+    const pad = { l: 54, r: 54, t: 18, b: 42 };
+    const pw = 460 - pad.l - pad.r, ph = 285 - pad.t - pad.b;
+    owState.cl = Math.round((0.25 + Math.max(0, Math.min(1, (x - pad.l) / pw)) * 1.75) * 20) / 20;
+    owState.ph = Math.round((50 + Math.max(0, Math.min(1, 1 - (y - pad.t) / ph)) * 750) / 25) * 25;
     document.getElementById('ow-cl').value = owState.cl;
     document.getElementById('ow-ph').value = owState.ph;
     updateOperatingWindow();
@@ -729,7 +671,7 @@ function initSurfaceInteraction() {
   window.addEventListener('mouseup', () => { dragging = false; });
 }
 
-// --- 4. Ridge Regression Data ---
+// --- 4. Ridge Regression ---
 const RIDGE = [
   { name: 'Cl⁻', val: 0.67, desc: 'Strongest positive association (+0.67): elevated chloride boosts bulk conductivity, sharply lowering cell voltage and improving overall energy efficiency.' },
   { name: 'Cl⁻ × Phenol', val: 0.40, desc: 'High organic loading consumes anodically generated RCS in the anolyte, channeling active chlorine into mineralization rather than cathodic crossover.' },
@@ -766,33 +708,26 @@ function initRidge() {
   select(4);
 }
 
-// --- 5. Interactive Pilot TEA Calculator + Live Fig. 6f Benchmark Plot + Sortable Table S10 ---
+// --- 5. Exact SI Pilot TEA + HiDPI Benchmark Scatter + Sortable Table S10 ---
 const S10_ROWS = [
-  { src: 'Ukundimana et al. (2018)', ww: 'UF landfill leachate', proc: 'BDD-EO', j: 6, ec: 61.41, cost: 30.71, co2: 32.95, ecTxt: '61.41', costTxt: '30.71', co2Txt: '32.95' },
-  { src: 'Ukundimana et al. (2018)', ww: 'UF landfill leachate', proc: 'BDD-EO', j: 12, ec: 106.90, cost: 53.45, co2: 57.36, ecTxt: '106.90', costTxt: '53.45', co2Txt: '57.36' },
-  { src: 'Ukundimana et al. (2018)', ww: 'UF landfill leachate', proc: 'BDD-EO', j: 36, ec: 321.27, cost: 160.64, co2: 172.43, ecTxt: '321.27', costTxt: '160.64', co2Txt: '172.43' },
-  { src: 'Faria et al. (2021)', ww: 'Model organic wastewater', proc: 'EO (MC+CC, MTP)', j: 30, ec: 72, cost: 36.0, co2: 38.64, ecTxt: '72 ± 6', costTxt: '36.0 ± 3.0', co2Txt: '38.64 ± 3.22' },
-  { src: 'Faria et al. (2021)', ww: 'Model organic wastewater', proc: 'EO (CC, MTP)', j: 30, ec: 168, cost: 84.0, co2: 90.15, ecTxt: '168 ± 31', costTxt: '84.0 ± 15.5', co2Txt: '90.15 ± 16.63' },
-  { src: 'Li et al. (2022)', ww: 'Landfill leachate', proc: 'EC-MF', j: 20, ec: 172.55, cost: 86.28, co2: 92.59, ecTxt: '172.55', costTxt: '86.28', co2Txt: '92.59' },
-  { src: 'Verzola et al. (2022)', ww: 'Model organic wastewater', proc: 'BDD-EO (MC+CC)', j: 48, ec: 73.10, cost: 36.55, co2: 39.23, ecTxt: '73.10', costTxt: '36.55', co2Txt: '39.23' },
-  { src: 'Verzola et al. (2022)', ww: 'Polyaniline wastewater', proc: 'BDD-EO (MC+CC+TP)', j: 103, ec: 166.00, cost: 83.00, co2: 89.10, ecTxt: '166.00', costTxt: '83.00', co2Txt: '89.10' },
-  { src: 'Melis et al. (2024)', ww: 'Tar-containing wastewater', proc: 'Treatment–H₂ coupled', j: 16, ec: 55.83, cost: 27.92, co2: 29.96, ecTxt: '55.83', costTxt: '27.92', co2Txt: '29.96' },
-  { src: 'Melis et al. (2024)', ww: 'Tar-containing wastewater', proc: 'Treatment–H₂ coupled', j: 160, ec: 102.83, cost: 51.42, co2: 55.18, ecTxt: '102.83', costTxt: '51.42', co2Txt: '55.18' },
-  { src: 'This work (Ti/Ti₄O₇|SS)', ww: 'Conditioned oilfield brine', proc: 'Asymmetric H₂-coupled', j: 10, ec: 15.81, cost: 10.47, co2: 6.13, ecTxt: '15.81*', costTxt: '10.47*', co2Txt: '6.13*', ours: true },
-  { src: 'This work (Ti/Ti₄O₇|SS)', ww: 'Conditioned oilfield brine', proc: 'Asymmetric H₂-coupled', j: 50, ec: 24.32, cost: 15.08, co2: 10.38, ecTxt: '24.32*', costTxt: '15.08*', co2Txt: '10.38*', ours: true }
+  { src: 'Ukundimana et al. (2018)', tag: '', ww: 'UF landfill leachate', proc: 'BDD-EO', j: 6, ec: 61.41, cost: 30.71, co2: 32.95, ecTxt: '61.41', costTxt: '30.71', co2Txt: '32.95' },
+  { src: 'Ukundimana et al. (2018)', tag: '', ww: 'UF landfill leachate', proc: 'BDD-EO', j: 12, ec: 106.90, cost: 53.45, co2: 57.36, ecTxt: '106.90', costTxt: '53.45', co2Txt: '57.36' },
+  { src: 'Ukundimana et al. (2018)', tag: 'Uk-BDD-36', ww: 'UF landfill leachate', proc: 'BDD-EO', j: 36, ec: 321.27, cost: 160.64, co2: 172.43, ecTxt: '321.27', costTxt: '160.64', co2Txt: '172.43' },
+  { src: 'Faria et al. (2021)', tag: '', ww: 'Model organic wastewater', proc: 'EO (MC+CC, MTP)', j: 30, ec: 72, cost: 36.0, co2: 38.64, ecTxt: '72 ± 6', costTxt: '36.0 ± 3.0', co2Txt: '38.64 ± 3.22' },
+  { src: 'Faria et al. (2021)', tag: '', ww: 'Model organic wastewater', proc: 'EO (CC, MTP)', j: 30, ec: 168, cost: 84.0, co2: 90.15, ecTxt: '168 ± 31', costTxt: '84.0 ± 15.5', co2Txt: '90.15 ± 16.63' },
+  { src: 'Li et al. (2022)', tag: 'Li (2022)', ww: 'Landfill leachate', proc: 'EC-MF', j: 20, ec: 172.55, cost: 86.28, co2: 92.59, ecTxt: '172.55', costTxt: '86.28', co2Txt: '92.59' },
+  { src: 'Verzola et al. (2022)', tag: '', ww: 'Model organic wastewater', proc: 'BDD-EO (MC+CC)', j: 48, ec: 73.10, cost: 36.55, co2: 39.23, ecTxt: '73.10', costTxt: '36.55', co2Txt: '39.23' },
+  { src: 'Verzola et al. (2022)', tag: 'Verzola', ww: 'Polyaniline wastewater', proc: 'BDD-EO (MC+CC+TP)', j: 103, ec: 166.00, cost: 83.00, co2: 89.10, ecTxt: '166.00', costTxt: '83.00', co2Txt: '89.10' },
+  { src: 'Melis et al. (2024)', tag: '', ww: 'Tar-containing wastewater', proc: 'Treatment–H₂ coupled', j: 16, ec: 55.83, cost: 27.92, co2: 29.96, ecTxt: '55.83', costTxt: '27.92', co2Txt: '29.96' },
+  { src: 'Melis et al. (2024)', tag: 'Melis', ww: 'Tar-containing wastewater', proc: 'Treatment–H₂ coupled', j: 160, ec: 102.83, cost: 51.42, co2: 55.18, ecTxt: '102.83', costTxt: '51.42', co2Txt: '55.18' },
+  { src: 'This work (Ti/Ti₄O₇|SS)', tag: 'This work (10)', ww: 'Conditioned oilfield brine', proc: 'Asymmetric H₂-coupled', j: 10, ec: 15.81, cost: 10.47, co2: 6.13, ecTxt: '15.81*', costTxt: '10.47*', co2Txt: '6.13*', ours: true },
+  { src: 'This work (Ti/Ti₄O₇|SS)', tag: 'This work (50)', ww: 'Conditioned oilfield brine', proc: 'Asymmetric H₂-coupled', j: 50, ec: 24.32, cost: 15.08, co2: 10.38, ecTxt: '24.32*', costTxt: '15.08*', co2Txt: '10.38*', ours: true }
 ];
 
-// Exact SI accounting parameters (Supplementary Methods):
-// Grid: C_g = 0.50 RMB/kWh, C_GH = 10 RMB/kg H2, EF_g = 0.5366 kg CO2/kWh, EF_EH = 30 kg CO2/kg H2
-// Surplus RE: C_RE = 0.00 RMB/kWh, C_EH = 20 RMB/kg H2, EF_RE = 0.008 kg CO2/kWh, EF_REH = 0.4 kg CO2/kg H2
-// Reproduces exact Main Fig. 6 & Text values:
-// 10 mA cm-2: Net EC 15.81 kWh/kg, Grid 10.47 RMB / 6.13 kg CO2, RE -5.30 RMB / 0.10 kg CO2
-// 50 mA cm-2: Net EC 24.32 kWh/kg, Grid 15.08 RMB / 10.38 kg CO2, RE -6.03 RMB / 0.17 kg CO2
 const PILOT = {
   '10': { volt: '3.5–3.6 V', fe: '95.55%', toc: '95.70%', ee: '84.64%', ec: 15.81, grossKwh: 26.24, h2KgPerKgToc: 0.2650 },
   '50': { volt: '4.6–4.7 V', fe: '90.23%', toc: '99.17%', ee: '65.33%', ec: 24.32, grossKwh: 36.19, h2KgPerKgToc: 0.3015 }
 };
-
 const pilotState = { j: '10', power: 're', ep: 0.00, h2p: 20, cf: 0.008 };
 let benchHitPoints = [];
 
@@ -823,34 +758,34 @@ function updatePilotAndTEA() {
 function drawBenchmarkPlot() {
   const canvas = document.getElementById('bench-canvas');
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const W = canvas.width, H = canvas.height;
-  const pad = { l: 58, r: 22, t: 22, b: 42 };
+  const W = 520, H = 315;
+  const ctx = prepHiDPI(canvas, W, H);
+  const pad = { l: 58, r: 22, t: 20, b: 44 };
   const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
 
   ctx.clearRect(0, 0, W, H);
   benchHitPoints = [];
 
   // Gridlines
-  ctx.strokeStyle = '#f3f4f6';
+  ctx.strokeStyle = '#f5f5f4';
   ctx.lineWidth = 1;
-  [0, 100, 200, 300].forEach((v) => {
+  [50, 100, 150, 200, 250, 300].forEach((v) => {
     const y = pad.t + ph - (v / 350) * ph;
     ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
   });
 
   // Axes
-  ctx.strokeStyle = '#9ca3af';
+  ctx.strokeStyle = '#a8a29e';
   ctx.strokeRect(pad.l, pad.t, pw, ph);
 
-  ctx.fillStyle = '#4b5563';
+  ctx.fillStyle = '#57534e';
   ctx.font = '400 11px "Times New Roman", Times, serif';
   ctx.textAlign = 'center';
   [0, 40, 80, 120, 160, 180].forEach((v) => {
     const x = pad.l + (v / 180) * pw;
     ctx.fillText(String(v), x, pad.t + ph + 15);
   });
-  ctx.font = '600 11.5px "Times New Roman", Times, serif';
+  ctx.font = '700 11.5px "Times New Roman", Times, serif';
   ctx.fillText('Representative current density (mA cm⁻²)', pad.l + pw / 2, H - 8);
 
   ctx.textAlign = 'right';
@@ -863,44 +798,39 @@ function drawBenchmarkPlot() {
   ctx.translate(15, pad.t + ph / 2);
   ctx.rotate(-Math.PI / 2);
   ctx.textAlign = 'center';
-  ctx.font = '600 11.5px "Times New Roman", Times, serif';
+  ctx.font = '700 11.5px "Times New Roman", Times, serif';
   ctx.fillText('Electricity demand (kWh kg⁻¹ TOC)', 0, 0);
   ctx.restore();
 
-  // Plot points
   S10_ROWS.forEach((row) => {
     const x = pad.l + (row.j / 180) * pw;
     const y = pad.t + ph - (row.ec / 350) * ph;
-    const r = row.ours ? 7.5 : Math.max(4.5, Math.min(11, 3.8 + row.cost / 22));
-    const isSelectedOurs = row.ours && String(row.j) === pilotState.j;
+    const r = row.ours ? 7 : Math.max(4.2, Math.min(10.5, 3.6 + row.cost / 22));
+    const isSel = row.ours && String(row.j) === pilotState.j;
 
     ctx.beginPath();
     if (row.ours) {
-      // Diamond marker for This Work
-      ctx.moveTo(x, y - r);
-      ctx.lineTo(x + r, y);
-      ctx.lineTo(x, y + r);
-      ctx.lineTo(x - r, y);
-      ctx.closePath();
-      ctx.fillStyle = isSelectedOurs ? '#1e40af' : '#111827';
+      ctx.moveTo(x, y - r); ctx.lineTo(x + r, y); ctx.lineTo(x, y + r); ctx.lineTo(x - r, y); ctx.closePath();
+      ctx.fillStyle = isSel ? '#0f4c81' : '#1c1917';
       ctx.fill();
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke();
 
       ctx.font = '700 10.5px "Times New Roman", Times, serif';
-      ctx.fillStyle = '#111827';
+      ctx.fillStyle = isSel ? '#0f4c81' : '#1c1917';
       ctx.textAlign = 'left';
-      ctx.fillText(`This work (${row.j})`, x + 10, y + 3);
+      ctx.fillText(row.tag, x + 10, y + 3.5);
     } else {
       ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(107, 114, 128, 0.35)';
+      ctx.fillStyle = 'rgba(120, 113, 108, 0.28)';
       ctx.fill();
-      ctx.strokeStyle = '#4b5563';
-      ctx.lineWidth = 1;
-      ctx.stroke();
+      ctx.strokeStyle = '#57534e'; ctx.lineWidth = 1; ctx.stroke();
+      if (row.tag) {
+        ctx.font = '400 10px "Times New Roman", Times, serif';
+        ctx.fillStyle = '#78716c';
+        ctx.textAlign = row.j > 130 ? 'right' : 'left';
+        ctx.fillText(row.tag, row.j > 130 ? x - r - 4 : x + r + 4, y + 3);
+      }
     }
-
     benchHitPoints.push({ x, y, r: r + 5, row });
   });
 }
@@ -909,8 +839,8 @@ function initBenchmarkHover() {
   const canvas = document.getElementById('bench-canvas');
   canvas.addEventListener('mousemove', (e) => {
     const rect = canvas.getBoundingClientRect();
-    const mx = ((e.clientX - rect.left) / rect.width) * canvas.width;
-    const my = ((e.clientY - rect.top) / rect.height) * canvas.height;
+    const mx = ((e.clientX - rect.left) / rect.width) * 520;
+    const my = ((e.clientY - rect.top) / rect.height) * 315;
     let hit = null;
     for (const pt of benchHitPoints) {
       if (Math.hypot(mx - pt.x, my - pt.y) <= pt.r) { hit = pt.row; break; }
@@ -931,25 +861,19 @@ function initBenchmarkHover() {
   canvas.addEventListener('mouseleave', hideTooltip);
 }
 
-// Sortable Table S10
 let s10Sort = { key: 'ec', asc: true };
 function renderTableS10() {
   const tbody = document.getElementById('s10-tbody');
   const sorted = [...S10_ROWS].sort((a, b) => s10Sort.asc ? a[s10Sort.key] - b[s10Sort.key] : b[s10Sort.key] - a[s10Sort.key]);
   tbody.innerHTML = sorted.map((r) => `
     <tr class="${r.ours ? 'is-best' : ''}">
-      <td>${r.src}</td>
-      <td>${r.ww}</td>
-      <td>${r.proc}</td>
-      <td class="num">${r.j}</td>
-      <td class="num">${r.ecTxt}</td>
-      <td class="num">${r.costTxt}</td>
-      <td class="num">${r.co2Txt}</td>
+      <td>${r.src}</td><td>${r.ww}</td><td>${r.proc}</td>
+      <td class="num">${r.j}</td><td class="num">${r.ecTxt}</td><td class="num">${r.costTxt}</td><td class="num">${r.co2Txt}</td>
     </tr>
   `).join('');
 }
 
-// --- 6. Supplementary Figures Gallery ---
+// --- 6. Supplementary Gallery ---
 const SI_FIGURES = [
   { id: 'Fig. S2',  cat: 'electrode', img: 'assets/si/figS2.png',  title: 'Counter-electrode-dependent cathodic LSV curves showing cross-electrode oxidant competition.' },
   { id: 'Fig. S5',  cat: 'electrode', img: 'assets/si/figS5.png',  title: 'Eight-metric radar comparison across stable anode–cathode pairs.' },
@@ -974,14 +898,15 @@ function renderSIGrid(cat = 'all') {
     card.className = 'si-card';
     card.innerHTML = `
       <div class="si-thumb"><img src="${item.img}" alt="${item.id}" loading="lazy" /></div>
-      <div class="si-info"><div class="si-id">${item.id}</div><div class="si-title">${item.title}</div></div>
+      <div class="si-id">${item.id}</div>
+      <div class="si-title">${item.title}</div>
     `;
     card.addEventListener('click', () => openLightboxWith(item.img, `${item.id} | ${item.title}`));
     grid.appendChild(card);
   });
 }
 
-// --- 7. Lightbox ---
+// --- 7. Lightbox & Scroll-Spy TOC ---
 let lbZoom = 1;
 function openLightboxWith(src, title) {
   lbZoom = 1;
@@ -1001,31 +926,39 @@ function setZoom(z) {
   document.getElementById('lb-img').style.transform = `scale(${lbZoom})`;
 }
 
-// --- Init ---
+function initScrollSpy() {
+  const sections = Array.from(document.querySelectorAll('.art-section'));
+  const tocLinks = Array.from(document.querySelectorAll('#toc-list a'));
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        tocLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
+      }
+    });
+  }, { rootMargin: '-20% 0px -65% 0px' });
+  sections.forEach((s) => observer.observe(s));
+}
+
+// --- Boot ---
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btn-en').addEventListener('click', () => applyLanguage('en'));
   document.getElementById('btn-zh').addEventListener('click', () => applyLanguage('zh'));
 
-  // Main Figures & Loupe
-  document.querySelectorAll('#fig-tabs .fig-tab').forEach((b) => b.addEventListener('click', () => renderFigure(Number(b.dataset.fig))));
+  document.querySelectorAll('#fig-tabs .tab-btn').forEach((b) => b.addEventListener('click', () => renderFigure(Number(b.dataset.fig))));
   document.getElementById('loupe-toggle').addEventListener('click', () => {
     loupeEnabled = !loupeEnabled;
     updateLoupeButtonText();
     if (!loupeEnabled) document.getElementById('loupe-lens').style.display = 'none';
   });
   document.getElementById('open-lb-btn').addEventListener('click', () => {
-    const f = FIGURES[activeFig];
-    openLightboxWith(f.img, f.heading);
+    const f = FIGURES[activeFig]; openLightboxWith(f.img, f.heading);
   });
   document.getElementById('fig-stage').addEventListener('click', () => {
-    if (!loupeEnabled) {
-      const f = FIGURES[activeFig];
-      openLightboxWith(f.img, f.heading);
-    }
+    if (!loupeEnabled) { const f = FIGURES[activeFig]; openLightboxWith(f.img, f.heading); }
   });
   initLoupe();
 
-  // Lightbox
   document.getElementById('lb-close').addEventListener('click', closeLightbox);
   document.getElementById('lb-zoom-in').addEventListener('click', () => setZoom(lbZoom + 0.35));
   document.getElementById('lb-zoom-out').addEventListener('click', () => setZoom(lbZoom - 0.35));
@@ -1033,7 +966,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('lightbox').addEventListener('click', (e) => { if (e.target.id === 'lightbox') closeLightbox(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
-  // Simulator controls
   document.getElementById('sac-slider').addEventListener('input', (e) => { simState.sac = parseFloat(e.target.value); updateSimulator(); });
   document.getElementById('sim-j-slider').addEventListener('input', (e) => { simState.j = parseInt(e.target.value, 10); updateSimulator(); });
   document.getElementById('sim-anim-btn').addEventListener('click', (e) => {
@@ -1042,19 +974,14 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.querySelectorAll('#mesh-pills .seg-btn').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('#mesh-pills .seg-btn').forEach((x) => x.classList.remove('active'));
-    b.classList.add('active');
-    simState.mesh = b.dataset.mesh;
-    updateSimulator();
+    b.classList.add('active'); simState.mesh = b.dataset.mesh; updateSimulator();
   }));
   document.querySelectorAll('#salinity-pills .seg-btn').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('#salinity-pills .seg-btn').forEach((x) => x.classList.remove('active'));
-    b.classList.add('active');
-    simState.nacl = b.dataset.nacl;
-    updateSimulator();
+    b.classList.add('active'); simState.nacl = b.dataset.nacl; updateSimulator();
   }));
   initTradeoffScrub();
 
-  // Operating Window controls
   ['ow-cl', 'ow-ph', 'ow-t', 'ow-j'].forEach((id) => {
     document.getElementById(id).addEventListener('input', (e) => {
       const val = parseFloat(e.target.value);
@@ -1067,22 +994,15 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   initSurfaceInteraction();
 
-  // Pilot & TEA controls
   document.querySelectorAll('#pilot-j-pills .seg-btn').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('#pilot-j-pills .seg-btn').forEach((x) => x.classList.remove('active'));
-    b.classList.add('active');
-    pilotState.j = b.dataset.j;
-    updatePilotAndTEA();
+    b.classList.add('active'); pilotState.j = b.dataset.j; updatePilotAndTEA();
   }));
   document.querySelectorAll('#pilot-power-pills .seg-btn').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('#pilot-power-pills .seg-btn').forEach((x) => x.classList.remove('active'));
-    b.classList.add('active');
-    pilotState.power = b.dataset.power;
-    if (b.dataset.power === 're') {
-      pilotState.ep = 0.00; pilotState.h2p = 20; pilotState.cf = 0.008;
-    } else {
-      pilotState.ep = 0.50; pilotState.h2p = 10; pilotState.cf = 0.5366;
-    }
+    b.classList.add('active'); pilotState.power = b.dataset.power;
+    if (b.dataset.power === 're') { pilotState.ep = 0.00; pilotState.h2p = 20; pilotState.cf = 0.008; }
+    else { pilotState.ep = 0.50; pilotState.h2p = 10; pilotState.cf = 0.5366; }
     document.getElementById('tea-ep').value = pilotState.ep;
     document.getElementById('tea-h2p').value = pilotState.h2p;
     document.getElementById('tea-cf').value = pilotState.cf;
@@ -1093,14 +1013,12 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('tea-cf').addEventListener('input', (e) => { pilotState.cf = parseFloat(e.target.value); updatePilotAndTEA(); });
   initBenchmarkHover();
 
-  // SI filters & tables
   document.querySelectorAll('#si-filter-pills .seg-btn').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('#si-filter-pills .seg-btn').forEach((x) => x.classList.remove('active'));
-    b.classList.add('active');
-    renderSIGrid(b.dataset.cat);
+    b.classList.add('active'); renderSIGrid(b.dataset.cat);
   }));
-  document.querySelectorAll('#si-table-tabs .fig-tab').forEach((b) => b.addEventListener('click', () => {
-    document.querySelectorAll('#si-table-tabs .fig-tab').forEach((x) => x.classList.remove('active'));
+  document.querySelectorAll('#si-table-tabs .tab-btn').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('#si-table-tabs .tab-btn').forEach((x) => x.classList.remove('active'));
     b.classList.add('active');
     document.querySelectorAll('.si-table-pane').forEach((p) => p.classList.remove('active'));
     document.getElementById(`sitbl-${b.dataset.sitbl}`).classList.add('active');
@@ -1111,7 +1029,6 @@ document.addEventListener('DOMContentLoaded', () => {
     renderTableS10();
   }));
 
-  // Copy BibTeX
   const copyBtn = document.getElementById('copy-bib-btn');
   copyBtn.addEventListener('click', async () => {
     try {
@@ -1121,7 +1038,6 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch { copyBtn.textContent = 'Copy'; }
   });
 
-  // Boot all interactive modules
   renderFigure(1);
   updateLoupeButtonText();
   updateSimulator();
@@ -1131,4 +1047,5 @@ document.addEventListener('DOMContentLoaded', () => {
   updatePilotAndTEA();
   renderSIGrid('all');
   renderTableS10();
+  initScrollSpy();
 });
