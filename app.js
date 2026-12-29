@@ -371,20 +371,24 @@ function updateSimulator() {
   document.getElementById('tradeoff-dot').setAttribute('cy', cy.toFixed(1));
 }
 
-// Live Particle Simulation on Reactor Canvas
+// Live Particle Simulation on Reactor Canvas (Qualitative mechanistic schematic)
 const oclParticles = Array.from({ length: 24 }, (_, i) => ({
   x: 288 + (i * 19) % 170,
-  y: 40 + (i * 29) % 180,
-  vx: 0.45 + (i % 4) * 0.14,
-  vy: ((i % 3) - 1) * 0.15
+  y: 52 + (i * 29) % 162,
+  vx: 0.35 + (i % 4) * 0.10,
+  vy: ((i % 3) - 1) * 0.12
 }));
 
-const h2Bubbles = Array.from({ length: 22 }, (_, i) => ({
-  x: 492 + (i % 5) * 6,
-  y: 60 + (i * 13) % 140,
-  r: 1.8 + (i % 3) * 0.9,
-  vy: 0.5 + (i % 4) * 0.25
+const h2Bubbles = Array.from({ length: 28 }, (_, i) => ({
+  x: 462,
+  y: 70 + (i * 11) % 130,
+  r: 1.4 + (i % 4) * 0.65,
+  phase: i * 1.1,
+  side: i % 3 === 0 ? 'back' : 'front', // front = membrane-facing active side; back = mesh-vented downstream
+  age: (i * 17) % 100
 }));
+
+let animTick = 0;
 
 function drawReactorFrame() {
   const canvas = document.getElementById('reactor-canvas');
@@ -393,6 +397,7 @@ function drawReactorFrame() {
   const W = canvas.width, H = canvas.height;
   const { sac, j, mesh, nacl } = simState;
   const { fe } = computeSimMetrics();
+  if (simState.running) animTick += 0.04;
 
   ctx.clearRect(0, 0, W, H);
 
@@ -417,15 +422,15 @@ function drawReactorFrame() {
   ctx.restore();
 
   // Geometry
-  const anodeTop = 54, anodeH = 154, midY = anodeTop + anodeH / 2;
-  const cathH = Math.max(44, Math.min(176, anodeH / sac));
+  const anodeTop = 58, anodeH = 148, midY = anodeTop + anodeH / 2;
+  const cathH = Math.max(44, Math.min(168, anodeH / sac));
   const cathY = midY - cathH / 2;
   const cathX = 468, cathW = mesh === 'plate' ? 14 : 18;
 
   // Depletion zone halo near cathode (stronger at higher S_a/c)
   const depRadius = 18 + sac * 18;
   const grad = ctx.createRadialGradient(cathX, midY, 4, cathX, midY, depRadius + 30);
-  grad.addColorStop(0, 'rgba(4, 120, 87, 0.09)');
+  grad.addColorStop(0, 'rgba(4, 120, 87, 0.08)');
   grad.addColorStop(1, 'rgba(4, 120, 87, 0)');
   ctx.fillStyle = grad;
   ctx.fillRect(284, 26, 254, 210);
@@ -448,24 +453,24 @@ function drawReactorFrame() {
     ctx.restore();
   }
 
-  // OCl- particles (amber dots migrating in catholyte; more active at high NaCl & low S_a/c)
-  const activeOcl = nacl === 'low' ? 5 : Math.round(8 + (3.2 - sac) * 6);
-  const stopX = cathX - (sac >= 1.9 ? 36 + (sac - 1.9) * 28 : 4);
+  // OCl- particles (amber dots migrating in catholyte; restricted at higher S_a/c)
+  const activeOcl = nacl === 'low' ? 4 : Math.round(7 + (3.2 - sac) * 5.5);
+  const stopX = cathX - (sac >= 1.9 ? 38 + (sac - 1.9) * 26 : 6);
   for (let i = 0; i < Math.min(oclParticles.length, activeOcl); i++) {
     const p = oclParticles[i];
     if (simState.running) {
-      p.x += p.vx * (0.6 + j / 80);
+      p.x += p.vx * (0.55 + j / 100);
       p.y += p.vy;
-      if (p.y < 36 || p.y > 218) p.vy *= -1;
+      if (p.y < 52 || p.y > 214) p.vy *= -1;
       if (p.x > stopX) {
         p.x = 286 + Math.random() * 14;
-        p.y = 38 + Math.random() * 176;
+        p.y = 54 + Math.random() * 156;
       }
     }
-    const alpha = Math.max(0.25, 1 - (p.x - 284) / (cathX - 280));
+    const alpha = Math.max(0.22, 1 - (p.x - 284) / (cathX - 280));
     ctx.fillStyle = `rgba(180, 83, 9, ${alpha.toFixed(2)})`;
     ctx.beginPath();
-    ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+    ctx.arc(p.x, p.y, 2.3, 0, Math.PI * 2);
     ctx.fill();
   }
 
@@ -495,21 +500,45 @@ function drawReactorFrame() {
     ctx.stroke();
   }
 
-  // H2 bubbles rising from cathode (count & speed scale with j & FE_HER)
-  const activeH2 = Math.max(6, Math.min(h2Bubbles.length, Math.round((j / 100) * 18 + (fe - 90) * 0.6)));
-  ctx.strokeStyle = '#047857';
-  ctx.lineWidth = 1.1;
+  // Physically grounded H2 bubble schematic:
+  // - Flat plate: bubbles nucleate on the membrane-facing active surface (left of cathode) & edges, rising slower near boundary layer
+  // - 3D mesh: bubbles nucleate on front & vent cleanly through open mesh pores to downstream side with faster convective detachment
+  const activeH2 = Math.max(8, Math.min(h2Bubbles.length, Math.round(6 + (j / 100) * 18 + (fe - 90) * 0.5)));
+  const topCutoff = 52; // Stop cleanly below header labels
+  const meshVentFactor = mesh === 'plate' ? 0.82 : mesh === '10' ? 1.18 : mesh === '4' ? 1.08 : 0.95;
+
   for (let i = 0; i < activeH2; i++) {
     const b = h2Bubbles[i];
+    const isBackVented = mesh !== 'plate' && b.side === 'back';
+
     if (simState.running) {
-      b.y -= b.vy * (0.55 + j / 65);
-      if (b.y < 32) {
-        b.y = cathY + Math.random() * cathH;
-        b.x = cathX + cathW + 5 + Math.random() * 24;
+      // Buoyancy: larger bubbles rise faster (v ~ r^1.4), gently modulated by current density & mesh flushing
+      const buoyancyVy = (0.28 + 0.19 * Math.pow(b.r, 1.35)) * (0.75 + j / 160) * meshVentFactor;
+      b.y -= buoyancyVy;
+      // Subtle horizontal drift away from electrode + gentle sinusoidal wobble
+      const driftX = isBackVented ? 0.14 : -0.10;
+      b.x += driftX + Math.sin(animTick * 1.4 + b.phase) * 0.12;
+      b.age += 1;
+
+      if (b.y < topCutoff || b.x < cathX - 38 || b.x > cathX + cathW + 34) {
+        // Respawn along active cathode surface
+        b.y = cathY + 4 + Math.random() * Math.max(10, cathH - 8);
+        b.r = 1.3 + Math.random() * (mesh === 'plate' ? 2.1 : 1.6);
+        b.x = isBackVented
+          ? cathX + cathW + 2 + Math.random() * 5
+          : cathX - 2 - Math.random() * 4;
+        b.age = 0;
       }
     }
+
+    // Smooth fade-out as bubbles reach top water line so they never overlap text
+    const fadeTop = Math.max(0, Math.min(1, (b.y - topCutoff) / 22));
+    ctx.strokeStyle = `rgba(4, 120, 87, ${(0.85 * fadeTop).toFixed(2)})`;
+    ctx.fillStyle = `rgba(236, 253, 245, ${(0.45 * fadeTop).toFixed(2)})`;
+    ctx.lineWidth = 1.05;
     ctx.beginPath();
     ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+    ctx.fill();
     ctx.stroke();
   }
 
@@ -524,7 +553,7 @@ function drawReactorFrame() {
   ctx.fillStyle = '#6b7280';
   ctx.fillText('18.0 cm²', 71, 228);
   ctx.fillText(`${(18 / sac).toFixed(1)} cm²`, 476, 228);
-  ctx.fillText('Nafion 117 membrane (10 mm gap)', 280, 256);
+  ctx.fillText('Nafion 117 membrane (10 mm gap) · Qualitative schematic (COMSOL trends)', 280, 256);
 
   ctx.fillStyle = '#4b5563';
   ctx.fillText('Anolyte (oxidation)', 180, 228);
