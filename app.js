@@ -1455,19 +1455,22 @@ document.addEventListener('DOMContentLoaded', () => {
   }));
   document.getElementById('download-s8-csv').addEventListener('click', downloadTableS8CSV);
 
-  renderFigure(1);
-  updateLoupeButtonText();
-  initScrollytelling();
-  updateSimulator();
-  requestAnimationFrame(drawReactorFrame);
-  updateOperatingWindow();
-  initRidge();
-  initRadar();
-  updatePilotAndTEA();
-  renderSIGrid('all');
-  renderTableS10();
-  initCompareSlider();
-  initScrollSpy();
-  if (typeof Plotly !== 'undefined') { renderPlotlyS8('sac'); }
-  else { window.addEventListener('load', () => renderPlotlyS8('sac')); }
+  const safe = (fn) => { try { fn(); } catch (err) { console.error(err); } };
+  safe(() => renderFigure(1));
+  safe(() => updateLoupeButtonText());
+  safe(() => initScrollytelling());
+  safe(() => updateSimulator());
+  safe(() => requestAnimationFrame(drawReactorFrame));
+  safe(() => updateOperatingWindow());
+  safe(() => initRidge());
+  safe(() => initRadar());
+  safe(() => updatePilotAndTEA());
+  safe(() => renderSIGrid('all'));
+  safe(() => renderTableS10());
+  safe(() => initCompareSlider());
+  safe(() => initScrollSpy());
+  safe(() => {
+    if (typeof Plotly !== 'undefined') renderPlotlyS8('sac');
+    else window.addEventListener('load', () => safe(() => renderPlotlyS8('sac')));
+  });
 });
