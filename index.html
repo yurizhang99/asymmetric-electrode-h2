@@ -29,7 +29,7 @@
     </div>
   </nav>
 
-  <!-- Distill-Style Editorial Title & Byline Header -->
+  <!-- Distill Editorial Hero -->
   <header id="top" class="article-hero">
     <div class="hero-inner">
       <div class="kicker" data-i18n="kicker">Interactive Research Companion</div>
@@ -74,7 +74,7 @@
           <div class="stat-lbl" data-i18n="k3_l">Net Electricity</div>
           <div class="stat-note" data-i18n="k3_s">After H<sub>2</sub> credit (per kg TOC)</div>
         </div>
-        <div class="stat-cell accent">
+        <div class="stat-cell teal">
           <div class="stat-num">&minus;5.30 to &minus;6.03</div>
           <div class="stat-lbl" data-i18n="k4_l">Net Cost (RMB kg<sup>&minus;1</sup> TOC)</div>
           <div class="stat-note" data-i18n="k4_s">Net profit under surplus RE (H<sub>2</sub> credit &gt; power)</div>
@@ -85,7 +85,6 @@
 
   <!-- Two-Track Distill Article Body -->
   <div class="article-shell">
-    <!-- Left Sticky Contents Rail -->
     <aside class="toc-rail" aria-label="Contents">
       <div class="toc-title" data-i18n="toc_h">Contents</div>
       <ul class="toc-list" id="toc-list">
@@ -99,7 +98,6 @@
       </ul>
     </aside>
 
-    <!-- Main Editorial Column -->
     <main class="article-main">
 
       <!-- Abstract -->
@@ -115,14 +113,22 @@
         </div>
       </section>
 
-      <!-- Section 1: Interactive Mechanism -->
+      <!-- Section 1: Interactive Mechanism (Smooth Presets + Synchronized HiDPI COMSOL Curves) -->
       <section id="mechanism" class="art-section">
         <h2 data-i18n="sim_h">1. Geometric Transport–Ohmic Balance</h2>
         <p class="sec-lead" data-i18n="sim_p">
-          Retaining Cl<sup>&minus;</sup> in the anolyte preserves low ohmic resistance and drives indirect organic mineralization, while tuning macroscopic electrode asymmetry (S<sub>a/c</sub>) and 3D mesh architecture governs cathodic OCl<sup>&minus;</sup> accessibility. Vary the parameters below—or drag directly across the trade-off curve—to explore the underlying physical balance (Figs. 4–5).
+          Retaining Cl<sup>&minus;</sup> in the anolyte preserves low ohmic resistance and drives indirect organic mineralization, while tuning macroscopic electrode asymmetry (S<sub>a/c</sub>) and 3D mesh architecture governs cathodic OCl<sup>&minus;</sup> accessibility. Click a regime preset below, drag any parameter, or scrub directly across the COMSOL trade-off plot (Figs. 4–5).
         </p>
 
-        <div class="interactive-band">
+        <div class="interactive-plate">
+          <div class="preset-row">
+            <span data-i18n="preset_lbl">Regime presets:</span>
+            <button class="preset-chip" data-preset="low" type="button">Low S<sub>a/c</sub> = 0.75 (Plate)</button>
+            <button class="preset-chip" data-preset="opt" type="button">Optimal S<sub>a/c</sub> = 2.0 (10-Mesh)</button>
+            <button class="preset-chip" data-preset="high" type="button">Excessive S<sub>a/c</sub> = 3.0 (Plate)</button>
+            <button class="preset-chip" data-preset="fine" type="button">Confined 20-Mesh (S<sub>a/c</sub> = 2.0)</button>
+          </div>
+
           <div class="band-controls">
             <div>
               <div class="ctrl-head">
@@ -134,7 +140,7 @@
                 <span style="left: 0%;">0.75</span>
                 <span style="left: 11.1%;">1.0</span>
                 <span style="left: 33.3%;">1.5</span>
-                <span style="left: 55.6%; color: var(--blue); font-weight: 700;">2.0</span>
+                <span style="left: 55.6%; color: var(--navy); font-weight: 700;">2.0</span>
                 <span style="left: 100%;">3.0</span>
               </div>
             </div>
@@ -174,7 +180,7 @@
           <div class="sim-split">
             <div class="canvas-wrap">
               <button class="corner-btn" id="sim-anim-btn" type="button">Pause</button>
-              <canvas id="reactor-canvas" style="width: 100%; aspect-ratio: 560 / 276;"></canvas>
+              <canvas id="reactor-canvas" style="width: 100%; aspect-ratio: 560 / 278;"></canvas>
             </div>
 
             <div>
@@ -187,42 +193,13 @@
                 </tbody>
               </table>
 
-              <div class="canvas-wrap">
-                <svg id="tradeoff-svg" viewBox="0 0 400 180" role="img" aria-label="Transport-ohmic trade-off curve">
-                  <rect x="190" y="22" width="72" height="122" fill="rgba(15, 76, 129, 0.06)" />
-                  <text x="226" y="16" text-anchor="middle" font-size="9" fill="#0f4c81">Balanced window</text>
-
-                  <line x1="36" y1="144" x2="378" y2="144" stroke="#a8a29e" stroke-width="1" />
-                  <line x1="36" y1="22" x2="36" y2="144" stroke="#a8a29e" stroke-width="1" />
-
-                  <path d="M 42 40 C 115 56, 190 96, 368 128" fill="none" stroke="#b45309" stroke-width="1.8" />
-                  <path d="M 42 130 C 145 120, 245 92, 368 34" fill="none" stroke="#0f4c81" stroke-width="1.8" />
-                  <path d="M 42 110 C 120 82, 195 38, 226 40 C 270 44, 325 74, 368 106" fill="none" stroke="#1c1917" stroke-width="2" stroke-dasharray="4 3" />
-
-                  <line id="tradeoff-cursor" x1="226" y1="22" x2="226" y2="144" stroke="#1c1917" stroke-width="1" stroke-dasharray="2 2" />
-                  <circle id="tradeoff-dot" cx="226" cy="40" r="4" fill="#0f4c81" stroke="#ffffff" stroke-width="1.5" />
-
-                  <text x="42" y="158" text-anchor="middle" font-size="9.5" fill="#78716c">0.75</text>
-                  <text x="107" y="158" text-anchor="middle" font-size="9.5" fill="#78716c">1.0</text>
-                  <text x="166" y="158" text-anchor="middle" font-size="9.5" fill="#78716c">1.5</text>
-                  <text x="226" y="158" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f4c81">2.0</text>
-                  <text x="368" y="158" text-anchor="middle" font-size="9.5" fill="#78716c">3.0</text>
-                  <text x="207" y="173" text-anchor="middle" font-size="10" fill="#44403c">Area ratio Sₐ/c (drag to scrub)</text>
-
-                  <g transform="translate(42, 10)" font-size="8.8" fill="#57534e">
-                    <line x1="0" y1="0" x2="12" y2="0" stroke="#b45309" stroke-width="1.8" />
-                    <text x="15" y="3">OCl⁻ flux</text>
-                    <line x1="68" y1="0" x2="80" y2="0" stroke="#0f4c81" stroke-width="1.8" />
-                    <text x="83" y="3">Ohmic loss</text>
-                    <line x1="142" y1="0" x2="154" y2="0" stroke="#1c1917" stroke-width="1.8" stroke-dasharray="3 2" />
-                    <text x="157" y="3">Net</text>
-                  </g>
-                </svg>
+              <div class="canvas-wrap" style="padding: 0.45rem;">
+                <canvas id="tradeoff-canvas" style="width: 100%; aspect-ratio: 400 / 195; cursor: ew-resize;"></canvas>
               </div>
             </div>
           </div>
 
-          <div class="band-caption">
+          <div class="plate-caption">
             <strong id="regime-title"></strong> — <span id="regime-desc"></span>
           </div>
         </div>
@@ -270,14 +247,15 @@
         </div>
       </section>
 
-      <!-- Section 3: Operating Window & Multivariate Analysis -->
+      <!-- Section 3: Operating Window, Linked Ridge + Interactive Electrode Radar -->
       <section id="operating-window" class="art-section">
-        <h2 data-i18n="mv_h">3. Operating Window &amp; Multivariate Decomposition</h2>
+        <h2 data-i18n="mv_h">3. Operating Window, Multivariate &amp; Electrode Screening</h2>
         <p class="sec-lead" data-i18n="mv_p">
-          Principal component analysis across 69 run-level records (23 conditions in triplicate) captures 93.49% of total variance, separating an efficiency–selectivity axis (PC1 = 73.29%) from throughput–kinetics (PC2 = 20.19%). Explore the 2D response surface and Ridge regression drivers below (Figs. 2–3).
+          Principal component analysis across 69 run-level records captures 93.49% of total variance (PC1 = 73.29%, PC2 = 20.19%). Drag directly on the 2D contour surface, click Ridge drivers to animate their effect, or compare all four stable electrode pairs on the interactive radar chart (Figs. 2–3, Table S7).
         </p>
 
-        <div class="interactive-band">
+        <!-- Interactive 2D Contour Surface Plate -->
+        <div class="interactive-plate">
           <div class="two-col">
             <div>
               <div class="sub-h" data-i18n="surf_h">Interactive PC1 Response Surface (Cl<sup>&minus;</sup> &times; Phenol, Fig. 3c)</div>
@@ -320,18 +298,9 @@
               </div>
 
               <div class="mini-stats">
-                <div class="mini-stat">
-                  <div class="ms-l">Predicted PC1</div>
-                  <div class="ms-v" id="ow-pc1">5.82</div>
-                </div>
-                <div class="mini-stat">
-                  <div class="ms-l">Est. Cell Voltage</div>
-                  <div class="ms-v" id="ow-volt">3.76 V</div>
-                </div>
-                <div class="mini-stat">
-                  <div class="ms-l">Est. TOC Removal</div>
-                  <div class="ms-v" id="ow-toc">94.6%</div>
-                </div>
+                <div class="mini-stat"><div class="ms-l">Predicted PC1</div><div class="ms-v" id="ow-pc1">5.82</div></div>
+                <div class="mini-stat"><div class="ms-l">Est. Cell Voltage</div><div class="ms-v" id="ow-volt">3.76 V</div></div>
+                <div class="mini-stat"><div class="ms-l">Est. TOC Removal</div><div class="ms-v" id="ow-toc">94.6%</div></div>
               </div>
               <p class="footnote">
                 Descriptive interpolation anchored to the 69-run experimental design space (S<sub>a/c</sub> = 2.0, 10-mesh SS): 2.0 M Cl<sup>&minus;</sup>, 800 mg L<sup>&minus;1</sup> phenol shifts from 5.15 V / 79.6% TOC (20 &deg;C) to 3.76 V / 94.6% TOC (80 &deg;C).
@@ -340,51 +309,28 @@
           </div>
         </div>
 
+        <!-- Ridge Drivers + Interactive 6-Metric Electrode Radar (Table S7 / Fig. S5) -->
         <div class="two-col" style="margin-top: 2.25rem;">
           <div>
             <div class="sub-h" data-i18n="ridge_h">Standardized Ridge Regression Drivers (Fig. 3d)</div>
-            <div class="sub-p" data-i18n="ridge_p">&alpha; = 2.69, in-sample R&sup2; = 0.9942. Click any predictor or interaction to inspect its role.</div>
+            <div class="sub-p" data-i18n="ridge_p">&alpha; = 2.69, in-sample R&sup2; = 0.9942. Click any driver to inspect its role and demonstrate its shift on the contour map above.</div>
             <div class="ridge-list" id="ridge-list"></div>
             <div class="ridge-explain" id="ridge-explain"></div>
           </div>
 
           <div>
-            <div class="sub-h" data-i18n="pair_h">Stable Electrode Pairs (120 min, Fig. 2c–d)</div>
-            <div class="sub-p" data-i18n="pair_p">Ti/Ti<sub>4</sub>O<sub>7</sub>|2205 SS sustains &gt;95% FE<sub>HER</sub> across five 12 h cycles (60 h).</div>
-            <table class="journal-table">
-              <thead>
-                <tr>
-                  <th>Electrode Pair</th>
-                  <th>FE<sub>HER</sub> (%)</th>
-                  <th>&kappa;<sub>H2</sub> (mL min<sup>&minus;1</sup>)</th>
-                  <th>Cell V (V)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="is-best"><td>Ti/Ti<sub>4</sub>O<sub>7</sub> | 2205 SS</td><td class="num">96.64</td><td class="num">6.70</td><td class="num">10.07 &rarr; 3.76*</td></tr>
-                <tr><td>Ti/Ti<sub>4</sub>O<sub>7</sub> | Ti</td><td class="num">95.21</td><td class="num">6.67</td><td class="num">14.11</td></tr>
-                <tr><td>Ti/RuO<sub>2</sub>-IrO<sub>2</sub> | Ti</td><td class="num">86.61</td><td class="num">5.68</td><td class="num">9.39</td></tr>
-                <tr><td>Ti/RuO<sub>2</sub>-IrO<sub>2</sub> | 2205 SS</td><td class="num">82.56</td><td class="num">5.94</td><td class="num">8.36</td></tr>
-              </tbody>
-            </table>
-            <p class="footnote">*Baseline 0.25 M NaCl voltage drops to 3.76 V under 2.0 M NaCl, 800 mg L<sup>&minus;1</sup> phenol, 80 &deg;C, S<sub>a/c</sub> = 2, 10-mesh SS. Ni corroded into Ni<sub>3</sub>O<sub>2</sub>(OH)<sub>4</sub>; BDD passivated.</p>
-
-            <div class="sub-h" style="margin-top: 1.75rem;" data-i18n="shift_h">Salinity-Driven Oxidant Shift (Fig. 4)</div>
-            <table class="journal-table" style="margin-top: 0.45rem;">
-              <thead>
-                <tr><th>Signature</th><th>0.25 mol L<sup>&minus;1</sup> NaCl</th><th>1.0 mol L<sup>&minus;1</sup> NaCl</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>DMPO EPR</td><td>1:2:2:1 DMPO-OH quartet</td><td>7-line DMPOX dominant</td></tr>
-                <tr><td>Ion Chrom.</td><td>Modest OCl<sup>&minus;</sup> / ClO<sub>3</sub><sup>&minus;</sup></td><td>Expanded OCl<sup>&minus;</sup> &amp; ClO<sub>3</sub><sup>&minus;</sup> (ClO<sub>2</sub><sup>&minus;</sup> n.d.)</td></tr>
-                <tr><td>LC-MS</td><td>&bull;OH ring-cleavage</td><td>Chlorinated substitution</td></tr>
-              </tbody>
-            </table>
+            <div class="sub-h" data-i18n="radar_h">Interactive Electrode Pair Radar (Table S7 · Fig. S5)</div>
+            <div class="sub-p" data-i18n="radar_p">Toggle electrode pairs on/off or hover vertices to compare exact 120 min performance across 6 normalized metrics.</div>
+            <div class="radar-legend" id="radar-legend"></div>
+            <div class="canvas-wrap" style="padding: 0.45rem;">
+              <canvas id="radar-canvas" style="width: 100%; aspect-ratio: 420 / 305;"></canvas>
+            </div>
+            <p class="footnote">Exact Table S7 values (0.25 M NaCl, 100 mg L<sup>&minus;1</sup> phenol, 120 min). Ti/Ti<sub>4</sub>O<sub>7</sub>|SS achieves the strongest synergy (FE<sub>HER</sub> = 96.64%, &kappa;<sub>H2</sub> = 6.70 mL min<sup>&minus;1</sup>, &eta;<sub>TOC</sub> = 68.15%).</p>
           </div>
         </div>
       </section>
 
-      <!-- Section 4: Pilot-Scale & TEA -->
+      <!-- Section 4: Pilot-Scale & Live Break-Even TEA -->
       <section id="pilot" class="art-section">
         <h2 data-i18n="pilot_h">4. 8 L / 2 kW Pilot Validation &amp; Economic Sensitivity</h2>
         <p class="sec-lead" data-i18n="pilot_p">
@@ -412,13 +358,7 @@
           <table class="journal-table">
             <thead>
               <tr>
-                <th>Cell Voltage</th>
-                <th>Mean FE<sub>HER</sub></th>
-                <th>TOC Removal</th>
-                <th>EE<sub>total</sub></th>
-                <th>Net EC<sub>TOC</sub></th>
-                <th>Net Cost</th>
-                <th>Carbon Intensity</th>
+                <th>Cell Voltage</th><th>Mean FE<sub>HER</sub></th><th>TOC Removal</th><th>EE<sub>total</sub></th><th>Net EC<sub>TOC</sub></th><th>Net Cost</th><th>Carbon Intensity</th>
               </tr>
             </thead>
             <tbody>
@@ -435,56 +375,53 @@
           </table>
         </div>
 
-        <div class="interactive-band" style="margin-top: 1.75rem;">
-          <div class="tea-split" style="margin-top: 0;">
+        <div class="interactive-plate" style="margin-top: 1.75rem;">
+          <!-- Row 1: Two Synchronized Interactive Charts (Break-Even Curve + Literature Scatter) -->
+          <div class="tea-grid-2">
+            <div>
+              <div class="sub-h" data-i18n="be_h">Live Break-Even Cost Curve (Drag to Scrub Power Price)</div>
+              <div class="sub-p" data-i18n="be_p">Shaded zone marks net-negative-cost H<sub>2</sub> production where H<sub>2</sub> credit exceeds electricity cost.</div>
+              <div class="canvas-wrap" style="padding: 0.45rem;">
+                <canvas id="breakeven-canvas" style="width: 100%; aspect-ratio: 460 / 290; cursor: ew-resize;"></canvas>
+              </div>
+            </div>
+
             <div>
               <div class="sub-h" data-i18n="bench_h">Interactive Literature Benchmark (Fig. 6f, Table S10)</div>
               <div class="sub-p" data-i18n="bench_p">Hover any marker for citation, wastewater matrix, electricity demand, and cost.</div>
               <div class="canvas-wrap" style="padding: 0.45rem;">
-                <canvas id="bench-canvas" style="width: 100%; aspect-ratio: 520 / 315;"></canvas>
+                <canvas id="bench-canvas" style="width: 100%; aspect-ratio: 460 / 290;"></canvas>
               </div>
             </div>
+          </div>
 
+          <!-- Row 2: Sensitivity Sliders Strip -->
+          <div class="band-controls" style="grid-template-columns: repeat(3, 1fr); margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); border-bottom: none; padding-bottom: 0; margin-bottom: 0;">
             <div>
-              <div class="sub-h" data-i18n="tea_sens_h">Sensitivity Calculator (SI Equations)</div>
-              <div class="sub-p" data-i18n="tea_sens_p">Test electricity price, H<sub>2</sub> credit, and emission factor to find the net-negative-cost threshold.</div>
-
-              <div class="slider-stack">
-                <div>
-                  <div class="ctrl-head">
-                    <span>Electricity price (Grid 0.50 / RE 0.00)</span>
-                    <span class="ctrl-val" id="tea-ep-val">0.00 RMB kWh<sup>&minus;1</sup></span>
-                  </div>
-                  <input id="tea-ep" type="range" min="0.00" max="1.00" step="0.02" value="0.00" />
-                </div>
-                <div>
-                  <div class="ctrl-head">
-                    <span>H<sub>2</sub> credit price (Grey 10 / Green 20)</span>
-                    <span class="ctrl-val" id="tea-h2p-val">20 RMB kg<sup>&minus;1</sup> H<sub>2</sub></span>
-                  </div>
-                  <input id="tea-h2p" type="range" min="5" max="45" step="1" value="20" />
-                </div>
-                <div>
-                  <div class="ctrl-head">
-                    <span>Emission factor (Grid 0.537 / RE 0.008)</span>
-                    <span class="ctrl-val" id="tea-cf-val">0.008 kg CO<sub>2</sub> kWh<sup>&minus;1</sup></span>
-                  </div>
-                  <input id="tea-cf" type="range" min="0.008" max="0.800" step="0.004" value="0.008" />
-                </div>
+              <div class="ctrl-head">
+                <span>Electricity price (Grid 0.50 / RE 0.00)</span>
+                <span class="ctrl-val" id="tea-ep-val">0.00 RMB kWh<sup>&minus;1</sup></span>
               </div>
-
-              <div class="mini-stats" style="grid-template-columns: repeat(2, 1fr);">
-                <div class="mini-stat">
-                  <div class="ms-l">Calculated Net Cost</div>
-                  <div class="ms-v" id="tea-calc-cost">&minus;5.30 RMB kg<sup>&minus;1</sup></div>
-                </div>
-                <div class="mini-stat">
-                  <div class="ms-l">Break-even Power Price</div>
-                  <div class="ms-v" id="tea-breakeven">0.20 RMB kWh<sup>&minus;1</sup></div>
-                </div>
-              </div>
-              <p class="footnote">Exact SI accounting: below the break-even electricity price, H<sub>2</sub> credit exceeds electrolysis power cost, achieving net-negative-cost mineralization.</p>
+              <input id="tea-ep" type="range" min="0.00" max="1.00" step="0.02" value="0.00" />
             </div>
+            <div>
+              <div class="ctrl-head">
+                <span>H<sub>2</sub> credit price (Grey 10 / Green 20)</span>
+                <span class="ctrl-val" id="tea-h2p-val">20 RMB kg<sup>&minus;1</sup> H<sub>2</sub></span>
+              </div>
+              <input id="tea-h2p" type="range" min="5" max="45" step="1" value="20" />
+            </div>
+            <div>
+              <div class="ctrl-head">
+                <span>Emission factor (Grid 0.537 / RE 0.008)</span>
+                <span class="ctrl-val" id="tea-cf-val">0.008 kg CO<sub>2</sub> kWh<sup>&minus;1</sup></span>
+              </div>
+              <input id="tea-cf" type="range" min="0.008" max="0.800" step="0.004" value="0.008" />
+            </div>
+          </div>
+
+          <div class="plate-caption">
+            <strong>Exact SI Accounting:</strong> Calculated Net Cost = <strong id="tea-calc-cost">&minus;5.30 RMB kg<sup>&minus;1</sup> TOC</strong> · Break-even Electricity Price = <strong id="tea-breakeven">0.20 RMB kWh<sup>&minus;1</sup></strong> (at current H<sub>2</sub> credit).
           </div>
         </div>
       </section>

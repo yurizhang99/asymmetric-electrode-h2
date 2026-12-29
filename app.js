@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Distill-Style Interactive Scientific Companion — Asymmetric Electrolysis
-   HiDPI Canvas rendering, contour isolines, scroll-spy TOC, exact SI TEA math
+   High-Craft Distill-Style Scientific Companion — Asymmetric Electrolysis
+   Synchronized HiDPI canvases, smooth preset tweening, electrode radar,
+   interactive break-even cost curve, and exact SI accounting equations.
    ========================================================================== */
 
 const I18N = {
@@ -19,28 +20,28 @@ const I18N = {
     toc_mv: '3. Operating Window', toc_pilot: '4. 2 kW Pilot &amp; TEA', toc_si: '5. Supplementary (SI)', toc_meth: 'Methods &amp; Citation',
     abs_h: 'Abstract',
     sim_h: '1. Geometric Transport–Ohmic Balance',
-    sim_p: 'Retaining Cl<sup>&minus;</sup> in the anolyte preserves low ohmic resistance and drives indirect organic mineralization, while tuning macroscopic electrode asymmetry (S<sub>a/c</sub>) and 3D mesh architecture governs cathodic OCl<sup>&minus;</sup> accessibility. Vary the parameters below—or drag directly across the trade-off curve—to explore the underlying physical balance (Figs. 4–5).',
+    sim_p: 'Retaining Cl<sup>&minus;</sup> in the anolyte preserves low ohmic resistance and drives indirect organic mineralization, while tuning macroscopic electrode asymmetry (S<sub>a/c</sub>) and 3D mesh architecture governs cathodic OCl<sup>&minus;</sup> accessibility. Click a regime preset below, drag any parameter, or scrub directly across the COMSOL trade-off plot (Figs. 4–5).',
+    preset_lbl: 'Regime presets:',
     c_sac: 'Area ratio (S<sub>a/c</sub>)', c_j: 'Current density (j)', c_mesh: 'Cathode geometry', c_nacl: 'Salinity regime',
     m_fe: 'Simulated FE<sub>HER</sub>', m_rohm: 'Total resistance R<sub>ohm,total</sub>', m_rcath: 'Catholyte resistance R<sub>catholyte</sub>', m_efield: 'Peak electric field |E|',
     fig_h: '2. Main Manuscript Figures',
     fig_p: 'Inspect Figures 1–6 at full resolution. Toggle the 2.5&times; optical magnifier to read fine axis scales and spectra inline, click any figure for fullscreen zoom, or select individual panels below.',
     btn_full: 'Fullscreen', panel_lbl: 'Panel breakdown:',
-    mv_h: '3. Operating Window &amp; Multivariate Decomposition',
-    mv_p: 'Principal component analysis across 69 run-level records (23 conditions in triplicate) captures 93.49% of total variance, separating an efficiency–selectivity axis (PC1 = 73.29%) from throughput–kinetics (PC2 = 20.19%). Explore the 2D response surface and Ridge regression drivers below (Figs. 2–3).',
+    mv_h: '3. Operating Window, Multivariate &amp; Electrode Screening',
+    mv_p: 'Principal component analysis across 69 run-level records captures 93.49% of total variance (PC1 = 73.29%, PC2 = 20.19%). Drag directly on the 2D contour surface, click Ridge drivers to animate their effect, or compare all four stable electrode pairs on the interactive radar chart (Figs. 2–3, Table S7).',
     surf_h: 'Interactive PC1 Response Surface (Cl<sup>&minus;</sup> &times; Phenol, Fig. 3c)',
     surf_p: 'Click or drag directly on the contour map to probe salinity and organic loading.',
     ridge_h: 'Standardized Ridge Regression Drivers (Fig. 3d)',
-    ridge_p: '&alpha; = 2.69, in-sample R&sup2; = 0.9942. Click any predictor or interaction to inspect its role.',
-    pair_h: 'Stable Electrode Pairs (120 min, Fig. 2c–d)',
-    pair_p: 'Ti/Ti<sub>4</sub>O<sub>7</sub>|2205 SS sustains &gt;95% FE<sub>HER</sub> across five 12 h cycles (60 h).',
-    shift_h: 'Salinity-Driven Oxidant Shift (Fig. 4)',
+    ridge_p: '&alpha; = 2.69, in-sample R&sup2; = 0.9942. Click any driver to inspect its role and demonstrate its shift on the contour map above.',
+    radar_h: 'Interactive Electrode Pair Radar (Table S7 · Fig. S5)',
+    radar_p: 'Toggle electrode pairs on/off or hover vertices to compare exact 120 min performance across 6 normalized metrics.',
     pilot_h: '4. 8 L / 2 kW Pilot Validation &amp; Economic Sensitivity',
     pilot_p: 'Validated over 100 h of repeated-batch electrolysis on conditioned Qinghai oilfield produced water (80 &deg;C, S<sub>a/c</sub> = 2.0, 10-mesh SS) within an electrolysis-only accounting boundary (Fig. 6).',
     scen_j: 'Current density:', scen_p: 'Scenario preset:',
+    be_h: 'Live Break-Even Cost Curve (Drag to Scrub Power Price)',
+    be_p: 'Shaded zone marks net-negative-cost H<sub>2</sub> production where H<sub>2</sub> credit exceeds electricity cost.',
     bench_h: 'Interactive Literature Benchmark (Fig. 6f, Table S10)',
     bench_p: 'Hover any marker for citation, wastewater matrix, electricity demand, and cost.',
-    tea_sens_h: 'Sensitivity Calculator (SI Equations)',
-    tea_sens_p: 'Test electricity price, H<sub>2</sub> credit, and emission factor to find the net-negative-cost threshold.',
     si_h: '5. Selected Supplementary Information',
     si_p: 'Curated supporting figures (Figs. S1–S37) and sortable quantitative tables (Tables S7, S9, S10) from the Electronic Supplementary Information. Click any figure for fullscreen inspection.',
     si_tbl_title: 'Key Supplementary Data Tables',
@@ -60,31 +61,31 @@ const I18N = {
     k3_l: '扣除产氢后净电耗', k3_s: '每 kg TOC 净耗电',
     k4_l: '净处理成本 (元/kg TOC)', k4_s: '绿电情景净盈利（产氢收益 &gt; 电费）',
     toc_h: '目录', toc_abs: '摘要', toc_sim: '1. 非对称传质机理', toc_fig: '2. 主文图集 (1–6)',
-    toc_mv: '3. 操作窗口与统计', toc_pilot: '4. 2 kW 中试与经济性', toc_si: '5. 补充材料 (SI)', toc_meth: '方法与引用',
+    toc_mv: '3. 操作窗口与电极雷达', toc_pilot: '4. 2 kW 中试与经济性', toc_si: '5. 补充材料 (SI)', toc_meth: '方法与引用',
     abs_h: '摘要 (Abstract)',
     sim_h: '1. 几何调控的传质—欧姆平衡',
-    sim_p: '在阳极室保留高浓度 Cl<sup>&minus;</sup> 可显著降低溶液欧姆电阻并驱动间接有机矿化，而通过宏观面积比 (S<sub>a/c</sub>) 与 3D 网孔结构可定向限制阴极 OCl<sup>&minus;</sup> 副反应。拖动下方参数或直接拖动权衡曲线体验动态平衡（Figs. 4–5）。',
+    sim_p: '点击下方典型工况预设即可平滑过渡演示，或自由拖动滑块与右侧 COMSOL 权衡曲线，直观观察宏观面积比 (S<sub>a/c</sub>) 与 3D 网孔如何平衡 OCl<sup>&minus;</sup> 抑制与欧姆电阻（Figs. 4–5）。',
+    preset_lbl: '工况预设（平滑动画切换）：',
     c_sac: '面积比 (S<sub>a/c</sub>)', c_j: '电流密度 (j)', c_mesh: '阴极结构', c_nacl: '盐度区间',
     m_fe: '模拟 FE<sub>HER</sub>', m_rohm: '总溶液电阻 R<sub>ohm,total</sub>', m_rcath: '阴极室电阻 R<sub>catholyte</sub>', m_efield: '峰值电场强度 |E|',
     fig_h: '2. 论文主图 (Figures 1–6)',
     fig_p: '浏览全部 6 张高清主图。可开启 2.5&times; 光学放大镜悬停细查坐标轴与谱峰，点击全屏缩放，或在下方切换分图解读。',
     btn_full: '全屏查看', panel_lbl: '分图导读：',
-    mv_h: '3. 操作窗口响应面与多变量统计分解',
-    mv_p: '基于 69 组实验记录的主成分分析解释了 93.49% 的总方差（PC1 = 73.29%，PC2 = 20.19%）。直接在下方 2D 等高线响应面上点击/拖动探索操作区间（Figs. 2–3）。',
+    mv_h: '3. 操作窗口响应面、岭回归与电极雷达对比',
+    mv_p: '基于 69 组实验记录的主成分分析解释了 93.49% 总方差。可直接在 2D 等高线图上拖动探索、点击岭回归因子联动演示其效应，并在右侧雷达图上自由勾选对比 4 组电极对（Figs. 2–3, Table S7）。',
     surf_h: '交互式 PC1 响应面等高线 (Cl<sup>&minus;</sup> &times; Phenol, Fig. 3c)',
     surf_p: '直接在等高线图上点击或拖动准星，实时观察盐度、苯酚浓度与温度的影响。',
     ridge_h: '标准化岭回归特征重要性 (Fig. 3d)',
-    ridge_p: '&alpha; = 2.69，样本内 R&sup2; = 0.9942。点击任意自变量或交互项查看物理解读。',
-    pair_h: '稳定电极对 120 min 性能对比 (Fig. 2c–d)',
-    pair_p: 'Ti/Ti<sub>4</sub>O<sub>7</sub>|2205 SS 在 60 h（5 &times; 12 h）循环中保持 &gt;95% FE<sub>HER</sub>。',
-    shift_h: '盐度驱动的氧化剂转变 (Fig. 4)',
-    pilot_h: '4. 8 L / 2 kW 中试验证与技术经济敏感性',
+    ridge_p: '&alpha; = 2.69，R&sup2; = 0.9942。点击任意驱动项可自动联动上方等高线图演示其方向性效应。',
+    radar_h: '交互式电极对多维性能雷达图 (Table S7 · Fig. S5)',
+    radar_p: '点击按钮开关任意电极对，悬停顶点查看 120 min 电解的精确数值对比。',
+    pilot_h: '4. 8 L / 2 kW 中试验证与技术经济盈亏曲线',
     pilot_p: '80 &deg;C 下对青海油田采出水连续运行 100 h 验证（S<sub>a/c</sub> = 2.0, 10-mesh SS），在纯电解系统边界内核算能耗、成本与碳排（Fig. 6）。',
     scen_j: '电流密度：', scen_p: '情景预设：',
+    be_h: '实时盈亏平衡成本曲线（直接在图上拖动调节电价）',
+    be_p: '下方淡绿阴影区代表副产绿氢收益超过电费支出的“负成本盈利区”。',
     bench_h: '交互式文献对标散点图 (Fig. 6f, Table S10)',
     bench_p: '悬停任意数据点查看文献来源、废水类型、电耗与成本。',
-    tea_sens_h: '技术经济敏感性计算器（SI 原始方程）',
-    tea_sens_p: '自由调节电价、副产氢收益与排放因子，实时测算负成本盈亏平衡电价。',
     si_h: '5. 精选补充材料图集与数据表',
     si_p: '精选自补充材料（Figs. S1–S37, Tables S7, S9, S10）的核心支撑图与可排序数据表。点击图片可全屏缩放。',
     si_tbl_title: '核心补充数据表 (Tables S7, S9, S10)',
@@ -106,31 +107,23 @@ function applyLanguage(lang) {
   updateLoupeButtonText();
 }
 
-// --- HiDPI Canvas Setup Helper ---
 function prepHiDPI(canvas, logicalW, logicalH) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-  const targetW = Math.round(logicalW * dpr);
-  const targetH = Math.round(logicalH * dpr);
-  if (canvas.width !== targetW || canvas.height !== targetH) {
-    canvas.width = targetW;
-    canvas.height = targetH;
-  }
+  const tw = Math.round(logicalW * dpr), th = Math.round(logicalH * dpr);
+  if (canvas.width !== tw || canvas.height !== th) { canvas.width = tw; canvas.height = th; }
   const ctx = canvas.getContext('2d');
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   return ctx;
 }
 
-// --- Tooltip ---
 function showTooltip(x, y, html) {
   const tt = document.getElementById('chart-tooltip');
   tt.innerHTML = html;
   tt.style.display = 'block';
-  tt.style.left = `${Math.min(window.innerWidth - 285, x + 14)}px`;
+  tt.style.left = `${Math.min(window.innerWidth - 290, x + 14)}px`;
   tt.style.top = `${Math.max(10, y - 14)}px`;
 }
-function hideTooltip() {
-  document.getElementById('chart-tooltip').style.display = 'none';
-}
+function hideTooltip() { document.getElementById('chart-tooltip').style.display = 'none'; }
 
 // --- 1. Main Figures + 2.5x Loupe ---
 const FIGURES = {
@@ -219,8 +212,7 @@ function renderFigure(figId) {
   const f = FIGURES[figId];
   document.querySelectorAll('#fig-tabs .tab-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.fig) === figId));
   const img = document.getElementById('fig-img');
-  img.src = f.img;
-  img.alt = f.heading;
+  img.src = f.img; img.alt = f.heading;
   document.getElementById('fig-heading').textContent = f.heading;
   document.getElementById('fig-caption').textContent = f.caption;
 
@@ -251,8 +243,7 @@ function initLoupe() {
   const ZOOM = 2.5;
   stage.addEventListener('mousemove', (e) => {
     if (!loupeEnabled) { lens.style.display = 'none'; return; }
-    const rect = img.getBoundingClientRect();
-    const sRect = stage.getBoundingClientRect();
+    const rect = img.getBoundingClientRect(), sRect = stage.getBoundingClientRect();
     const x = e.clientX - rect.left, y = e.clientY - rect.top;
     if (x < 0 || y < 0 || x > rect.width || y > rect.height) { lens.style.display = 'none'; return; }
     lens.style.display = 'block';
@@ -266,7 +257,7 @@ function initLoupe() {
   stage.addEventListener('mouseleave', () => { lens.style.display = 'none'; });
 }
 
-// --- 2. HiDPI Animated Reactor Mechanism Simulator ---
+// --- 2. Synchronized HiDPI Reactor + Dual-Axis COMSOL Trade-Off Plot ---
 const simState = { sac: 2.0, j: 50, mesh: '10', nacl: 'high', running: true };
 
 function lerpCurve(x, pts) {
@@ -291,8 +282,7 @@ const MESH_MOD = {
   '20':  { rohm: -0.015, rcath: -0.016, eScale: 0.89, fe: -1.15, label: '20-mesh SS' }
 };
 
-function computeSimMetrics() {
-  const { sac, j, mesh, nacl } = simState;
+function computeSimAt(sac, j, mesh, nacl) {
   const mod = MESH_MOD[mesh];
   const rohm = Math.max(0.20, lerpCurve(sac, PLATE_ROHM) + mod.rohm);
   const rcath = Math.max(0.09, lerpCurve(sac, PLATE_RCATH) + mod.rcath);
@@ -302,9 +292,99 @@ function computeSimMetrics() {
   return { rohm, rcath, efield, fe, mod };
 }
 
+function drawTradeoffCanvas() {
+  const canvas = document.getElementById('tradeoff-canvas');
+  if (!canvas) return;
+  const W = 400, H = 195;
+  const ctx = prepHiDPI(canvas, W, H);
+  const pad = { l: 42, r: 44, t: 24, b: 36 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Shaded balanced window (S_a/c = 1.75 to 2.25)
+  const xWin0 = pad.l + ((1.75 - 0.75) / 2.25) * pw;
+  const xWin1 = pad.l + ((2.25 - 0.75) / 2.25) * pw;
+  ctx.fillStyle = 'rgba(19, 60, 104, 0.065)';
+  ctx.fillRect(xWin0, pad.t, xWin1 - xWin0, ph);
+  ctx.font = '700 9.5px "Times New Roman", Times, serif';
+  ctx.fillStyle = '#133c68';
+  ctx.textAlign = 'center';
+  ctx.fillText('Optimal Sₐ/c ≈ 2', (xWin0 + xWin1) / 2, pad.t - 6);
+
+  // Grid & axes
+  ctx.strokeStyle = '#e6e2dc';
+  ctx.lineWidth = 1;
+  [0.25, 0.5, 0.75].forEach((f) => {
+    const y = pad.t + ph * f;
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+  });
+  ctx.strokeStyle = '#a8a29e';
+  ctx.strokeRect(pad.l, pad.t, pw, ph);
+
+  const mapX = (s) => pad.l + ((s - 0.75) / 2.25) * pw;
+  const mapFeY = (fe) => pad.t + ph - ((fe - 90) / 10) * ph;
+  const mapRY = (r) => pad.t + ph - ((r - 0.20) / 0.24) * ph;
+
+  // Plot FE_HER curve (teal, left axis 90-100%)
+  ctx.strokeStyle = '#0d766e';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let i = 0; i <= 45; i++) {
+    const s = 0.75 + (i / 45) * 2.25;
+    const { fe } = computeSimAt(s, simState.j, simState.mesh, simState.nacl);
+    const x = mapX(s), y = Math.max(pad.t, Math.min(pad.t + ph, mapFeY(fe)));
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  // Plot R_ohm,total curve (navy, right axis 0.20-0.44 Ohm)
+  ctx.strokeStyle = '#133c68';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let i = 0; i <= 45; i++) {
+    const s = 0.75 + (i / 45) * 2.25;
+    const { rohm } = computeSimAt(s, simState.j, simState.mesh, simState.nacl);
+    const x = mapX(s), y = Math.max(pad.t, Math.min(pad.t + ph, mapRY(rohm)));
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  // Active vertical scrub cursor + dots
+  const cur = computeSimAt(simState.sac, simState.j, simState.mesh, simState.nacl);
+  const cx = mapX(simState.sac);
+  ctx.save();
+  ctx.setLineDash([3, 3]);
+  ctx.strokeStyle = '#1a1918';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(cx, pad.t); ctx.lineTo(cx, pad.t + ph); ctx.stroke();
+  ctx.restore();
+
+  const feY = Math.max(pad.t, Math.min(pad.t + ph, mapFeY(cur.fe)));
+  const rY = Math.max(pad.t, Math.min(pad.t + ph, mapRY(cur.rohm)));
+  [[feY, '#0d766e'], [rY, '#133c68']].forEach(([y, col]) => {
+    ctx.fillStyle = col;
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(cx, y, 4.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  });
+
+  // Axis labels
+  ctx.font = '400 10px "Times New Roman", Times, serif';
+  ctx.fillStyle = '#0d766e'; ctx.textAlign = 'right';
+  [90, 95, 100].forEach((v) => ctx.fillText(`${v}%`, pad.l - 5, mapFeY(v) + 3));
+  ctx.fillStyle = '#133c68'; ctx.textAlign = 'left';
+  [0.20, 0.32, 0.44].forEach((v) => ctx.fillText(`${v.toFixed(2)}Ω`, pad.l + pw + 5, mapRY(v) + 3));
+
+  ctx.fillStyle = '#57534e'; ctx.textAlign = 'center';
+  [0.75, 1.0, 1.5, 2.0, 3.0].forEach((v) => ctx.fillText(String(v), mapX(v), pad.t + ph + 13));
+  ctx.font = '700 10.5px "Times New Roman", Times, serif';
+  ctx.fillText('Area ratio Sₐ/c (drag to scrub) · FE_HER (teal) vs R_ohm (navy)', pad.l + pw / 2, H - 6);
+}
+
 function updateSimulator() {
-  const { sac, j, mesh } = simState;
-  const { rohm, rcath, efield, fe, mod } = computeSimMetrics();
+  const { sac, j, mesh, nacl } = simState;
+  const { rohm, rcath, efield, fe, mod } = computeSimAt(sac, j, mesh, nacl);
 
   document.getElementById('sac-val').textContent = sac.toFixed(2);
   document.getElementById('sim-j-val').innerHTML = `${j} mA cm<sup>&minus;2</sup>`;
@@ -329,16 +409,28 @@ function updateSimulator() {
     descEl.textContent = `Localizes the near-cathode OCl⁻ depletion zone (FE_HER ${fe.toFixed(2)}%) while containing catholyte ohmic resistance (${rcath.toFixed(3)} Ω; total ${rohm.toFixed(3)} Ω).`;
   }
 
-  const t = (sac - 0.75) / (3.0 - 0.75);
-  const cx = 42 + t * (368 - 42);
-  const normPeak = Math.abs((sac - 2.0) / 1.25);
-  const cy = Math.min(138, 40 + 70 * normPeak * normPeak);
-  document.getElementById('tradeoff-cursor').setAttribute('x1', cx.toFixed(1));
-  document.getElementById('tradeoff-cursor').setAttribute('x2', cx.toFixed(1));
-  document.getElementById('tradeoff-dot').setAttribute('cx', cx.toFixed(1));
-  document.getElementById('tradeoff-dot').setAttribute('cy', cy.toFixed(1));
+  drawTradeoffCanvas();
 }
 
+// Smooth animated preset transition (Distill feel!)
+function animateSimTo(targetSac, targetMesh) {
+  simState.mesh = targetMesh;
+  document.querySelectorAll('#mesh-pills .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.mesh === targetMesh));
+  const startSac = simState.sac;
+  const startTime = performance.now();
+  const dur = 380;
+  function step(now) {
+    const t = Math.min(1, (now - startTime) / dur);
+    const ease = 1 - Math.pow(1 - t, 3);
+    simState.sac = Math.round((startSac + (targetSac - startSac) * ease) * 20) / 20;
+    document.getElementById('sac-slider').value = simState.sac.toFixed(2);
+    updateSimulator();
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+// Reactor Particle Animation
 const oclParticles = Array.from({ length: 24 }, (_, i) => ({
   x: 288 + (i * 19) % 160, y: 60 + (i * 29) % 150, vx: 0.34 + (i % 4) * 0.10
 }));
@@ -350,61 +442,41 @@ let animTick = 0;
 function drawReactorFrame() {
   const canvas = document.getElementById('reactor-canvas');
   if (!canvas) return;
-  const W = 560, H = 276;
+  const W = 560, H = 278;
   const ctx = prepHiDPI(canvas, W, H);
   const { sac, j, mesh, nacl } = simState;
-  const { fe } = computeSimMetrics();
+  const { fe } = computeSimAt(sac, j, mesh, nacl);
   if (simState.running) animTick += 0.04;
 
   ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(20, 24, 520, 214);
-  ctx.fillStyle = '#fafaf9';
-  ctx.fillRect(21, 25, 259, 212);
-  ctx.strokeStyle = '#d6d3d1';
-  ctx.lineWidth = 1.1;
-  ctx.strokeRect(20, 24, 520, 214);
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(20, 24, 520, 214);
+  ctx.fillStyle = '#fbfaf8'; ctx.fillRect(21, 25, 259, 212);
+  ctx.strokeStyle = '#d4cfc7'; ctx.lineWidth = 1.1; ctx.strokeRect(20, 24, 520, 214);
 
-  // Membrane
-  ctx.save();
-  ctx.setLineDash([5, 3]);
-  ctx.strokeStyle = '#78716c';
-  ctx.lineWidth = 1.8;
-  ctx.beginPath(); ctx.moveTo(280, 24); ctx.lineTo(280, 238); ctx.stroke();
-  ctx.restore();
+  ctx.save(); ctx.setLineDash([5, 3]); ctx.strokeStyle = '#78716c'; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.moveTo(280, 24); ctx.lineTo(280, 238); ctx.stroke(); ctx.restore();
 
   const anodeTop = 58, anodeH = 148, midY = anodeTop + anodeH / 2;
   const cathH = Math.max(44, Math.min(168, anodeH / sac));
   const cathY = midY - cathH / 2;
   const cathX = 468, cathW = mesh === 'plate' ? 14 : 18;
 
-  // Depletion zone halo
   const depR = 18 + sac * 18;
   const grad = ctx.createRadialGradient(cathX, midY, 4, cathX, midY, depR + 30);
-  grad.addColorStop(0, 'rgba(15, 118, 110, 0.09)');
-  grad.addColorStop(1, 'rgba(15, 118, 110, 0)');
-  ctx.fillStyle = grad;
-  ctx.fillRect(284, 26, 254, 210);
+  grad.addColorStop(0, 'rgba(13, 118, 110, 0.09)');
+  grad.addColorStop(1, 'rgba(13, 118, 110, 0)');
+  ctx.fillStyle = grad; ctx.fillRect(284, 26, 254, 210);
 
-  // Electric field streamlines
-  const nLines = 7;
-  for (let i = 0; i < nLines; i++) {
-    const f = i / (nLines - 1);
-    const y1 = anodeTop + 8 + f * (anodeH - 16);
-    const y2 = cathY + 5 + f * (cathH - 10);
-    const isEdge = sac > 2.25 && (i === 0 || i === nLines - 1);
-    ctx.save();
-    ctx.setLineDash([3, 3]);
+  for (let i = 0; i < 7; i++) {
+    const f = i / 6, y1 = anodeTop + 8 + f * (anodeH - 16), y2 = cathY + 5 + f * (cathH - 10);
+    const isEdge = sac > 2.25 && (i === 0 || i === 6);
+    ctx.save(); ctx.setLineDash([3, 3]);
     ctx.strokeStyle = isEdge ? '#9f1239' : '#a8a29e';
     ctx.lineWidth = isEdge ? 1.5 : 1;
-    ctx.beginPath();
-    ctx.moveTo(78, y1);
-    ctx.bezierCurveTo(215, y1, 345, y2, cathX, y2);
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(78, y1); ctx.bezierCurveTo(215, y1, 345, y2, cathX, y2); ctx.stroke();
     ctx.restore();
   }
 
-  // OCl- particles (bottom-to-top convective recirculation)
   const activeOcl = nacl === 'low' ? 4 : Math.round(7 + (3.2 - sac) * 5.5);
   const stopX = cathX - (sac >= 1.9 ? 38 + (sac - 1.9) * 26 : 6);
   for (let i = 0; i < Math.min(oclParticles.length, activeOcl); i++) {
@@ -412,37 +484,26 @@ function drawReactorFrame() {
     if (simState.running) {
       p.x += p.vx * (0.45 + j / 120);
       p.y -= 0.22;
-      if (p.y < 52 || p.x > stopX) {
-        p.x = 286 + Math.random() * 60;
-        p.y = 195 + Math.random() * 20;
-      }
+      if (p.y < 52 || p.x > stopX) { p.x = 286 + Math.random() * 60; p.y = 195 + Math.random() * 20; }
     }
     const alpha = Math.max(0.22, 1 - (p.x - 284) / (cathX - 280));
-    ctx.fillStyle = `rgba(180, 83, 9, ${alpha.toFixed(2)})`;
+    ctx.fillStyle = `rgba(184, 81, 26, ${alpha.toFixed(2)})`;
     ctx.beginPath(); ctx.arc(p.x, p.y, 2.3, 0, Math.PI * 2); ctx.fill();
   }
 
-  // Anode
-  ctx.fillStyle = '#0f4c81';
-  ctx.fillRect(64, anodeTop, 14, anodeH);
-
-  // Cathode
-  ctx.fillStyle = mesh === 'plate' ? '#1c1917' : '#f5f5f4';
+  ctx.fillStyle = '#133c68'; ctx.fillRect(64, anodeTop, 14, anodeH);
+  ctx.fillStyle = mesh === 'plate' ? '#1a1918' : '#f4f2ee';
   ctx.fillRect(cathX, cathY, cathW, cathH);
-  ctx.strokeStyle = '#1c1917';
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(cathX, cathY, cathW, cathH);
+  ctx.strokeStyle = '#1a1918'; ctx.lineWidth = 1.5; ctx.strokeRect(cathX, cathY, cathW, cathH);
   if (mesh !== 'plate') {
     const step = mesh === '4' ? 16 : mesh === '10' ? 9 : 5;
-    ctx.strokeStyle = '#44403c';
-    ctx.lineWidth = 0.9;
+    ctx.strokeStyle = '#44403c'; ctx.lineWidth = 0.9;
     for (let y = cathY + step; y < cathY + cathH - 2; y += step) {
       ctx.beginPath(); ctx.moveTo(cathX, y); ctx.lineTo(cathX + cathW, y); ctx.stroke();
     }
     ctx.beginPath(); ctx.moveTo(cathX + cathW / 2, cathY); ctx.lineTo(cathX + cathW / 2, cathY + cathH); ctx.stroke();
   }
 
-  // H2 bubbles (membrane-facing active surface; mesh venting downstream; Stokes-like buoyancy)
   const activeH2 = Math.max(8, Math.min(h2Bubbles.length, Math.round(6 + (j / 100) * 18 + (fe - 90) * 0.5)));
   const topCutoff = 52;
   const meshVentFactor = mesh === 'plate' ? 0.82 : mesh === '10' ? 1.18 : mesh === '4' ? 1.08 : 0.95;
@@ -451,8 +512,7 @@ function drawReactorFrame() {
     const b = h2Bubbles[i];
     const isBackVented = mesh !== 'plate' && b.side === 'back';
     if (simState.running) {
-      const buoyancyVy = (0.28 + 0.19 * Math.pow(b.r, 1.35)) * (0.75 + j / 160) * meshVentFactor;
-      b.y -= buoyancyVy;
+      b.y -= (0.28 + 0.19 * Math.pow(b.r, 1.35)) * (0.75 + j / 160) * meshVentFactor;
       b.x += (isBackVented ? 0.14 : -0.10) + Math.sin(animTick * 1.4 + b.phase) * 0.12;
       if (b.y < topCutoff || b.x < cathX - 38 || b.x > cathX + cathW + 34) {
         b.y = cathY + 4 + Math.random() * Math.max(10, cathH - 8);
@@ -461,16 +521,14 @@ function drawReactorFrame() {
       }
     }
     const fadeTop = Math.max(0, Math.min(1, (b.y - topCutoff) / 22));
-    ctx.strokeStyle = `rgba(15, 118, 110, ${(0.88 * fadeTop).toFixed(2)})`;
+    ctx.strokeStyle = `rgba(13, 118, 110, ${(0.88 * fadeTop).toFixed(2)})`;
     ctx.fillStyle = `rgba(240, 253, 250, ${(0.5 * fadeTop).toFixed(2)})`;
     ctx.lineWidth = 1.05;
     ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   }
 
-  // Crisp Times New Roman labels
   ctx.font = '700 11.5px "Times New Roman", Times, serif';
-  ctx.fillStyle = '#1c1917';
-  ctx.textAlign = 'center';
+  ctx.fillStyle = '#1a1918'; ctx.textAlign = 'center';
   ctx.fillText('Ti/Ti₄O₇ anode (+)', 71, 42);
   ctx.fillText(`${MESH_MOD[mesh].label} (−)`, 476, 42);
 
@@ -478,8 +536,7 @@ function drawReactorFrame() {
   ctx.fillStyle = '#78716c';
   ctx.fillText('18.0 cm²', 71, 228);
   ctx.fillText(`${(18 / sac).toFixed(1)} cm²`, 476, 228);
-  ctx.fillText('Nafion 117 membrane (10 mm gap) · Qualitative schematic (COMSOL trends)', 280, 257);
-
+  ctx.fillText('Nafion 117 membrane (10 mm gap) · Qualitative schematic (COMSOL trends)', 280, 258);
   ctx.fillStyle = '#57534e';
   ctx.fillText('Anolyte ↑ (15 mL/min)', 180, 228);
   ctx.fillText('Catholyte ↑ (OCl⁻ ● · H₂ ○)', 364, 228);
@@ -488,31 +545,26 @@ function drawReactorFrame() {
 }
 
 function initTradeoffScrub() {
-  const svg = document.getElementById('tradeoff-svg');
+  const canvas = document.getElementById('tradeoff-canvas');
   let dragging = false;
-  function updateFromEvent(e) {
-    const rect = svg.getBoundingClientRect();
-    const relX = ((e.clientX - rect.left) / rect.width) * 400;
-    const t = Math.max(0, Math.min(1, (relX - 42) / (368 - 42)));
-    const newSac = Math.round((0.75 + t * 2.25) * 20) / 20;
-    simState.sac = newSac;
-    document.getElementById('sac-slider').value = newSac.toFixed(2);
+  function scrub(e) {
+    const rect = canvas.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 400;
+    const t = Math.max(0, Math.min(1, (x - 42) / (400 - 42 - 44)));
+    simState.sac = Math.round((0.75 + t * 2.25) * 20) / 20;
+    document.getElementById('sac-slider').value = simState.sac.toFixed(2);
     updateSimulator();
   }
-  svg.style.cursor = 'ew-resize';
-  svg.addEventListener('mousedown', (e) => { dragging = true; updateFromEvent(e); });
-  window.addEventListener('mousemove', (e) => { if (dragging) updateFromEvent(e); });
+  canvas.addEventListener('mousedown', (e) => { dragging = true; scrub(e); });
+  window.addEventListener('mousemove', (e) => { if (dragging) scrub(e); });
   window.addEventListener('mouseup', () => { dragging = false; });
 }
 
-// --- 3. HiDPI 2D PC1 Response Surface with Contour Isolines ---
+// --- 3. 2D Contour Surface + Linked Ridge Drivers + Interactive Electrode Radar ---
 const owState = { cl: 2.0, ph: 800, t: 80, j: 50 };
 
 function evalOperatingModel(cl, ph, temp, j) {
-  const nCl = (cl - 0.25) / 1.75;
-  const nPh = (ph - 50) / 750;
-  const nT = (temp - 20) / 60;
-  const nJ = (j - 30) / 70;
+  const nCl = (cl - 0.25) / 1.75, nPh = (ph - 50) / 750, nT = (temp - 20) / 60, nJ = (j - 30) / 70;
   const pc1 = -0.65 + 2.75 * nCl + 1.55 * nCl * nPh + 0.95 * nPh * nT + 0.92 * nT + 0.45 * nPh - 0.38 * nJ * nCl;
   const volt = Math.max(3.10, 10.07 - 4.92 * Math.pow(nCl, 0.58) - 1.39 * nT + 1.40 * (nJ - 0.2857));
   const toc = Math.max(58, Math.min(99.2, 79.2 + 5.8 * nCl - 5.4 * nPh + 15.0 * nT + 2.6 * (nJ - 0.2857)));
@@ -520,12 +572,8 @@ function evalOperatingModel(cl, ph, temp, j) {
 }
 
 function colormapDistill(norm) {
-  // Muted warm-cream -> soft-teal -> deep Distill slate-blue
   const t = Math.max(0, Math.min(1, norm));
-  const r = Math.round(250 - 235 * Math.pow(t, 0.85));
-  const g = Math.round(248 - 172 * Math.pow(t, 1.05));
-  const b = Math.round(242 - 113 * Math.pow(t, 1.15));
-  return `rgb(${r},${g},${b})`;
+  return `rgb(${Math.round(251 - 232 * Math.pow(t, 0.85))},${Math.round(249 - 189 * Math.pow(t, 1.05))},${Math.round(244 - 140 * Math.pow(t, 1.15))})`;
 }
 
 function drawSurfaceCanvas() {
@@ -537,10 +585,7 @@ function drawSurfaceCanvas() {
   const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
 
   ctx.clearRect(0, 0, W, H);
-
-  const cols = 64, rows = 44;
-  const cw = pw / cols, ch = ph / rows;
-  const grid = [];
+  const cols = 64, rows = 44, cw = pw / cols, ch = ph / rows, grid = [];
   for (let i = 0; i < cols; i++) {
     grid[i] = [];
     const cl = 0.25 + (i / (cols - 1)) * 1.75;
@@ -553,23 +598,18 @@ function drawSurfaceCanvas() {
     }
   }
 
-  // Subtle contour isolines (PC1 = 0, 1, 2, 3, 4, 5)
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
-  ctx.lineWidth = 0.9;
-  const levels = [0, 1, 2, 3, 4, 5];
-  levels.forEach((lv) => {
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)'; ctx.lineWidth = 0.9;
+  [0, 1, 2, 3, 4, 5].forEach((lv) => {
     ctx.beginPath();
     for (let i = 0; i < cols - 1; i++) {
       for (let k = 0; k < rows - 1; k++) {
         const v00 = grid[i][k], v10 = grid[i + 1][k], v01 = grid[i][k + 1];
         if ((v00 < lv && v10 >= lv) || (v00 >= lv && v10 < lv)) {
-          const x = pad.l + (i + (lv - v00) / (v10 - v00)) * cw;
-          const y = pad.t + ph - (k + 0.5) * ch;
+          const x = pad.l + (i + (lv - v00) / (v10 - v00)) * cw, y = pad.t + ph - (k + 0.5) * ch;
           ctx.moveTo(x, y - ch * 0.45); ctx.lineTo(x, y + ch * 0.45);
         }
         if ((v00 < lv && v01 >= lv) || (v00 >= lv && v01 < lv)) {
-          const x = pad.l + (i + 0.5) * cw;
-          const y = pad.t + ph - (k + (lv - v00) / (v01 - v00)) * ch;
+          const x = pad.l + (i + 0.5) * cw, y = pad.t + ph - (k + (lv - v00) / (v01 - v00)) * ch;
           ctx.moveTo(x - cw * 0.45, y); ctx.lineTo(x + cw * 0.45, y);
         }
       }
@@ -577,65 +617,28 @@ function drawSurfaceCanvas() {
     ctx.stroke();
   });
 
-  // Frame & axes
-  ctx.strokeStyle = '#a8a29e';
-  ctx.lineWidth = 1;
-  ctx.strokeRect(pad.l, pad.t, pw, ph);
-
-  ctx.fillStyle = '#57534e';
-  ctx.font = '400 11px "Times New Roman", Times, serif';
-  ctx.textAlign = 'center';
-  [0.25, 0.75, 1.25, 1.75, 2.0].forEach((v) => {
-    const x = pad.l + ((v - 0.25) / 1.75) * pw;
-    ctx.fillText(v.toFixed(2), x, pad.t + ph + 15);
-  });
+  ctx.strokeStyle = '#a8a29e'; ctx.strokeRect(pad.l, pad.t, pw, ph);
+  ctx.fillStyle = '#57534e'; ctx.font = '400 11px "Times New Roman", Times, serif'; ctx.textAlign = 'center';
+  [0.25, 0.75, 1.25, 1.75, 2.0].forEach((v) => ctx.fillText(v.toFixed(2), pad.l + ((v - 0.25) / 1.75) * pw, pad.t + ph + 15));
   ctx.font = '700 11.5px "Times New Roman", Times, serif';
   ctx.fillText('Initial Cl⁻ (mol L⁻¹)', pad.l + pw / 2, H - 8);
 
-  ctx.font = '400 11px "Times New Roman", Times, serif';
-  ctx.textAlign = 'right';
-  [50, 250, 450, 650, 800].forEach((v) => {
-    const y = pad.t + ph - ((v - 50) / 750) * ph;
-    ctx.fillText(String(v), pad.l - 7, y + 3);
-  });
-  ctx.save();
-  ctx.translate(15, pad.t + ph / 2);
-  ctx.rotate(-Math.PI / 2);
-  ctx.textAlign = 'center';
-  ctx.font = '700 11.5px "Times New Roman", Times, serif';
-  ctx.fillText('Initial Phenol (mg L⁻¹)', 0, 0);
-  ctx.restore();
+  ctx.font = '400 11px "Times New Roman", Times, serif'; ctx.textAlign = 'right';
+  [50, 250, 450, 650, 800].forEach((v) => ctx.fillText(String(v), pad.l - 7, pad.t + ph - ((v - 50) / 750) * ph + 3));
+  ctx.save(); ctx.translate(15, pad.t + ph / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center';
+  ctx.font = '700 11.5px "Times New Roman", Times, serif'; ctx.fillText('Initial Phenol (mg L⁻¹)', 0, 0); ctx.restore();
 
-  // Colorbar
   const cbX = pad.l + pw + 12, cbW = 10;
-  for (let y = 0; y < ph; y++) {
-    ctx.fillStyle = colormapDistill(1 - y / ph);
-    ctx.fillRect(cbX, pad.t + y, cbW, 1.5);
-  }
-  ctx.strokeStyle = '#a8a29e';
-  ctx.strokeRect(cbX, pad.t, cbW, ph);
-  ctx.textAlign = 'left';
-  ctx.font = '400 10.5px "Times New Roman", Times, serif';
-  ctx.fillStyle = '#57534e';
-  ctx.fillText('6', cbX + 14, pad.t + 6);
-  ctx.fillText('2.5', cbX + 14, pad.t + ph / 2 + 3);
-  ctx.fillText('-1', cbX + 14, pad.t + ph);
+  for (let y = 0; y < ph; y++) { ctx.fillStyle = colormapDistill(1 - y / ph); ctx.fillRect(cbX, pad.t + y, cbW, 1.5); }
+  ctx.strokeStyle = '#a8a29e'; ctx.strokeRect(cbX, pad.t, cbW, ph);
+  ctx.textAlign = 'left'; ctx.font = '400 10.5px "Times New Roman", Times, serif'; ctx.fillStyle = '#57534e';
+  ctx.fillText('6', cbX + 14, pad.t + 6); ctx.fillText('2.5', cbX + 14, pad.t + ph / 2 + 3); ctx.fillText('-1', cbX + 14, pad.t + ph);
 
-  // Active Crosshair
   const px = pad.l + ((owState.cl - 0.25) / 1.75) * pw;
   const py = pad.t + ph - ((owState.ph - 50) / 750) * ph;
-  ctx.save();
-  ctx.setLineDash([3, 3]);
-  ctx.strokeStyle = '#1c1917';
-  ctx.beginPath();
-  ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t + ph);
-  ctx.moveTo(pad.l, py); ctx.lineTo(pad.l + pw, py);
-  ctx.stroke();
-  ctx.restore();
-
-  ctx.fillStyle = '#ffffff';
-  ctx.strokeStyle = '#1c1917';
-  ctx.lineWidth = 2;
+  ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = '#1a1918';
+  ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t + ph); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l + pw, py); ctx.stroke(); ctx.restore();
+  ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#1a1918'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.arc(px, py, 5.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 }
 
@@ -651,6 +654,24 @@ function updateOperatingWindow() {
   drawSurfaceCanvas();
 }
 
+function animateOperatingTo(cl, ph, t, j) {
+  const s0 = { ...owState }, t0 = performance.now(), dur = 360;
+  function step(now) {
+    const u = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - u, 3);
+    owState.cl = Math.round((s0.cl + (cl - s0.cl) * e) * 20) / 20;
+    owState.ph = Math.round((s0.ph + (ph - s0.ph) * e) / 25) * 25;
+    owState.t = Math.round((s0.t + (t - s0.t) * e) / 5) * 5;
+    owState.j = Math.round((s0.j + (j - s0.j) * e) / 5) * 5;
+    document.getElementById('ow-cl').value = owState.cl;
+    document.getElementById('ow-ph').value = owState.ph;
+    document.getElementById('ow-t').value = owState.t;
+    document.getElementById('ow-j').value = owState.j;
+    updateOperatingWindow();
+    if (u < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
 function initSurfaceInteraction() {
   const canvas = document.getElementById('surface-canvas');
   let dragging = false;
@@ -658,8 +679,7 @@ function initSurfaceInteraction() {
     const rect = canvas.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * 460;
     const y = ((e.clientY - rect.top) / rect.height) * 285;
-    const pad = { l: 54, r: 54, t: 18, b: 42 };
-    const pw = 460 - pad.l - pad.r, ph = 285 - pad.t - pad.b;
+    const pad = { l: 54, r: 54, t: 18, b: 42 }, pw = 460 - pad.l - pad.r, ph = 285 - pad.t - pad.b;
     owState.cl = Math.round((0.25 + Math.max(0, Math.min(1, (x - pad.l) / pw)) * 1.75) * 20) / 20;
     owState.ph = Math.round((50 + Math.max(0, Math.min(1, 1 - (y - pad.t) / ph)) * 750) / 25) * 25;
     document.getElementById('ow-cl').value = owState.cl;
@@ -671,44 +691,157 @@ function initSurfaceInteraction() {
   window.addEventListener('mouseup', () => { dragging = false; });
 }
 
-// --- 4. Ridge Regression ---
 const RIDGE = [
-  { name: 'Cl⁻', val: 0.67, desc: 'Strongest positive association (+0.67): elevated chloride boosts bulk conductivity, sharply lowering cell voltage and improving overall energy efficiency.' },
-  { name: 'Cl⁻ × Phenol', val: 0.40, desc: 'High organic loading consumes anodically generated RCS in the anolyte, channeling active chlorine into mineralization rather than cathodic crossover.' },
-  { name: 'Phenol × T', val: 0.23, desc: 'Higher temperature accelerates phenol mineralization kinetics at elevated organic loads.' },
-  { name: 'T', val: 0.22, desc: 'Heating to 80 °C reduces electrolyte viscosity and ohmic resistance, lowering operating cell voltage to 3.76 V.' },
-  { name: 'Sₐ/c × Cl⁻', val: 0.17, desc: 'Positive geometric-salinity interaction (+0.17): confirms that reactor asymmetry specifically protects cathodic H₂ selectivity under chloride-rich conditions.' },
-  { name: 'j × Cl⁻', val: -0.17, desc: 'Negative rate-salinity penalty (−0.17): high current density in concentrated brines amplifies anodic chlorine generation and cathodic electron diversion.' },
-  { name: 'Cl⁻ × T', val: 0.15, desc: 'Combined salinity and temperature maximize ionic mobility and minimize IR drop.' },
-  { name: 'Phenol', val: 0.14, desc: 'Higher organic concentration increases anodic oxidant demand and mineralization current efficiency.' },
-  { name: 'Mesh_10', val: 0.13, desc: 'Open 10-mesh 2205 SS relieves current crowding without creating stagnant near-wire OCl⁻ reduction zones.' }
+  { name: 'Cl⁻', val: 0.67, demo: [2.0, 200, 60, 50], desc: 'Strongest positive association (+0.67): elevated chloride boosts bulk conductivity, sharply lowering cell voltage and lifting PC1.' },
+  { name: 'Cl⁻ × Phenol', val: 0.40, demo: [2.0, 800, 80, 50], desc: 'High organic loading consumes anodically generated RCS in the anolyte, channeling active chlorine into mineralization rather than cathodic crossover.' },
+  { name: 'Phenol × T', val: 0.23, demo: [1.5, 800, 80, 50], desc: 'Higher temperature accelerates phenol mineralization kinetics at elevated organic loads.' },
+  { name: 'T', val: 0.22, demo: [2.0, 800, 80, 50], desc: 'Heating from 20 °C to 80 °C drops cell voltage from 5.15 V to 3.76 V and raises TOC removal from 79.6% to 94.6%.' },
+  { name: 'Sₐ/c × Cl⁻', val: 0.17, demo: [2.0, 400, 60, 50], desc: 'Positive geometric-salinity interaction (+0.17): confirms reactor asymmetry protects cathodic H₂ selectivity under chloride-rich conditions.' },
+  { name: 'j × Cl⁻', val: -0.17, demo: [1.5, 200, 40, 100], desc: 'Negative rate-salinity penalty (−0.17): high current density (100 mA cm⁻²) in concentrated brines amplifies anodic chlorine generation and cathodic electron diversion.' },
+  { name: 'Cl⁻ × T', val: 0.15, demo: [2.0, 400, 80, 50], desc: 'Combined salinity and temperature maximize ionic mobility and minimize IR drop.' },
+  { name: 'Phenol', val: 0.14, demo: [1.0, 800, 60, 50], desc: 'Higher organic concentration increases anodic oxidant demand and mineralization current efficiency (MCE).' },
+  { name: 'Mesh_10', val: 0.13, demo: [2.0, 800, 80, 50], desc: 'Open 10-mesh 2205 SS relieves current crowding without creating stagnant near-wire OCl⁻ reduction zones.' }
 ];
 
 function initRidge() {
-  const list = document.getElementById('ridge-list');
-  const exp = document.getElementById('ridge-explain');
-  function select(idx) {
+  const list = document.getElementById('ridge-list'), exp = document.getElementById('ridge-explain');
+  function select(idx, doDemo) {
     const r = RIDGE[idx];
     list.querySelectorAll('.ridge-row').forEach((el, i) => el.classList.toggle('active', i === idx));
     exp.innerHTML = `<strong>${r.name} (${r.val > 0 ? '+' : ''}${r.val.toFixed(2)}):</strong> ${r.desc}`;
+    if (doDemo && r.demo) animateOperatingTo(...r.demo);
   }
   RIDGE.forEach((r, idx) => {
     const row = document.createElement('div');
     row.className = 'ridge-row';
     const pos = r.val >= 0;
     const w = pos ? Math.min(72, (r.val / 0.70) * 70) : Math.min(24, (Math.abs(r.val) / 0.25) * 22);
-    row.innerHTML = `
-      <div class="ridge-name">${r.name}</div>
-      <div class="ridge-track"><div class="ridge-zero"></div><div class="ridge-bar ${pos ? 'pos' : 'neg'}" style="width:${w.toFixed(1)}%"></div></div>
-      <div class="ridge-val">${pos ? '+' : ''}${r.val.toFixed(2)}</div>
-    `;
-    row.addEventListener('click', () => select(idx));
+    row.innerHTML = `<div class="ridge-name">${r.name}</div><div class="ridge-track"><div class="ridge-zero"></div><div class="ridge-bar ${pos ? 'pos' : 'neg'}" style="width:${w.toFixed(1)}%"></div></div><div class="ridge-val">${pos ? '+' : ''}${r.val.toFixed(2)}</div>`;
+    row.addEventListener('click', () => select(idx, true));
     list.appendChild(row);
   });
-  select(4);
+  select(4, false);
 }
 
-// --- 5. Exact SI Pilot TEA + HiDPI Benchmark Scatter + Sortable Table S10 ---
+// --- Interactive 6-Metric Electrode Radar (Exact Table S7 Data) ---
+const RADAR_AXES = [
+  { key: 'fe', label: 'FE_HER (%)', min: 78, max: 100 },
+  { key: 'kh2', label: 'κ_H2 (mL/min)', min: 5.0, max: 7.0 },
+  { key: 'eta', label: 'η_TOC (%)', min: 55, max: 72 },
+  { key: 'mce', label: 'MCE (%)', min: 4.5, max: 6.5 },
+  { key: 'ee', label: 'EE_total (%)', min: 9, max: 16.5 },
+  { key: 'invEc', label: 'EC_TOC⁻¹', min: 0.3, max: 0.8 }
+];
+
+const ELECTRODE_PAIRS = [
+  { id: 'tiss', name: 'Ti/Ti₄O₇ | SS', color: '#133c68', fill: 'rgba(19, 60, 104, 0.16)', on: true,
+    vals: { fe: 96.64, kh2: 6.70, eta: 68.15, mce: 6.01, ee: 14.78, invEc: 1 / 1.50 }, rawEc: '1.50 kWh/g' },
+  { id: 'titi', name: 'Ti/Ti₄O₇ | Ti', color: '#0d766e', fill: 'rgba(13, 118, 110, 0.12)', on: true,
+    vals: { fe: 95.21, kh2: 6.67, eta: 61.85, mce: 5.24, ee: 10.40, invEc: 1 / 2.53 }, rawEc: '2.53 kWh/g' },
+  { id: 'russ', name: 'Ti/RuO₂-IrO₂ | SS', color: '#b8511a', fill: 'rgba(184, 81, 26, 0.12)', on: true,
+    vals: { fe: 82.56, kh2: 5.94, eta: 61.00, mce: 5.33, ee: 15.23, invEc: 1 / 1.40 }, rawEc: '1.40 kWh/g' },
+  { id: 'ruti', name: 'Ti/RuO₂-IrO₂ | Ti', color: '#78716c', fill: 'rgba(120, 113, 108, 0.10)', on: false,
+    vals: { fe: 86.61, kh2: 5.68, eta: 61.26, mce: 5.39, ee: 14.20, invEc: 1 / 1.57 }, rawEc: '1.57 kWh/g' }
+];
+let radarHitPoints = [];
+
+function drawRadarCanvas() {
+  const canvas = document.getElementById('radar-canvas');
+  if (!canvas) return;
+  const W = 420, H = 305;
+  const ctx = prepHiDPI(canvas, W, H);
+  const cx = W / 2, cy = H / 2 + 4, R = 104, N = RADAR_AXES.length;
+
+  ctx.clearRect(0, 0, W, H);
+  radarHitPoints = [];
+
+  // Concentric hex grid
+  [0.25, 0.5, 0.75, 1.0].forEach((f) => {
+    ctx.strokeStyle = f === 1 ? '#a8a29e' : '#e6e2dc';
+    ctx.lineWidth = f === 1 ? 1.1 : 0.9;
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const a = -Math.PI / 2 + (i % N) * (Math.PI * 2 / N);
+      const x = cx + Math.cos(a) * R * f, y = cy + Math.sin(a) * R * f;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  });
+
+  // Spokes & Axis labels
+  ctx.font = '700 10.5px "Times New Roman", Times, serif';
+  ctx.fillStyle = '#44403c';
+  RADAR_AXES.forEach((ax, i) => {
+    const a = -Math.PI / 2 + i * (Math.PI * 2 / N);
+    ctx.strokeStyle = '#e6e2dc'; ctx.lineWidth = 0.9;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); ctx.stroke();
+    const lx = cx + Math.cos(a) * (R + 22), ly = cy + Math.sin(a) * (R + 18);
+    ctx.textAlign = Math.abs(Math.cos(a)) < 0.2 ? 'center' : Math.cos(a) > 0 ? 'left' : 'right';
+    ctx.fillText(ax.label, lx, ly + 3);
+  });
+
+  // Polygons
+  ELECTRODE_PAIRS.forEach((pair) => {
+    if (!pair.on) return;
+    ctx.beginPath();
+    const pts = [];
+    RADAR_AXES.forEach((ax, i) => {
+      const norm = Math.max(0.1, Math.min(1, (pair.vals[ax.key] - ax.min) / (ax.max - ax.min)));
+      const a = -Math.PI / 2 + i * (Math.PI * 2 / N);
+      const x = cx + Math.cos(a) * R * norm, y = cy + Math.sin(a) * R * norm;
+      pts.push({ x, y, ax, pair });
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = pair.fill; ctx.fill();
+    ctx.strokeStyle = pair.color; ctx.lineWidth = 2; ctx.stroke();
+
+    pts.forEach((pt) => {
+      ctx.fillStyle = pair.color; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, 3.6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      radarHitPoints.push(pt);
+    });
+  });
+}
+
+function initRadar() {
+  const legend = document.getElementById('radar-legend');
+  ELECTRODE_PAIRS.forEach((pair) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'radar-toggle' + (pair.on ? ' active' : '');
+    btn.innerHTML = `<span class="radar-dot" style="background:${pair.color};"></span>${pair.name}`;
+    btn.addEventListener('click', () => {
+      pair.on = !pair.on;
+      btn.classList.toggle('active', pair.on);
+      drawRadarCanvas();
+    });
+    legend.appendChild(btn);
+  });
+
+  const canvas = document.getElementById('radar-canvas');
+  canvas.addEventListener('mousemove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = ((e.clientX - rect.left) / rect.width) * 420;
+    const my = ((e.clientY - rect.top) / rect.height) * 305;
+    let hit = null;
+    for (const pt of radarHitPoints) {
+      if (Math.hypot(mx - pt.x, my - pt.y) <= 9) { hit = pt; break; }
+    }
+    if (hit) {
+      canvas.style.cursor = 'pointer';
+      const v = hit.ax.key === 'invEc' ? hit.pair.rawEc : hit.pair.vals[hit.ax.key];
+      showTooltip(e.clientX, e.clientY, `<strong>${hit.pair.name}</strong><br/>${hit.ax.label}: <strong>${v}</strong>`);
+    } else {
+      canvas.style.cursor = 'default';
+      hideTooltip();
+    }
+  });
+  canvas.addEventListener('mouseleave', hideTooltip);
+  drawRadarCanvas();
+}
+
+// --- 4. Pilot TEA + Live Break-Even Cost Curve + Literature Benchmark Scatter ---
 const S10_ROWS = [
   { src: 'Ukundimana et al. (2018)', tag: '', ww: 'UF landfill leachate', proc: 'BDD-EO', j: 6, ec: 61.41, cost: 30.71, co2: 32.95, ecTxt: '61.41', costTxt: '30.71', co2Txt: '32.95' },
   { src: 'Ukundimana et al. (2018)', tag: '', ww: 'UF landfill leachate', proc: 'BDD-EO', j: 12, ec: 106.90, cost: 53.45, co2: 57.36, ecTxt: '106.90', costTxt: '53.45', co2Txt: '57.36' },
@@ -731,6 +864,99 @@ const PILOT = {
 const pilotState = { j: '10', power: 're', ep: 0.00, h2p: 20, cf: 0.008 };
 let benchHitPoints = [];
 
+function drawBreakevenCanvas() {
+  const canvas = document.getElementById('breakeven-canvas');
+  if (!canvas) return;
+  const W = 460, H = 290;
+  const ctx = prepHiDPI(canvas, W, H);
+  const pad = { l: 54, r: 22, t: 22, b: 42 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+  ctx.clearRect(0, 0, W, H);
+  const minY = -15, maxY = 35;
+  const mapX = (ep) => pad.l + ep * pw;
+  const mapY = (c) => pad.t + ph - ((c - minY) / (maxY - minY)) * ph;
+
+  // Shaded Net-Negative-Cost (Profit) Zone (< 0 RMB)
+  const yZero = mapY(0);
+  ctx.fillStyle = 'rgba(13, 118, 110, 0.08)';
+  ctx.fillRect(pad.l, yZero, pw, pad.t + ph - yZero);
+  ctx.font = '700 9.5px "Times New Roman", Times, serif';
+  ctx.fillStyle = '#0d766e'; ctx.textAlign = 'right';
+  ctx.fillText('Net-negative-cost (profit) zone', pad.l + pw - 6, pad.t + ph - 7);
+
+  // Horizontal gridlines & Zero line
+  ctx.strokeStyle = '#f4f2ee'; ctx.lineWidth = 1;
+  [-10, 10, 20, 30].forEach((v) => {
+    const y = mapY(v); ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+  });
+  ctx.strokeStyle = '#0d766e'; ctx.setLineDash([4, 3]);
+  ctx.beginPath(); ctx.moveTo(pad.l, yZero); ctx.lineTo(pad.l + pw, yZero); ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.strokeStyle = '#a8a29e'; ctx.strokeRect(pad.l, pad.t, pw, ph);
+
+  // Plot 10 mA cm-2 (navy) and 50 mA cm-2 (sienna) lines
+  [['10', '#133c68', '10 mA cm⁻²'], ['50', '#b8511a', '50 mA cm⁻²']].forEach(([key, col, lbl]) => {
+    const d = PILOT[key];
+    const y0 = mapY(d.grossKwh * 0 - d.h2KgPerKgToc * pilotState.h2p);
+    const y1 = mapY(d.grossKwh * 1.0 - d.h2KgPerKgToc * pilotState.h2p);
+    const isActive = pilotState.j === key;
+    ctx.strokeStyle = col;
+    ctx.lineWidth = isActive ? 2.4 : 1.4;
+    ctx.beginPath(); ctx.moveTo(mapX(0), Math.max(pad.t, Math.min(pad.t + ph, y0))); ctx.lineTo(mapX(1), Math.max(pad.t, Math.min(pad.t + ph, y1))); ctx.stroke();
+
+    // Break-even intersection dot on y=0
+    const be = (d.h2KgPerKgToc * pilotState.h2p) / d.grossKwh;
+    if (be >= 0 && be <= 1) {
+      ctx.fillStyle = '#ffffff'; ctx.strokeStyle = col; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(mapX(be), yZero, 3.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+
+    // Current electricity price marker
+    const curCost = d.grossKwh * pilotState.ep - d.h2KgPerKgToc * pilotState.h2p;
+    const cy = Math.max(pad.t, Math.min(pad.t + ph, mapY(curCost)));
+    ctx.fillStyle = col; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(mapX(pilotState.ep), cy, isActive ? 5 : 3.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  });
+
+  // Draggable vertical cursor for current electricity price
+  const cx = mapX(pilotState.ep);
+  ctx.save(); ctx.setLineDash([2, 2]); ctx.strokeStyle = '#1a1918'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(cx, pad.t); ctx.lineTo(cx, pad.t + ph); ctx.stroke(); ctx.restore();
+
+  // Axes & Legend
+  ctx.font = '400 11px "Times New Roman", Times, serif'; ctx.fillStyle = '#57534e'; ctx.textAlign = 'center';
+  [0, 0.2, 0.4, 0.5, 0.6, 0.8, 1.0].forEach((v) => ctx.fillText(v.toFixed(1), mapX(v), pad.t + ph + 15));
+  ctx.font = '700 11.5px "Times New Roman", Times, serif';
+  ctx.fillText('Electricity price (RMB kWh⁻¹)', pad.l + pw / 2, H - 7);
+
+  ctx.textAlign = 'right'; ctx.font = '400 11px "Times New Roman", Times, serif';
+  [-10, 0, 10, 20, 30].forEach((v) => ctx.fillText(String(v), pad.l - 7, mapY(v) + 3));
+  ctx.save(); ctx.translate(15, pad.t + ph / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center';
+  ctx.font = '700 11.5px "Times New Roman", Times, serif'; ctx.fillText('Net cost (RMB kg⁻¹ TOC)', 0, 0); ctx.restore();
+
+  ctx.font = '700 10px "Times New Roman", Times, serif'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#133c68'; ctx.fillText('— 10 mA cm⁻²', pad.l + 8, pad.t + 14);
+  ctx.fillStyle = '#b8511a'; ctx.fillText('— 50 mA cm⁻²', pad.l + 92, pad.t + 14);
+}
+
+function initBreakevenScrub() {
+  const canvas = document.getElementById('breakeven-canvas');
+  let dragging = false;
+  function scrub(e) {
+    const rect = canvas.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 460;
+    const ep = Math.max(0, Math.min(1, (x - 54) / (460 - 54 - 22)));
+    pilotState.ep = Math.round(ep * 50) / 50;
+    document.getElementById('tea-ep').value = pilotState.ep.toFixed(2);
+    updatePilotAndTEA();
+  }
+  canvas.addEventListener('mousedown', (e) => { dragging = true; scrub(e); });
+  window.addEventListener('mousemove', (e) => { if (dragging) scrub(e); });
+  window.addEventListener('mouseup', () => { dragging = false; });
+}
+
 function updatePilotAndTEA() {
   const d = PILOT[pilotState.j];
   const h2CarbonOffset = pilotState.power === 're' ? 0.4 : 30.0;
@@ -749,86 +975,61 @@ function updatePilotAndTEA() {
   document.getElementById('tea-ep-val').innerHTML = `${pilotState.ep.toFixed(2)} RMB kWh<sup>&minus;1</sup>`;
   document.getElementById('tea-h2p-val').innerHTML = `${pilotState.h2p} RMB kg<sup>&minus;1</sup> H<sub>2</sub>`;
   document.getElementById('tea-cf-val').innerHTML = `${pilotState.cf.toFixed(3)} kg CO<sub>2</sub> kWh<sup>&minus;1</sup>`;
-  document.getElementById('tea-calc-cost').innerHTML = `${netCost < 0 ? '&minus;' : ''}${Math.abs(netCost).toFixed(2)} RMB kg<sup>&minus;1</sup>`;
+  document.getElementById('tea-calc-cost').innerHTML = `${netCost < 0 ? '&minus;' : ''}${Math.abs(netCost).toFixed(2)} RMB kg<sup>&minus;1</sup> TOC`;
   document.getElementById('tea-breakeven').innerHTML = `${breakEven.toFixed(2)} RMB kWh<sup>&minus;1</sup>`;
 
+  drawBreakevenCanvas();
   drawBenchmarkPlot();
 }
 
 function drawBenchmarkPlot() {
   const canvas = document.getElementById('bench-canvas');
   if (!canvas) return;
-  const W = 520, H = 315;
+  const W = 460, H = 290;
   const ctx = prepHiDPI(canvas, W, H);
-  const pad = { l: 58, r: 22, t: 20, b: 44 };
+  const pad = { l: 54, r: 20, t: 22, b: 42 };
   const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
 
   ctx.clearRect(0, 0, W, H);
   benchHitPoints = [];
 
-  // Gridlines
-  ctx.strokeStyle = '#f5f5f4';
-  ctx.lineWidth = 1;
-  [50, 100, 150, 200, 250, 300].forEach((v) => {
+  ctx.strokeStyle = '#f4f2ee'; ctx.lineWidth = 1;
+  [100, 200, 300].forEach((v) => {
     const y = pad.t + ph - (v / 350) * ph;
     ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
   });
+  ctx.strokeStyle = '#a8a29e'; ctx.strokeRect(pad.l, pad.t, pw, ph);
 
-  // Axes
-  ctx.strokeStyle = '#a8a29e';
-  ctx.strokeRect(pad.l, pad.t, pw, ph);
-
-  ctx.fillStyle = '#57534e';
-  ctx.font = '400 11px "Times New Roman", Times, serif';
-  ctx.textAlign = 'center';
-  [0, 40, 80, 120, 160, 180].forEach((v) => {
-    const x = pad.l + (v / 180) * pw;
-    ctx.fillText(String(v), x, pad.t + ph + 15);
-  });
+  ctx.fillStyle = '#57534e'; ctx.font = '400 11px "Times New Roman", Times, serif'; ctx.textAlign = 'center';
+  [0, 40, 80, 120, 160, 180].forEach((v) => ctx.fillText(String(v), pad.l + (v / 180) * pw, pad.t + ph + 15));
   ctx.font = '700 11.5px "Times New Roman", Times, serif';
-  ctx.fillText('Representative current density (mA cm⁻²)', pad.l + pw / 2, H - 8);
+  ctx.fillText('Representative current density (mA cm⁻²)', pad.l + pw / 2, H - 7);
 
-  ctx.textAlign = 'right';
-  ctx.font = '400 11px "Times New Roman", Times, serif';
-  [0, 100, 200, 300, 350].forEach((v) => {
-    const y = pad.t + ph - (v / 350) * ph;
-    ctx.fillText(String(v), pad.l - 7, y + 3);
-  });
-  ctx.save();
-  ctx.translate(15, pad.t + ph / 2);
-  ctx.rotate(-Math.PI / 2);
-  ctx.textAlign = 'center';
-  ctx.font = '700 11.5px "Times New Roman", Times, serif';
-  ctx.fillText('Electricity demand (kWh kg⁻¹ TOC)', 0, 0);
-  ctx.restore();
+  ctx.textAlign = 'right'; ctx.font = '400 11px "Times New Roman", Times, serif';
+  [0, 100, 200, 300, 350].forEach((v) => ctx.fillText(String(v), pad.l - 7, pad.t + ph - (v / 350) * ph + 3));
+  ctx.save(); ctx.translate(15, pad.t + ph / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center';
+  ctx.font = '700 11.5px "Times New Roman", Times, serif'; ctx.fillText('Electricity demand (kWh kg⁻¹ TOC)', 0, 0); ctx.restore();
 
   S10_ROWS.forEach((row) => {
-    const x = pad.l + (row.j / 180) * pw;
-    const y = pad.t + ph - (row.ec / 350) * ph;
-    const r = row.ours ? 7 : Math.max(4.2, Math.min(10.5, 3.6 + row.cost / 22));
+    const x = pad.l + (row.j / 180) * pw, y = pad.t + ph - (row.ec / 350) * ph;
+    const r = row.ours ? 6.8 : Math.max(4, Math.min(10, 3.4 + row.cost / 22));
     const isSel = row.ours && String(row.j) === pilotState.j;
 
     ctx.beginPath();
     if (row.ours) {
       ctx.moveTo(x, y - r); ctx.lineTo(x + r, y); ctx.lineTo(x, y + r); ctx.lineTo(x - r, y); ctx.closePath();
-      ctx.fillStyle = isSel ? '#0f4c81' : '#1c1917';
-      ctx.fill();
-      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke();
-
-      ctx.font = '700 10.5px "Times New Roman", Times, serif';
-      ctx.fillStyle = isSel ? '#0f4c81' : '#1c1917';
-      ctx.textAlign = 'left';
-      ctx.fillText(row.tag, x + 10, y + 3.5);
+      ctx.fillStyle = isSel ? '#133c68' : '#1a1918'; ctx.fill();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.4; ctx.stroke();
+      ctx.font = '700 10px "Times New Roman", Times, serif'; ctx.fillStyle = isSel ? '#133c68' : '#1a1918'; ctx.textAlign = 'left';
+      ctx.fillText(row.tag, x + 9, y + 3);
     } else {
       ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(120, 113, 108, 0.28)';
-      ctx.fill();
+      ctx.fillStyle = 'rgba(120, 113, 108, 0.28)'; ctx.fill();
       ctx.strokeStyle = '#57534e'; ctx.lineWidth = 1; ctx.stroke();
       if (row.tag) {
-        ctx.font = '400 10px "Times New Roman", Times, serif';
-        ctx.fillStyle = '#78716c';
-        ctx.textAlign = row.j > 130 ? 'right' : 'left';
-        ctx.fillText(row.tag, row.j > 130 ? x - r - 4 : x + r + 4, y + 3);
+        ctx.font = '400 9.8px "Times New Roman", Times, serif'; ctx.fillStyle = '#78716c';
+        ctx.textAlign = row.j > 125 ? 'right' : 'left';
+        ctx.fillText(row.tag, row.j > 125 ? x - r - 4 : x + r + 4, y + 3);
       }
     }
     benchHitPoints.push({ x, y, r: r + 5, row });
@@ -839,24 +1040,14 @@ function initBenchmarkHover() {
   const canvas = document.getElementById('bench-canvas');
   canvas.addEventListener('mousemove', (e) => {
     const rect = canvas.getBoundingClientRect();
-    const mx = ((e.clientX - rect.left) / rect.width) * 520;
-    const my = ((e.clientY - rect.top) / rect.height) * 315;
+    const mx = ((e.clientX - rect.left) / rect.width) * 460;
+    const my = ((e.clientY - rect.top) / rect.height) * 290;
     let hit = null;
-    for (const pt of benchHitPoints) {
-      if (Math.hypot(mx - pt.x, my - pt.y) <= pt.r) { hit = pt.row; break; }
-    }
+    for (const pt of benchHitPoints) { if (Math.hypot(mx - pt.x, my - pt.y) <= pt.r) { hit = pt.row; break; } }
     if (hit) {
       canvas.style.cursor = 'pointer';
-      showTooltip(e.clientX, e.clientY, `
-        <strong>${hit.src}</strong><br/>
-        ${hit.ww} · ${hit.proc}<br/>
-        j = ${hit.j} mA cm⁻² · EC = ${hit.ecTxt} kWh kg⁻¹ TOC<br/>
-        Grid cost: ${hit.costTxt} RMB kg⁻¹ · CO₂: ${hit.co2Txt} kg kg⁻¹
-      `);
-    } else {
-      canvas.style.cursor = 'default';
-      hideTooltip();
-    }
+      showTooltip(e.clientX, e.clientY, `<strong>${hit.src}</strong><br/>${hit.ww} · ${hit.proc}<br/>j = ${hit.j} mA cm⁻² · EC = ${hit.ecTxt} kWh kg⁻¹ TOC<br/>Grid cost: ${hit.costTxt} RMB kg⁻¹ · CO₂: ${hit.co2Txt} kg kg⁻¹`);
+    } else { canvas.style.cursor = 'default'; hideTooltip(); }
   });
   canvas.addEventListener('mouseleave', hideTooltip);
 }
@@ -865,15 +1056,10 @@ let s10Sort = { key: 'ec', asc: true };
 function renderTableS10() {
   const tbody = document.getElementById('s10-tbody');
   const sorted = [...S10_ROWS].sort((a, b) => s10Sort.asc ? a[s10Sort.key] - b[s10Sort.key] : b[s10Sort.key] - a[s10Sort.key]);
-  tbody.innerHTML = sorted.map((r) => `
-    <tr class="${r.ours ? 'is-best' : ''}">
-      <td>${r.src}</td><td>${r.ww}</td><td>${r.proc}</td>
-      <td class="num">${r.j}</td><td class="num">${r.ecTxt}</td><td class="num">${r.costTxt}</td><td class="num">${r.co2Txt}</td>
-    </tr>
-  `).join('');
+  tbody.innerHTML = sorted.map((r) => `<tr class="${r.ours ? 'is-best' : ''}"><td>${r.src}</td><td>${r.ww}</td><td>${r.proc}</td><td class="num">${r.j}</td><td class="num">${r.ecTxt}</td><td class="num">${r.costTxt}</td><td class="num">${r.co2Txt}</td></tr>`).join('');
 }
 
-// --- 6. Supplementary Gallery ---
+// --- 5. Supplementary Gallery + Lightbox + Scroll-Spy ---
 const SI_FIGURES = [
   { id: 'Fig. S2',  cat: 'electrode', img: 'assets/si/figS2.png',  title: 'Counter-electrode-dependent cathodic LSV curves showing cross-electrode oxidant competition.' },
   { id: 'Fig. S5',  cat: 'electrode', img: 'assets/si/figS5.png',  title: 'Eight-metric radar comparison across stable anode–cathode pairs.' },
@@ -896,35 +1082,23 @@ function renderSIGrid(cat = 'all') {
   items.forEach((item) => {
     const card = document.createElement('div');
     card.className = 'si-card';
-    card.innerHTML = `
-      <div class="si-thumb"><img src="${item.img}" alt="${item.id}" loading="lazy" /></div>
-      <div class="si-id">${item.id}</div>
-      <div class="si-title">${item.title}</div>
-    `;
+    card.innerHTML = `<div class="si-thumb"><img src="${item.img}" alt="${item.id}" loading="lazy" /></div><div class="si-id">${item.id}</div><div class="si-title">${item.title}</div>`;
     card.addEventListener('click', () => openLightboxWith(item.img, `${item.id} | ${item.title}`));
     grid.appendChild(card);
   });
 }
 
-// --- 7. Lightbox & Scroll-Spy TOC ---
 let lbZoom = 1;
 function openLightboxWith(src, title) {
   lbZoom = 1;
   const img = document.getElementById('lb-img');
-  img.src = src;
-  img.style.transform = 'scale(1)';
+  img.src = src; img.style.transform = 'scale(1)';
   document.getElementById('lightbox-title').textContent = title;
   document.getElementById('lightbox').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
-function closeLightbox() {
-  document.getElementById('lightbox').classList.remove('open');
-  document.body.style.overflow = '';
-}
-function setZoom(z) {
-  lbZoom = Math.max(0.75, Math.min(3, z));
-  document.getElementById('lb-img').style.transform = `scale(${lbZoom})`;
-}
+function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); document.body.style.overflow = ''; }
+function setZoom(z) { lbZoom = Math.max(0.75, Math.min(3, z)); document.getElementById('lb-img').style.transform = `scale(${lbZoom})`; }
 
 function initScrollSpy() {
   const sections = Array.from(document.querySelectorAll('.art-section'));
@@ -932,8 +1106,7 @@ function initScrollSpy() {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        const id = entry.target.id;
-        tocLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
+        tocLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`));
       }
     });
   }, { rootMargin: '-20% 0px -65% 0px' });
@@ -945,18 +1118,24 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btn-en').addEventListener('click', () => applyLanguage('en'));
   document.getElementById('btn-zh').addEventListener('click', () => applyLanguage('zh'));
 
+  // Presets with smooth tweening
+  document.querySelectorAll('.preset-chip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.dataset.preset;
+      if (p === 'low') animateSimTo(0.75, 'plate');
+      if (p === 'opt') animateSimTo(2.00, '10');
+      if (p === 'high') animateSimTo(3.00, 'plate');
+      if (p === 'fine') animateSimTo(2.00, '20');
+    });
+  });
+
   document.querySelectorAll('#fig-tabs .tab-btn').forEach((b) => b.addEventListener('click', () => renderFigure(Number(b.dataset.fig))));
   document.getElementById('loupe-toggle').addEventListener('click', () => {
-    loupeEnabled = !loupeEnabled;
-    updateLoupeButtonText();
+    loupeEnabled = !loupeEnabled; updateLoupeButtonText();
     if (!loupeEnabled) document.getElementById('loupe-lens').style.display = 'none';
   });
-  document.getElementById('open-lb-btn').addEventListener('click', () => {
-    const f = FIGURES[activeFig]; openLightboxWith(f.img, f.heading);
-  });
-  document.getElementById('fig-stage').addEventListener('click', () => {
-    if (!loupeEnabled) { const f = FIGURES[activeFig]; openLightboxWith(f.img, f.heading); }
-  });
+  document.getElementById('open-lb-btn').addEventListener('click', () => { const f = FIGURES[activeFig]; openLightboxWith(f.img, f.heading); });
+  document.getElementById('fig-stage').addEventListener('click', () => { if (!loupeEnabled) { const f = FIGURES[activeFig]; openLightboxWith(f.img, f.heading); } });
   initLoupe();
 
   document.getElementById('lb-close').addEventListener('click', closeLightbox);
@@ -968,10 +1147,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('sac-slider').addEventListener('input', (e) => { simState.sac = parseFloat(e.target.value); updateSimulator(); });
   document.getElementById('sim-j-slider').addEventListener('input', (e) => { simState.j = parseInt(e.target.value, 10); updateSimulator(); });
-  document.getElementById('sim-anim-btn').addEventListener('click', (e) => {
-    simState.running = !simState.running;
-    e.target.textContent = simState.running ? 'Pause' : 'Play';
-  });
+  document.getElementById('sim-anim-btn').addEventListener('click', (e) => { simState.running = !simState.running; e.target.textContent = simState.running ? 'Pause' : 'Play'; });
   document.querySelectorAll('#mesh-pills .seg-btn').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('#mesh-pills .seg-btn').forEach((x) => x.classList.remove('active'));
     b.classList.add('active'); simState.mesh = b.dataset.mesh; updateSimulator();
@@ -1011,6 +1187,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('tea-ep').addEventListener('input', (e) => { pilotState.ep = parseFloat(e.target.value); updatePilotAndTEA(); });
   document.getElementById('tea-h2p').addEventListener('input', (e) => { pilotState.h2p = parseFloat(e.target.value); updatePilotAndTEA(); });
   document.getElementById('tea-cf').addEventListener('input', (e) => { pilotState.cf = parseFloat(e.target.value); updatePilotAndTEA(); });
+  initBreakevenScrub();
   initBenchmarkHover();
 
   document.querySelectorAll('#si-filter-pills .seg-btn').forEach((b) => b.addEventListener('click', () => {
@@ -1031,11 +1208,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const copyBtn = document.getElementById('copy-bib-btn');
   copyBtn.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(document.getElementById('bibtex-text').textContent);
-      copyBtn.textContent = 'Copied';
-      setTimeout(() => (copyBtn.textContent = 'Copy'), 1500);
-    } catch { copyBtn.textContent = 'Copy'; }
+    try { await navigator.clipboard.writeText(document.getElementById('bibtex-text').textContent); copyBtn.textContent = 'Copied'; setTimeout(() => (copyBtn.textContent = 'Copy'), 1500); }
+    catch { copyBtn.textContent = 'Copy'; }
   });
 
   renderFigure(1);
@@ -1044,6 +1218,7 @@ document.addEventListener('DOMContentLoaded', () => {
   requestAnimationFrame(drawReactorFrame);
   updateOperatingWindow();
   initRidge();
+  initRadar();
   updatePilotAndTEA();
   renderSIGrid('all');
   renderTableS10();
