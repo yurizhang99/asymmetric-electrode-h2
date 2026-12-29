@@ -4,23 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Asymmetric Electrode Strategy for Chloride-Rich Wastewater Electrolysis</title>
-  <meta name="description" content="Project page for 'Asymmetric Electrode Strategy Enables Efficient Hydrogen Evolution and Organic Mineralization in Chloride-Rich Wastewater Electrolysis: Mechanistic Insights and Pilot-Scale Validation'." />
+  <meta name="description" content="Interactive research companion for 'Asymmetric Electrode Strategy Enables Efficient Hydrogen Evolution and Organic Mineralization in Chloride-Rich Wastewater Electrolysis: Mechanistic Insights and Pilot-Scale Validation'." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- Minimal Top Bar -->
+  <!-- Top Bar -->
   <nav class="top-bar">
     <div class="top-bar-inner">
+      <a href="#top" class="brand-mark">Ti/Ti<sub>4</sub>O<sub>7</sub>|SS Asymmetric Electrolysis</a>
       <div class="top-links">
-        <a href="#top" data-i18n="nav_top">Home</a>
-        <a href="#abstract" data-i18n="nav_abs">Abstract</a>
-        <a href="#figures" data-i18n="nav_fig">Main Figures</a>
-        <a href="#highlights" data-i18n="nav_hl">Key Results</a>
+        <a href="#mechanism" data-i18n="nav_sim">Mechanism</a>
+        <a href="#figures" data-i18n="nav_fig">Figures</a>
+        <a href="#operating-window" data-i18n="nav_mv">Operating Window</a>
+        <a href="#pilot" data-i18n="nav_pilot">Pilot &amp; TEA</a>
         <a href="#supplementary" data-i18n="nav_si">Supplementary</a>
-        <a href="#bibtex" data-i18n="nav_bib">BibTeX</a>
+        <a href="#methods" data-i18n="nav_meth">Methods</a>
       </div>
-      <div class="lang-switch" role="group" aria-label="Language">
+      <div class="lang-toggle" role="group" aria-label="Language">
         <button id="btn-en" class="active" type="button">EN</button>
         <span>/</span>
         <button id="btn-zh" type="button">中文</button>
@@ -28,225 +29,530 @@
     </div>
   </nav>
 
-  <!-- Classic Nerfies Centered Title Block -->
-  <header id="top" class="hero">
-    <div class="wrap">
-      <h1>Asymmetric Electrode Strategy Enables Efficient Hydrogen Evolution and Organic Mineralization in Chloride-Rich Wastewater Electrolysis: Mechanistic Insights and Pilot-Scale Validation</h1>
-      <p class="authors">Y. Y., B. L., Y. H., Y. W., H. Z., T. Z., S. A. G., X. W., and J. T.*</p>
-      <p class="affil" data-i18n="affil">Manuscript Companion Page · Interactive High-Resolution Figure &amp; Data Viewer</p>
+  <!-- Distill Editorial Hero -->
+  <header id="top" class="article-hero">
+    <div class="hero-inner">
+      <div class="kicker" data-i18n="kicker">Interactive Research Companion</div>
+      <h1>Asymmetric Electrode Strategy Enables Efficient Hydrogen Evolution and Organic Mineralization in Chloride-Rich Wastewater Electrolysis</h1>
+      <p class="hero-lead" data-i18n="hero_lead">
+        Mechanistic insights and 100 h, 2 kW pilot-scale validation showing how macroscopic anode-to-cathode asymmetry (S<sub>a/c</sub> &approx; 2) and 3D stainless-steel mesh cathodes decouple anodic organic mineralization from cathodic OCl<sup>&minus;</sup> competition in real saline brines.
+      </p>
 
-      <div class="pub-links">
-        <a href="#figures" class="pub-btn" data-i18n="b_fig">Figures (1–6)</a>
-        <a href="#supplementary" class="pub-btn" data-i18n="b_si">Supplementary (SI)</a>
-        <a href="#tables" class="pub-btn" data-i18n="b_tbl">Data Tables</a>
-        <a href="#bibtex" class="pub-btn outline" data-i18n="b_bib">BibTeX</a>
-        <a href="https://github.com/yl990901-cmyk/asymmetric-electrode-h2" target="_blank" rel="noopener" class="pub-btn outline">GitHub</a>
+      <div class="byline-grid">
+        <div class="byline-col">
+          <h3 data-i18n="by_authors">Authors</h3>
+          <p>Y. Y., B. L., Y. H., Y. W., H. Z., T. Z., S. A. G., X. W., and J. T.*</p>
+        </div>
+        <div class="byline-col">
+          <h3 data-i18n="by_scope">System &amp; Validation</h3>
+          <p>Ti/Ti<sub>4</sub>O<sub>7</sub> | 10-mesh 2205 SS · 8 L / 2 kW pilot · Qinghai oilfield produced water (100 h)</p>
+        </div>
+        <div class="byline-col">
+          <h3 data-i18n="by_nav">Quick Access</h3>
+          <div class="byline-links">
+            <a href="#mechanism" data-i18n="ql_sim">Interactive Model</a>
+            <a href="#figures" data-i18n="ql_fig">Figures 1–6</a>
+            <a href="#supplementary" data-i18n="ql_si">SI Figures &amp; Tables</a>
+            <a href="#methods" data-i18n="ql_bib">BibTeX</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="headline-stats">
+        <div class="stat-cell accent">
+          <div class="stat-num">95.55% / 90.23%</div>
+          <div class="stat-lbl" data-i18n="k1_l">Pilot FE<sub>HER</sub></div>
+          <div class="stat-note" data-i18n="k1_s">10 &amp; 50 mA cm<sup>&minus;2</sup> across 100 h</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">95.70–99.17%</div>
+          <div class="stat-lbl" data-i18n="k2_l">TOC Mineralization</div>
+          <div class="stat-note" data-i18n="k2_s">Conditioned real oilfield brine</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">15.81 kWh kg<sup>&minus;1</sup></div>
+          <div class="stat-lbl" data-i18n="k3_l">Net Electricity</div>
+          <div class="stat-note" data-i18n="k3_s">After H<sub>2</sub> credit (per kg TOC)</div>
+        </div>
+        <div class="stat-cell teal">
+          <div class="stat-num">&minus;5.30 to &minus;6.03</div>
+          <div class="stat-lbl" data-i18n="k4_l">Net Cost (RMB kg<sup>&minus;1</sup> TOC)</div>
+          <div class="stat-note" data-i18n="k4_s">Net profit under surplus RE (H<sub>2</sub> credit &gt; power)</div>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Teaser Figure (Fig. 1) -->
-  <div class="teaser">
-    <div class="wrap">
-      <div class="teaser-img-wrap" id="teaser-img-wrap" title="Click to view full resolution">
-        <img src="assets/figures/fig1.png" alt="Fig. 1 — Spatially Asymmetric Divided Ti/Ti4O7|SS Electrolyzer" />
-      </div>
-      <p class="teaser-cap">
-        <strong>Fig. 1 | Spatially asymmetric divided Ti/Ti<sub>4</sub>O<sub>7</sub>|SS electrolyzer.</strong>
-        Instead of excluding Cl<sup>&minus;</sup> with fragile membranes or specialized catalysts, macroscopic anode-to-cathode asymmetry (S<sub>a/c</sub> &approx; 2) with a 10-mesh 3D stainless-steel cathode restricts cathodic OCl<sup>&minus;</sup> accessibility while retaining bulk salinity for low ohmic resistance and deep organic mineralization. Scaled to an 8 L, 2 kW pilot unit treating conditioned Qinghai oilfield produced water over 100 h, the system sustains 95.55% (10 mA cm<sup>&minus;2</sup>) and 90.23% (50 mA cm<sup>&minus;2</sup>) FE<sub>HER</sub> alongside 95.70%–99.17% TOC removal.
-      </p>
-    </div>
-  </div>
+  <!-- Two-Track Distill Article Body -->
+  <div class="article-shell">
+    <aside class="toc-rail" aria-label="Contents">
+      <div class="toc-title" data-i18n="toc_h">Contents</div>
+      <ul class="toc-list" id="toc-list">
+        <li><a href="#abstract" class="active" data-i18n="toc_abs">Abstract</a></li>
+        <li><a href="#mechanism" data-i18n="toc_sim">1. Asymmetric Mechanism</a></li>
+        <li><a href="#figures" data-i18n="toc_fig">2. Main Figures (1–6)</a></li>
+        <li><a href="#operating-window" data-i18n="toc_mv">3. Operating Window</a></li>
+        <li><a href="#pilot" data-i18n="toc_pilot">4. 2 kW Pilot &amp; TEA</a></li>
+        <li><a href="#supplementary" data-i18n="toc_si">5. Supplementary (SI)</a></li>
+        <li><a href="#methods" data-i18n="toc_meth">Methods &amp; Citation</a></li>
+      </ul>
+    </aside>
 
-  <!-- Abstract -->
-  <section id="abstract">
-    <div class="wrap narrow">
-      <h2 data-i18n="h_abs">Abstract</h2>
-      <div class="abstract-text">
-        <p>
-          Scaling green H<sub>2</sub> production faces a sharp tension between feedwater quality and efficiency, as chloride-rich wastewaters generate reactive chlorine species (RCS) that migrate to the cathode and erode hydrogen Faradaic efficiency (FE<sub>HER</sub>). Existing membrane-exclusion and catalyst-selectivity strategies struggle to scale in complex, fouling-prone real brines.
+    <main class="article-main">
+
+      <!-- Abstract -->
+      <section id="abstract" class="art-section">
+        <div class="prose">
+          <h2 data-i18n="abs_h">Abstract</h2>
+          <p>
+            Scaling green H<sub>2</sub> production faces a sharp tension between feedwater quality and efficiency, as chloride-rich wastewaters generate reactive chlorine species (RCS) that migrate to the cathode and erode hydrogen Faradaic efficiency (FE<sub>HER</sub>). Existing membrane-exclusion and catalyst-selectivity strategies struggle to scale in complex, fouling-prone real brines.
+          </p>
+          <p>
+            Here, we establish an electrochemical mass-transport balance in a spatially asymmetric divided Ti/Ti<sub>4</sub>O<sub>7</sub>|stainless-steel (SS) reactor, using macroscopic geometry to restrict cathodic OCl<sup>&minus;</sup> delivery while containing ohmic loss. Near an anode-to-cathode area ratio of 2 with a 10-mesh SS cathode, the cell achieves 94.59% total organic carbon (TOC) removal at 3.76 V in saline phenol wastewater (80 &deg;C). Scaled to an 8 L, 2 kW pilot unit treating conditioned Qinghai oilfield produced water over 100 h, it sustains 95.55% (10 mA cm<sup>&minus;2</sup>) and 90.23% (50 mA cm<sup>&minus;2</sup>) FE<sub>HER</sub> with 95.70%–99.17% TOC removal, cutting net electricity demand to 15.81 kWh kg<sup>&minus;1</sup> TOC and enabling net-negative-cost, low-carbon H<sub>2</sub> production under surplus renewable power.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 1: Interactive Mechanism (Smooth Presets + Synchronized HiDPI COMSOL Curves) -->
+      <section id="mechanism" class="art-section">
+        <h2 data-i18n="sim_h">1. Geometric Transport–Ohmic Balance</h2>
+        <p class="sec-lead" data-i18n="sim_p">
+          Retaining Cl<sup>&minus;</sup> in the anolyte preserves low ohmic resistance and drives indirect organic mineralization, while tuning macroscopic electrode asymmetry (S<sub>a/c</sub>) and 3D mesh architecture governs cathodic OCl<sup>&minus;</sup> accessibility. Click a regime preset below, drag any parameter, or scrub directly across the COMSOL trade-off plot (Figs. 4–5).
         </p>
-        <p>
-          Here, we establish an electrochemical mass-transport balance in a spatially asymmetric divided Ti/Ti<sub>4</sub>O<sub>7</sub>|stainless-steel (SS) reactor, using macroscopic geometry to restrict cathodic OCl<sup>&minus;</sup> delivery while containing ohmic loss. Near an anode-to-cathode area ratio of 2 with a 10-mesh SS cathode, the cell achieves 94.59% total organic carbon (TOC) removal at 3.76 V in saline phenol wastewater (80 &deg;C). Scaled to an 8 L, 2 kW pilot unit treating conditioned Qinghai oilfield produced water over 100 h, it sustains 95.55% (10 mA cm<sup>&minus;2</sup>) and 90.23% (50 mA cm<sup>&minus;2</sup>) FE<sub>HER</sub> with 95.70%–99.17% TOC removal, cutting net electricity demand to 15.81 kWh kg<sup>&minus;1</sup> TOC and enabling net-negative-cost, low-carbon H<sub>2</sub> production under surplus renewable power.
+
+        <div class="interactive-plate">
+          <div class="preset-row">
+            <span data-i18n="preset_lbl">Regime presets:</span>
+            <button class="preset-chip" data-preset="low" type="button">Low S<sub>a/c</sub> = 0.75 (Plate)</button>
+            <button class="preset-chip" data-preset="opt" type="button">Optimal S<sub>a/c</sub> = 2.0 (10-Mesh)</button>
+            <button class="preset-chip" data-preset="high" type="button">Excessive S<sub>a/c</sub> = 3.0 (Plate)</button>
+            <button class="preset-chip" data-preset="fine" type="button">Confined 20-Mesh (S<sub>a/c</sub> = 2.0)</button>
+          </div>
+
+          <div class="band-controls">
+            <div>
+              <div class="ctrl-head">
+                <span data-i18n="c_sac">Area ratio (S<sub>a/c</sub>)</span>
+                <span class="ctrl-val" id="sac-val">2.00</span>
+              </div>
+              <input id="sac-slider" type="range" min="0.75" max="3.00" step="0.05" value="2.00" />
+              <div class="ticks">
+                <span style="left: 0%;">0.75</span>
+                <span style="left: 11.1%;">1.0</span>
+                <span style="left: 33.3%;">1.5</span>
+                <span style="left: 55.6%; color: var(--navy); font-weight: 700;">2.0</span>
+                <span style="left: 100%;">3.0</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="ctrl-head">
+                <span data-i18n="c_j">Current density (j)</span>
+                <span class="ctrl-val" id="sim-j-val">50 mA cm<sup>&minus;2</sup></span>
+              </div>
+              <input id="sim-j-slider" type="range" min="10" max="100" step="5" value="50" />
+              <div class="ticks">
+                <span style="left: 0%;">10</span>
+                <span style="left: 44.4%;">50</span>
+                <span style="left: 100%;">100</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="ctrl-head"><span data-i18n="c_mesh">Cathode geometry</span></div>
+              <div class="seg" id="mesh-pills">
+                <button class="seg-btn" data-mesh="plate" type="button">Plate</button>
+                <button class="seg-btn" data-mesh="4" type="button">4-mesh</button>
+                <button class="seg-btn active" data-mesh="10" type="button">10-mesh</button>
+                <button class="seg-btn" data-mesh="20" type="button">20-mesh</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="ctrl-head"><span data-i18n="c_nacl">Salinity regime</span></div>
+              <div class="seg" id="salinity-pills">
+                <button class="seg-btn" data-nacl="low" type="button">0.25 M</button>
+                <button class="seg-btn active" data-nacl="high" type="button">1.0–2.0 M</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-split">
+            <div class="canvas-wrap">
+              <button class="corner-btn" id="sim-anim-btn" type="button">Pause</button>
+              <canvas id="reactor-canvas" style="width: 100%; aspect-ratio: 560 / 278;"></canvas>
+            </div>
+
+            <div>
+              <table class="readout-tbl">
+                <tbody>
+                  <tr><th data-i18n="m_fe">Simulated FE<sub>HER</sub></th><td id="val-fe">96.55%</td></tr>
+                  <tr><th data-i18n="m_rohm">Total resistance R<sub>ohm,total</sub></th><td id="val-rohm">0.261 &Omega;</td></tr>
+                  <tr><th data-i18n="m_rcath">Catholyte resistance R<sub>catholyte</sub></th><td id="val-rcath">0.158 &Omega;</td></tr>
+                  <tr><th data-i18n="m_efield">Peak electric field |E|</th><td id="val-efield">102 V m<sup>&minus;1</sup></td></tr>
+                </tbody>
+              </table>
+
+              <div class="canvas-wrap" style="padding: 0.45rem;">
+                <canvas id="tradeoff-canvas" style="width: 100%; aspect-ratio: 400 / 195; cursor: ew-resize;"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="plate-caption">
+            <strong id="regime-title"></strong> — <span id="regime-desc"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Main Figures -->
+      <section id="figures" class="art-section">
+        <h2 data-i18n="fig_h">2. Main Manuscript Figures</h2>
+        <p class="sec-lead" data-i18n="fig_p">
+          Inspect Figures 1–6 at full resolution. Toggle the 2.5&times; optical magnifier to read fine axis scales and spectra inline, click any figure for fullscreen zoom, or select individual panels below.
         </p>
-      </div>
-    </div>
-  </section>
 
-  <!-- Main Figures Explorer (Fig. 1 - Fig. 6) -->
-  <section id="figures">
-    <div class="wrap">
-      <h2 data-i18n="h_fig">Main Figures</h2>
-
-      <div class="fig-nav-row">
-        <div class="tabs" id="fig-tabs" role="tablist">
-          <button class="tab-btn active" data-fig="1" type="button">Fig. 1</button>
-          <button class="tab-btn" data-fig="2" type="button">Fig. 2</button>
-          <button class="tab-btn" data-fig="3" type="button">Fig. 3</button>
-          <button class="tab-btn" data-fig="4" type="button">Fig. 4</button>
-          <button class="tab-btn" data-fig="5" type="button">Fig. 5</button>
-          <button class="tab-btn" data-fig="6" type="button">Fig. 6</button>
-        </div>
-        <div class="fig-tools">
-          <button class="mini-btn" id="loupe-toggle" type="button">2.5&times; Magnifier: Off</button>
-          <button class="mini-btn" id="open-lb-btn" type="button" data-i18n="b_full">Fullscreen</button>
-        </div>
-      </div>
-
-      <div class="fig-stage" id="fig-stage" title="Click to open fullscreen zoom">
-        <img id="fig-img" src="assets/figures/fig1.png" alt="Figure 1" />
-        <div class="loupe-lens" id="loupe-lens"></div>
-      </div>
-
-      <div class="fig-desc-area">
-        <h3 id="fig-heading"></h3>
-        <p class="fig-caption" id="fig-caption"></p>
-
-        <div class="panel-row">
-          <span class="panel-lbl" data-i18n="panel_lbl">Panels:</span>
-          <div id="panel-pills" style="display: inline-flex; flex-wrap: wrap; gap: 0.35rem;"></div>
+        <div class="fig-bar">
+          <div class="tab-strip" id="fig-tabs" role="tablist">
+            <button class="tab-btn active" data-fig="1" type="button">Fig. 1</button>
+            <button class="tab-btn" data-fig="2" type="button">Fig. 2</button>
+            <button class="tab-btn" data-fig="3" type="button">Fig. 3</button>
+            <button class="tab-btn" data-fig="4" type="button">Fig. 4</button>
+            <button class="tab-btn" data-fig="5" type="button">Fig. 5</button>
+            <button class="tab-btn" data-fig="6" type="button">Fig. 6</button>
+          </div>
+          <div class="fig-actions">
+            <button class="seg-btn" id="loupe-toggle" type="button">2.5&times; Magnifier: Off</button>
+            <button class="seg-btn" id="open-lb-btn" type="button" data-i18n="btn_full">Fullscreen</button>
+          </div>
         </div>
 
-        <div class="panel-note">
-          <strong id="panel-title"></strong> — <span id="panel-desc"></span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Concise Key Results Walkthrough -->
-  <section id="highlights">
-    <div class="wrap narrow">
-      <h2 data-i18n="h_hl">Key Mechanistic &amp; Pilot Findings</h2>
-      <div class="finding-list">
-        <div class="finding-item">
-          <h3 data-i18n="f1_h">1. Corrosion-Resistant Ti/Ti<sub>4</sub>O<sub>7</sub>|2205 SS Platform (Fig. 2)</h3>
-          <p data-i18n="f1_p">
-            BDD passivates severely in phenol and metallic Ni corrodes rapidly into Ni<sub>3</sub>O<sub>2</sub>(OH)<sub>4</sub> in RCS-rich brine (Fig. S7). Among four stable pairs, Ti/Ti<sub>4</sub>O<sub>7</sub>|2205 SS achieves the highest synergy (FE<sub>HER</sub> = 96.64%, &kappa;<sub>H2</sub> = 6.70 mL min<sup>&minus;1</sup>, &eta;<sub>TOC</sub> = 68.15%) and sustains &gt;95% FE<sub>HER</sub> across five consecutive 12 h cycles (60 h).
-          </p>
+        <div class="fig-stage" id="fig-stage" title="Click for fullscreen zoom">
+          <img id="fig-img" src="assets/figures/fig1.png" alt="Figure 1" />
+          <div class="loupe-lens" id="loupe-lens"></div>
         </div>
 
-        <div class="finding-item">
-          <h3 data-i18n="f2_h">2. Operating Window &amp; Multivariate Decomposition (Fig. 3)</h3>
-          <p data-i18n="f2_p">
-            Across 69 run-level records (23 triplicated conditions), PCA captures 93.49% of variance (PC1 = 73.29% efficiency–selectivity axis; PC2 = 20.19% throughput–kinetics). Ridge regression (&alpha; = 2.69, R<sup>2</sup> = 0.9942) reveals opposing interactions: S<sub>a/c</sub> &times; Cl<sup>&minus;</sup> (+0.17) protects cathodic selectivity, whereas j &times; Cl<sup>&minus;</sup> (&minus;0.17) penalizes high-current operation in concentrated brines. At 2.0 M NaCl, 800 mg L<sup>&minus;1</sup> phenol, and 80 &deg;C, cell voltage drops to 3.76 V with 94.59% TOC removal.
-          </p>
+        <div class="fig-caption-block">
+          <h3 id="fig-heading"></h3>
+          <p class="fig-caption-text" id="fig-caption"></p>
+
+          <div class="panel-strip">
+            <span class="panel-strip-lbl" data-i18n="panel_lbl">Panel breakdown:</span>
+            <div id="panel-pills" class="seg" style="margin-top: 0;"></div>
+          </div>
+
+          <div class="panel-readout">
+            <strong id="panel-title"></strong> — <span id="panel-desc"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Operating Window, Linked Ridge + Interactive Electrode Radar -->
+      <section id="operating-window" class="art-section">
+        <h2 data-i18n="mv_h">3. Operating Window, Multivariate &amp; Electrode Screening</h2>
+        <p class="sec-lead" data-i18n="mv_p">
+          Principal component analysis across 69 run-level records captures 93.49% of total variance (PC1 = 73.29%, PC2 = 20.19%). Drag directly on the 2D contour surface, click Ridge drivers to animate their effect, or compare all four stable electrode pairs on the interactive radar chart (Figs. 2–3, Table S7).
+        </p>
+
+        <!-- Interactive 2D Contour Surface Plate -->
+        <div class="interactive-plate">
+          <div class="two-col">
+            <div>
+              <div class="sub-h" data-i18n="surf_h">Interactive PC1 Response Surface (Cl<sup>&minus;</sup> &times; Phenol, Fig. 3c)</div>
+              <div class="sub-p" data-i18n="surf_p">Click or drag directly on the contour map to probe salinity and organic loading.</div>
+              <div class="canvas-wrap" style="padding: 0.45rem;">
+                <canvas id="surface-canvas" style="width: 100%; aspect-ratio: 460 / 285; cursor: crosshair;"></canvas>
+              </div>
+            </div>
+
+            <div>
+              <div class="slider-stack">
+                <div>
+                  <div class="ctrl-head">
+                    <span>Initial Cl<sup>&minus;</sup> concentration</span>
+                    <span class="ctrl-val" id="ow-cl-val">2.00 mol L<sup>&minus;1</sup></span>
+                  </div>
+                  <input id="ow-cl" type="range" min="0.25" max="2.00" step="0.05" value="2.00" />
+                </div>
+                <div>
+                  <div class="ctrl-head">
+                    <span>Initial phenol concentration</span>
+                    <span class="ctrl-val" id="ow-ph-val">800 mg L<sup>&minus;1</sup></span>
+                  </div>
+                  <input id="ow-ph" type="range" min="50" max="800" step="25" value="800" />
+                </div>
+                <div>
+                  <div class="ctrl-head">
+                    <span>Operating temperature (T)</span>
+                    <span class="ctrl-val" id="ow-t-val">80 &deg;C</span>
+                  </div>
+                  <input id="ow-t" type="range" min="20" max="80" step="5" value="80" />
+                </div>
+                <div>
+                  <div class="ctrl-head">
+                    <span>Current density (j)</span>
+                    <span class="ctrl-val" id="ow-j-val">50 mA cm<sup>&minus;2</sup></span>
+                  </div>
+                  <input id="ow-j" type="range" min="30" max="100" step="5" value="50" />
+                </div>
+              </div>
+
+              <div class="mini-stats">
+                <div class="mini-stat"><div class="ms-l">Predicted PC1</div><div class="ms-v" id="ow-pc1">5.82</div></div>
+                <div class="mini-stat"><div class="ms-l">Est. Cell Voltage</div><div class="ms-v" id="ow-volt">3.76 V</div></div>
+                <div class="mini-stat"><div class="ms-l">Est. TOC Removal</div><div class="ms-v" id="ow-toc">94.6%</div></div>
+              </div>
+              <p class="footnote">
+                Descriptive interpolation anchored to the 69-run experimental design space (S<sub>a/c</sub> = 2.0, 10-mesh SS): 2.0 M Cl<sup>&minus;</sup>, 800 mg L<sup>&minus;1</sup> phenol shifts from 5.15 V / 79.6% TOC (20 &deg;C) to 3.76 V / 94.6% TOC (80 &deg;C).
+              </p>
+            </div>
+          </div>
         </div>
 
-        <div class="finding-item">
-          <h3 data-i18n="f3_h">3. Chlorine-Mediated Shift &amp; 3D COMSOL Transport–Ohmic Balance (Figs. 4–5)</h3>
-          <p data-i18n="f3_p">
-            DMPO EPR and ion chromatography show a transition from &bull;OH chemistry at 0.25 M NaCl to mobile OCl<sup>&minus;</sup> accumulation at 1.0 M NaCl that competes with HER. 3D COMSOL modeling resolves the geometric optimum: increasing S<sub>a/c</sub> from 0.75 to 3.0 suppresses cathodic OCl<sup>&minus;</sup> flux (preserving 94%–97% FE<sub>HER</sub> vs. 92.90%) while raising peak |E| (63.5 &rarr; 148 V m<sup>&minus;1</sup>) and catholyte resistance (0.11 &rarr; 0.26 &Omega;). Pairing S<sub>a/c</sub> &approx; 2 with an open 10-mesh SS cathode lowers R<sub>ohm,total</sub> (0.274 &rarr; 0.261 &Omega;) without expanding stagnant near-wire reduction zones.
-          </p>
+        <!-- Ridge Drivers + Interactive 6-Metric Electrode Radar (Table S7 / Fig. S5) -->
+        <div class="two-col" style="margin-top: 2.25rem;">
+          <div>
+            <div class="sub-h" data-i18n="ridge_h">Standardized Ridge Regression Drivers (Fig. 3d)</div>
+            <div class="sub-p" data-i18n="ridge_p">&alpha; = 2.69, in-sample R&sup2; = 0.9942. Click any driver to inspect its role and demonstrate its shift on the contour map above.</div>
+            <div class="ridge-list" id="ridge-list"></div>
+            <div class="ridge-explain" id="ridge-explain"></div>
+          </div>
+
+          <div>
+            <div class="sub-h" data-i18n="radar_h">Interactive Electrode Pair Radar (Table S7 · Fig. S5)</div>
+            <div class="sub-p" data-i18n="radar_p">Toggle electrode pairs on/off or hover vertices to compare exact 120 min performance across 6 normalized metrics.</div>
+            <div class="radar-legend" id="radar-legend"></div>
+            <div class="canvas-wrap" style="padding: 0.45rem;">
+              <canvas id="radar-canvas" style="width: 100%; aspect-ratio: 420 / 305;"></canvas>
+            </div>
+            <p class="footnote">Exact Table S7 values (0.25 M NaCl, 100 mg L<sup>&minus;1</sup> phenol, 120 min). Ti/Ti<sub>4</sub>O<sub>7</sub>|SS achieves the strongest synergy (FE<sub>HER</sub> = 96.64%, &kappa;<sub>H2</sub> = 6.70 mL min<sup>&minus;1</sup>, &eta;<sub>TOC</sub> = 68.15%).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Pilot-Scale & Live Break-Even TEA -->
+      <section id="pilot" class="art-section">
+        <h2 data-i18n="pilot_h">4. 8 L / 2 kW Pilot Validation &amp; Economic Sensitivity</h2>
+        <p class="sec-lead" data-i18n="pilot_p">
+          Validated over 100 h of repeated-batch electrolysis on conditioned Qinghai oilfield produced water (80 &deg;C, S<sub>a/c</sub> = 2.0, 10-mesh SS) within an electrolysis-only accounting boundary (Fig. 6).
+        </p>
+
+        <div class="scenario-bar">
+          <div class="scenario-group">
+            <span data-i18n="scen_j">Current density:</span>
+            <div class="seg" id="pilot-j-pills" style="margin-top: 0;">
+              <button class="seg-btn active" data-j="10" type="button">10 mA cm<sup>&minus;2</sup> (80 h)</button>
+              <button class="seg-btn" data-j="50" type="button">50 mA cm<sup>&minus;2</sup> (20 h)</button>
+            </div>
+          </div>
+          <div class="scenario-group">
+            <span data-i18n="scen_p">Scenario preset:</span>
+            <div class="seg" id="pilot-power-pills" style="margin-top: 0;">
+              <button class="seg-btn" data-power="grid" type="button">Grid electricity</button>
+              <button class="seg-btn active" data-power="re" type="button">Surplus renewable (RE)</button>
+            </div>
+          </div>
         </div>
 
-        <div class="finding-item">
-          <h3 data-i18n="f4_h">4. 100 h, 2 kW Pilot Validation on Real Oilfield Produced Water (Fig. 6)</h3>
-          <p data-i18n="f4_p">
-            In an 8 L, 2 kW containerized unit treating conditioned Qinghai oilfield produced water (~153 g L<sup>&minus;1</sup> Cl<sup>&minus;</sup>, 2,000 mg L<sup>&minus;1</sup> TOC) at 80 &deg;C, the stack maintains mean FE<sub>HER</sub> of 95.55% (10 mA cm<sup>&minus;2</sup>, 80 h) and 90.23% (50 mA cm<sup>&minus;2</sup>, 20 h) with 95.70%–99.17% TOC removal. Credited for recovered H<sub>2</sub>, net electricity demand drops to 15.81–24.32 kWh kg<sup>&minus;1</sup> TOC (vs. 55.83–321.27 kWh kg<sup>&minus;1</sup> in literature), achieving net-negative-cost H<sub>2</sub> production (&minus;5.30 to &minus;6.03 RMB kg<sup>&minus;1</sup> TOC; 0.10–0.17 kg CO<sub>2</sub> kg<sup>&minus;1</sup> TOC) under surplus renewable electricity.
-          </p>
+        <div class="table-scroll">
+          <table class="journal-table">
+            <thead>
+              <tr>
+                <th>Cell Voltage</th><th>Mean FE<sub>HER</sub></th><th>TOC Removal</th><th>EE<sub>total</sub></th><th>Net EC<sub>TOC</sub></th><th>Net Cost</th><th>Carbon Intensity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-best">
+                <td class="num" id="tea-volt">3.5–3.6 V</td>
+                <td class="num" id="tea-fe">95.55%</td>
+                <td class="num" id="tea-toc">95.70%</td>
+                <td class="num" id="tea-ee">84.64%</td>
+                <td class="num" id="tea-ec">15.81 kWh kg<sup>&minus;1</sup></td>
+                <td class="num" id="tea-cost">&minus;5.30 RMB kg<sup>&minus;1</sup></td>
+                <td class="num" id="tea-co2">0.10 kg CO<sub>2</sub> kg<sup>&minus;1</sup></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Supplementary Figures & Key Tables -->
-  <section id="supplementary">
-    <div class="wrap">
-      <h2 data-i18n="h_si">Supplementary Figures &amp; Tables</h2>
+        <div class="interactive-plate" style="margin-top: 1.75rem;">
+          <!-- Row 1: Two Synchronized Interactive Charts (Break-Even Curve + Literature Scatter) -->
+          <div class="tea-grid-2">
+            <div>
+              <div class="sub-h" data-i18n="be_h">Live Break-Even Cost Curve (Drag to Scrub Power Price)</div>
+              <div class="sub-p" data-i18n="be_p">Shaded zone marks net-negative-cost H<sub>2</sub> production where H<sub>2</sub> credit exceeds electricity cost.</div>
+              <div class="canvas-wrap" style="padding: 0.45rem;">
+                <canvas id="breakeven-canvas" style="width: 100%; aspect-ratio: 460 / 290; cursor: ew-resize;"></canvas>
+              </div>
+            </div>
 
-      <div class="si-filters" id="si-filter-pills">
-        <button class="mini-btn active" data-cat="all" type="button">All (12)</button>
-        <button class="mini-btn" data-cat="electrode" type="button">Electrode &amp; Integrity</button>
-        <button class="mini-btn" data-cat="mechanism" type="button">Pathways &amp; Stats</button>
-        <button class="mini-btn" data-cat="comsol" type="button">3D COMSOL</button>
-        <button class="mini-btn" data-cat="pilot" type="button">Pilot &amp; Real Brine</button>
-      </div>
+            <div>
+              <div class="sub-h" data-i18n="bench_h">Interactive Literature Benchmark (Fig. 6f, Table S10)</div>
+              <div class="sub-p" data-i18n="bench_p">Hover any marker for citation, wastewater matrix, electricity demand, and cost.</div>
+              <div class="canvas-wrap" style="padding: 0.45rem;">
+                <canvas id="bench-canvas" style="width: 100%; aspect-ratio: 460 / 290;"></canvas>
+              </div>
+            </div>
+          </div>
 
-      <div class="si-grid" id="si-grid"></div>
+          <!-- Row 2: Sensitivity Sliders Strip -->
+          <div class="band-controls" style="grid-template-columns: repeat(3, 1fr); margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); border-bottom: none; padding-bottom: 0; margin-bottom: 0;">
+            <div>
+              <div class="ctrl-head">
+                <span>Electricity price (Grid 0.50 / RE 0.00)</span>
+                <span class="ctrl-val" id="tea-ep-val">0.00 RMB kWh<sup>&minus;1</sup></span>
+              </div>
+              <input id="tea-ep" type="range" min="0.00" max="1.00" step="0.02" value="0.00" />
+            </div>
+            <div>
+              <div class="ctrl-head">
+                <span>H<sub>2</sub> credit price (Grey 10 / Green 20)</span>
+                <span class="ctrl-val" id="tea-h2p-val">20 RMB kg<sup>&minus;1</sup> H<sub>2</sub></span>
+              </div>
+              <input id="tea-h2p" type="range" min="5" max="45" step="1" value="20" />
+            </div>
+            <div>
+              <div class="ctrl-head">
+                <span>Emission factor (Grid 0.537 / RE 0.008)</span>
+                <span class="ctrl-val" id="tea-cf-val">0.008 kg CO<sub>2</sub> kWh<sup>&minus;1</sup></span>
+              </div>
+              <input id="tea-cf" type="range" min="0.008" max="0.800" step="0.004" value="0.008" />
+            </div>
+          </div>
 
-      <!-- Key Supplementary Data Tables -->
-      <div id="tables" class="table-block">
-        <div class="fig-nav-row" style="margin-bottom: 1.15rem;">
-          <div class="tabs" id="si-table-tabs">
+          <div class="plate-caption">
+            <strong>Exact SI Accounting:</strong> Calculated Net Cost = <strong id="tea-calc-cost">&minus;5.30 RMB kg<sup>&minus;1</sup> TOC</strong> · Break-even Electricity Price = <strong id="tea-breakeven">0.20 RMB kWh<sup>&minus;1</sup></strong> (at current H<sub>2</sub> credit).
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Supplementary Information -->
+      <section id="supplementary" class="art-section">
+        <h2 data-i18n="si_h">5. Selected Supplementary Information</h2>
+        <p class="sec-lead" data-i18n="si_p">
+          Curated supporting figures (Figs. S1–S37) and sortable quantitative tables (Tables S7, S9, S10) from the Electronic Supplementary Information. Click any figure for fullscreen inspection.
+        </p>
+
+        <div class="seg" id="si-filter-pills">
+          <button class="seg-btn active" data-cat="all" type="button">All (12)</button>
+          <button class="seg-btn" data-cat="electrode" type="button">Electrode &amp; Integrity</button>
+          <button class="seg-btn" data-cat="mechanism" type="button">Pathways &amp; Stats</button>
+          <button class="seg-btn" data-cat="comsol" type="button">3D COMSOL</button>
+          <button class="seg-btn" data-cat="pilot" type="button">Pilot &amp; Real Brine</button>
+        </div>
+
+        <div class="si-grid" id="si-grid"></div>
+
+        <div class="si-sub">
+          <div class="sub-h" data-i18n="si_tbl_title">Key Supplementary Data Tables</div>
+          <div class="sub-p" data-i18n="si_tbl_desc">Switch tabs to inspect Tables S7, S9, and S10 (click numeric headers in Table S10 to sort).</div>
+
+          <div class="tab-strip" id="si-table-tabs" style="border-bottom: 1px solid var(--rule); margin-bottom: 1.15rem;">
             <button class="tab-btn active" data-sitbl="s7" type="button">Table S7 · Electrode Pairs</button>
             <button class="tab-btn" data-sitbl="s9" type="button">Table S9 · Produced Water</button>
             <button class="tab-btn" data-sitbl="s10" type="button">Table S10 · Literature Benchmark</button>
           </div>
-        </div>
 
-        <div class="table-pane active" id="sitbl-s7">
-          <div class="table-scroll">
-            <table class="academic-table">
-              <thead>
-                <tr>
-                  <th>Electrode Pair</th><th>Voltage (V)</th><th>TOC<sub>2h</sub> (mg L<sup>&minus;1</sup>)</th><th>&eta;<sub>TOC</sub> (%)</th><th>&kappa;<sub>TOC</sub> (min<sup>&minus;1</sup>)</th><th>MCE (%)</th><th>V<sub>m</sub>(H<sub>2</sub>) (mL)</th><th>&kappa;<sub>H2</sub> (mL min<sup>&minus;1</sup>)</th><th>FE<sub>HER</sub> (%)</th><th>EC<sub>TOC</sub> (kWh g<sup>&minus;1</sup> TOC)</th><th>EE<sub>HER</sub> (%)</th><th>EE<sub>total</sub> (%)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>Ti/RuO<sub>2</sub>-IrO<sub>2</sub> | SS</td><td class="num">8.36</td><td class="num">29.87</td><td class="num">61.00</td><td class="num">0.0087</td><td class="num">5.33</td><td class="num">680.4</td><td class="num">5.94</td><td class="num">82.56</td><td class="num">1.40</td><td class="num">14.51</td><td class="num">15.23</td></tr>
-                <tr><td>Ti/RuO<sub>2</sub>-IrO<sub>2</sub> | Ti</td><td class="num">9.39</td><td class="num">29.67</td><td class="num">61.26</td><td class="num">0.0090</td><td class="num">5.39</td><td class="num">713.8</td><td class="num">5.68</td><td class="num">86.61</td><td class="num">1.57</td><td class="num">13.56</td><td class="num">14.20</td></tr>
-                <tr class="is-best"><td>Ti/Ti<sub>4</sub>O<sub>7</sub> | SS</td><td class="num">10.07</td><td class="num">23.75</td><td class="num">68.15</td><td class="num">0.0110</td><td class="num">6.01</td><td class="num">796.44</td><td class="num">6.70</td><td class="num">96.64</td><td class="num">1.50</td><td class="num">14.10</td><td class="num">14.78</td></tr>
-                <tr><td>Ti/Ti<sub>4</sub>O<sub>7</sub> | Ti</td><td class="num">14.11</td><td class="num">29.22</td><td class="num">61.85</td><td class="num">0.0092</td><td class="num">5.24</td><td class="num">784.7</td><td class="num">6.67</td><td class="num">95.21</td><td class="num">2.53</td><td class="num">9.98</td><td class="num">10.40</td></tr>
-              </tbody>
-            </table>
+          <div class="si-table-pane active" id="sitbl-s7">
+            <div class="table-scroll">
+              <table class="journal-table">
+                <thead>
+                  <tr>
+                    <th>Electrode Pair</th><th>Voltage (V)</th><th>TOC<sub>2h</sub> (mg L<sup>&minus;1</sup>)</th><th>&eta;<sub>TOC</sub> (%)</th><th>&kappa;<sub>TOC</sub> (min<sup>&minus;1</sup>)</th><th>MCE (%)</th><th>V<sub>m</sub>(H<sub>2</sub>) (mL)</th><th>&kappa;<sub>H2</sub> (mL min<sup>&minus;1</sup>)</th><th>FE<sub>HER</sub> (%)</th><th>EC<sub>TOC</sub> (kWh g<sup>&minus;1</sup> TOC)</th><th>EE<sub>HER</sub> (%)</th><th>EE<sub>total</sub> (%)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Ti/RuO<sub>2</sub>-IrO<sub>2</sub> | SS</td><td class="num">8.36</td><td class="num">29.87</td><td class="num">61.00</td><td class="num">0.0087</td><td class="num">5.33</td><td class="num">680.4</td><td class="num">5.94</td><td class="num">82.56</td><td class="num">1.40</td><td class="num">14.51</td><td class="num">15.23</td></tr>
+                  <tr><td>Ti/RuO<sub>2</sub>-IrO<sub>2</sub> | Ti</td><td class="num">9.39</td><td class="num">29.67</td><td class="num">61.26</td><td class="num">0.0090</td><td class="num">5.39</td><td class="num">713.8</td><td class="num">5.68</td><td class="num">86.61</td><td class="num">1.57</td><td class="num">13.56</td><td class="num">14.20</td></tr>
+                  <tr class="is-best"><td>Ti/Ti<sub>4</sub>O<sub>7</sub> | SS</td><td class="num">10.07</td><td class="num">23.75</td><td class="num">68.15</td><td class="num">0.0110</td><td class="num">6.01</td><td class="num">796.44</td><td class="num">6.70</td><td class="num">96.64</td><td class="num">1.50</td><td class="num">14.10</td><td class="num">14.78</td></tr>
+                  <tr><td>Ti/Ti<sub>4</sub>O<sub>7</sub> | Ti</td><td class="num">14.11</td><td class="num">29.22</td><td class="num">61.85</td><td class="num">0.0092</td><td class="num">5.24</td><td class="num">784.7</td><td class="num">6.67</td><td class="num">95.21</td><td class="num">2.53</td><td class="num">9.98</td><td class="num">10.40</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="footnote">Table S7. Mean of triplicate 120 min runs (0.25 mol L<sup>&minus;1</sup> NaCl, 100 mg L<sup>&minus;1</sup> phenol).</p>
           </div>
-          <p class="table-note">Table S7. Mean of triplicate 120 min electrolysis runs (0.25 mol L<sup>&minus;1</sup> NaCl, 100 mg L<sup>&minus;1</sup> phenol).</p>
-        </div>
 
-        <div class="table-pane" id="sitbl-s9">
-          <div class="table-scroll">
-            <table class="academic-table">
-              <thead>
-                <tr>
-                  <th>Sample (mg L<sup>&minus;1</sup>)</th><th>pH</th><th>Cl<sup>&minus;</sup></th><th>Br<sup>&minus;</sup></th><th>CO<sub>3</sub><sup>2&minus;</sup>+HCO<sub>3</sub><sup>&minus;</sup></th><th>SO<sub>4</sub><sup>2&minus;</sup></th><th>NO<sub>3</sub><sup>&minus;</sup></th><th>Na<sup>+</sup></th><th>K<sup>+</sup></th><th>Ba<sup>2+</sup></th><th>Sr<sup>2+</sup></th><th>Mg<sup>2+</sup></th><th>Ca<sup>2+</sup></th><th>TOC</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>Raw produced water</td><td class="num">8</td><td class="num">152,120</td><td class="num">366.4</td><td class="num">103.0</td><td class="num">3,375.6</td><td class="num">18.12</td><td class="num">64,127.5</td><td class="num">13,878.5</td><td class="num">5.87</td><td class="num">17.85</td><td class="num">973.0</td><td class="num">23,020</td><td class="num">2,000</td></tr>
-                <tr class="is-best"><td>Conditioned sample</td><td class="num">6</td><td class="num">153,000</td><td class="num">366.4</td><td class="num">0</td><td class="num">200.0</td><td class="num">17.15</td><td class="num">90,173.0</td><td class="num">13,878.5</td><td class="num">0</td><td class="num">0</td><td class="num">10.0</td><td class="num">25</td><td class="num">2,000</td></tr>
-              </tbody>
-            </table>
+          <div class="si-table-pane" id="sitbl-s9">
+            <div class="table-scroll">
+              <table class="journal-table">
+                <thead>
+                  <tr>
+                    <th>Sample (mg L<sup>&minus;1</sup>)</th><th>pH</th><th>Cl<sup>&minus;</sup></th><th>Br<sup>&minus;</sup></th><th>CO<sub>3</sub><sup>2&minus;</sup>+HCO<sub>3</sub><sup>&minus;</sup></th><th>SO<sub>4</sub><sup>2&minus;</sup></th><th>NO<sub>3</sub><sup>&minus;</sup></th><th>Na<sup>+</sup></th><th>K<sup>+</sup></th><th>Ba<sup>2+</sup></th><th>Sr<sup>2+</sup></th><th>Mg<sup>2+</sup></th><th>Ca<sup>2+</sup></th><th>TOC</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Raw produced water</td><td class="num">8</td><td class="num">152,120</td><td class="num">366.4</td><td class="num">103.0</td><td class="num">3,375.6</td><td class="num">18.12</td><td class="num">64,127.5</td><td class="num">13,878.5</td><td class="num">5.87</td><td class="num">17.85</td><td class="num">973.0</td><td class="num">23,020</td><td class="num">2,000</td></tr>
+                  <tr class="is-best"><td>Conditioned sample</td><td class="num">6</td><td class="num">153,000</td><td class="num">366.4</td><td class="num">0</td><td class="num">200.0</td><td class="num">17.15</td><td class="num">90,173.0</td><td class="num">13,878.5</td><td class="num">0</td><td class="num">0</td><td class="num">10.0</td><td class="num">25</td><td class="num">2,000</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="footnote">Table S9. Qinghai oilfield produced water before and after alkaline softening, settling/filtration, and pH readjustment.</p>
           </div>
-          <p class="table-note">Table S9. Qinghai oilfield produced water composition before and after alkaline softening, settling/filtration, and pH readjustment.</p>
-        </div>
 
-        <div class="table-pane" id="sitbl-s10">
-          <div class="table-scroll">
-            <table class="academic-table">
-              <thead>
-                <tr>
-                  <th>Source</th><th>Wastewater Type</th><th>Process / Route</th><th>j (mA cm<sup>&minus;2</sup>)</th><th>Electricity (kWh kg<sup>&minus;1</sup> TOC)</th><th>Grid Cost (RMB kg<sup>&minus;1</sup> TOC)</th><th>Grid Carbon (kg CO<sub>2</sub> kg<sup>&minus;1</sup> TOC)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>Ukundimana et al. (2018)</td><td>UF landfill leachate</td><td>BDD-EO</td><td class="num">6</td><td class="num">61.41</td><td class="num">30.71</td><td class="num">32.95</td></tr>
-                <tr><td>Ukundimana et al. (2018)</td><td>UF landfill leachate</td><td>BDD-EO</td><td class="num">12</td><td class="num">106.90</td><td class="num">53.45</td><td class="num">57.36</td></tr>
-                <tr><td>Ukundimana et al. (2018)</td><td>UF landfill leachate</td><td>BDD-EO</td><td class="num">36</td><td class="num">321.27</td><td class="num">160.64</td><td class="num">172.43</td></tr>
-                <tr><td>Faria et al. (2021)</td><td>Model organic wastewater</td><td>EO (MC+CC, MTP)</td><td class="num">30</td><td class="num">72 &plusmn; 6</td><td class="num">36.0 &plusmn; 3.0</td><td class="num">38.64 &plusmn; 3.22</td></tr>
-                <tr><td>Faria et al. (2021)</td><td>Model organic wastewater</td><td>EO (CC, MTP)</td><td class="num">30</td><td class="num">168 &plusmn; 31</td><td class="num">84.0 &plusmn; 15.5</td><td class="num">90.15 &plusmn; 16.63</td></tr>
-                <tr><td>Li et al. (2022)</td><td>Landfill leachate</td><td>EC-MF</td><td class="num">20</td><td class="num">172.55</td><td class="num">86.28</td><td class="num">92.59</td></tr>
-                <tr><td>Verzola et al. (2022)</td><td>Model organic wastewater</td><td>BDD-EO (MC+CC)</td><td class="num">48</td><td class="num">73.10</td><td class="num">36.55</td><td class="num">39.23</td></tr>
-                <tr><td>Verzola et al. (2022)</td><td>Polyaniline wastewater</td><td>BDD-EO (MC+CC+TP)</td><td class="num">103</td><td class="num">166.00</td><td class="num">83.00</td><td class="num">89.10</td></tr>
-                <tr><td>Melis et al. (2024)</td><td>Tar-containing wastewater</td><td>Treatment–H<sub>2</sub> coupled</td><td class="num">16</td><td class="num">55.83</td><td class="num">27.92</td><td class="num">29.96</td></tr>
-                <tr><td>Melis et al. (2024)</td><td>Tar-containing wastewater</td><td>Treatment–H<sub>2</sub> coupled</td><td class="num">160</td><td class="num">102.83</td><td class="num">51.42</td><td class="num">55.18</td></tr>
-                <tr class="is-best"><td>This work (Ti/Ti<sub>4</sub>O<sub>7</sub>|SS)</td><td>Conditioned oilfield brine</td><td>Asymmetric H<sub>2</sub>-coupled</td><td class="num">10</td><td class="num">15.81*</td><td class="num">10.47*</td><td class="num">6.13*</td></tr>
-                <tr class="is-best"><td>This work (Ti/Ti<sub>4</sub>O<sub>7</sub>|SS)</td><td>Conditioned oilfield brine</td><td>Asymmetric H<sub>2</sub>-coupled</td><td class="num">50</td><td class="num">24.32*</td><td class="num">15.08*</td><td class="num">10.38*</td></tr>
-              </tbody>
-            </table>
+          <div class="si-table-pane" id="sitbl-s10">
+            <div class="table-scroll">
+              <table class="journal-table" id="table-s10">
+                <thead>
+                  <tr>
+                    <th>Source</th><th>Wastewater Type</th><th>Process / Route</th>
+                    <th class="sortable-th" data-sort="j">j (mA cm<sup>&minus;2</sup>) &#8597;</th>
+                    <th class="sortable-th" data-sort="ec">Electricity (kWh kg<sup>&minus;1</sup> TOC) &#8597;</th>
+                    <th class="sortable-th" data-sort="cost">Grid Cost (RMB kg<sup>&minus;1</sup> TOC) &#8597;</th>
+                    <th class="sortable-th" data-sort="co2">Grid Carbon (kg CO<sub>2</sub> kg<sup>&minus;1</sup> TOC) &#8597;</th>
+                  </tr>
+                </thead>
+                <tbody id="s10-tbody"></tbody>
+              </table>
+            </div>
+            <p class="footnote">Table S10. Click numeric column headers to sort. *Pilot cycle means after H<sub>2</sub> credit within an electrolysis-only boundary.</p>
           </div>
-          <p class="table-note">Table S10. Electrolysis-only system boundary comparison. *Pilot cycle means after H<sub>2</sub> credit; under surplus renewable electricity, net costs reach &minus;5.30 to &minus;6.03 RMB kg<sup>&minus;1</sup> TOC and carbon intensity drops to 0.10–0.17 kg CO<sub>2</sub> kg<sup>&minus;1</sup> TOC.</p>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- BibTeX & Acknowledgements -->
-  <section id="bibtex">
-    <div class="wrap narrow">
-      <h2 data-i18n="h_bib">BibTeX</h2>
-      <div class="bibtex-box">
-        <button class="copy-btn" id="copy-bib-btn" type="button">Copy</button>
+        <details class="si-details">
+          <summary data-i18n="si_tables_h">Complete Index of Supplementary Tables (Tables S1–S10)</summary>
+          <ul class="si-table-index">
+            <li><strong>Table S1</strong> Chemical composition of 2205 duplex SS plate (wt.%)</li>
+            <li><strong>Table S2</strong> Chemical composition of 2205 duplex SS mesh (wt.%)</li>
+            <li><strong>Table S3</strong> EDS surface composition of 2205 SS cathode before electrolysis</li>
+            <li><strong>Table S4</strong> EDS surface composition of 2205 SS cathode after 5 cycles (60 h)</li>
+            <li><strong>Table S5</strong> EDS surface composition of Ti/Ti<sub>4</sub>O<sub>7</sub> anode before electrolysis</li>
+            <li><strong>Table S6</strong> EDS surface composition of Ti/Ti<sub>4</sub>O<sub>7</sub> anode after 5 cycles (60 h)</li>
+            <li><strong>Table S7</strong> Performance metrics across electrode combinations (triplicate means)</li>
+            <li><strong>Table S8</strong> Performance metrics across 23 operating &amp; geometric conditions</li>
+            <li><strong>Table S9</strong> Conditioned Qinghai oilfield produced water composition &amp; pilot data</li>
+            <li><strong>Table S10</strong> Literature benchmark: electricity, cost, and carbon intensity</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- Section 6: Methods & Citation -->
+      <section id="methods" class="art-section">
+        <h2 data-i18n="meth_h">Methods &amp; Citation</h2>
+
+        <div class="two-col" style="margin-top: 1.25rem;">
+          <div class="methods-list">
+            <details open>
+              <summary>1. Materials, Electrodes &amp; Geometry</summary>
+              <p>Anodes: Ti/RuO<sub>2</sub>-IrO<sub>2</sub>, Ti/Ti<sub>4</sub>O<sub>7</sub> (conductive SnO<sub>2</sub>-Sb interlayer), and BDD. Cathodes: Ti, Ni, and 2205 duplex SS (4.85 wt.% Ni). Anode area was fixed at 18 cm<sup>2</sup> while cathode area was varied for S<sub>a/c</sub> = 0.75, 1.0, 1.5, 2.0, and 3.0 across flat-plate and 4-, 10-, and 20-mesh 2205 SS.</p>
+            </details>
+            <details>
+              <summary>2. Benchtop &amp; 8 L / 2 kW Pilot Operation</summary>
+              <p>Lab electrolysis used a divided 100 mL square cell with a Nafion 117 membrane (10 mm gap, 15 mL min<sup>&minus;1</sup> bottom-to-top recirculation) in triplicate. Pilot validation used an 8 L, 2 kW containerized unit (Ti/Ti<sub>4</sub>O<sub>7</sub>|10-mesh SS, S<sub>a/c</sub> = 2.0, 80 &deg;C) treating conditioned Qinghai oilfield produced water over 100 h: ten 8 h cycles at 10 mA cm<sup>&minus;2</sup> and ten 2 h cycles at 50 mA cm<sup>&minus;2</sup>.</p>
+            </details>
+            <details>
+              <summary>3. Analytical Methods (EPR, IC, LC-MS, SEM/XRD)</summary>
+              <p>TOC was used instead of COD to avoid chloride interference. DMPO spin-trapping EPR tracked oxidant transitions; ion chromatography quantified Cl<sup>&minus;</sup>, OCl<sup>&minus;</sup>, ClO<sub>3</sub><sup>&minus;</sup>, and ClO<sub>4</sub><sup>&minus;</sup>; LC-MS and GC-MS profiled organic intermediates; SEM/EDS and XRD characterized electrode integrity.</p>
+            </details>
+            <details>
+              <summary>4. Multivariate Modeling &amp; 3D COMSOL</summary>
+              <p>Python PCA and Ridge regression analyzed 69 run-level records (23 conditions &times; 3 replicates; five-fold CV &alpha; = 2.69, R<sup>2</sup> = 0.9942). 3D COMSOL Multiphysics 6.1 coupled Laminar Flow, Electric Currents, and Transport of Diluted Species across the Nafion 117 cell and shared 200 mL reservoir with explicit 4-, 10-, and 20-mesh wire lattices.</p>
+            </details>
+          </div>
+
+          <div>
+            <div class="sub-h">BibTeX</div>
+            <div class="bibtex-box">
+              <button class="copy-btn" id="copy-bib-btn" type="button">Copy</button>
 <pre id="bibtex-text">@article{asymmetric_electrode_2026,
   title   = {Asymmetric Electrode Strategy Enables Efficient Hydrogen
              Evolution and Organic Mineralization in Chloride-Rich
@@ -257,21 +563,26 @@
   year    = {2026},
   note    = {Manuscript under review}
 }</pre>
-      </div>
-      <p class="table-note" style="margin-top: 1.25rem;">
-        <strong>Data availability:</strong> All data supporting this article are included as part of the Electronic Supplementary Information (Figs. S1–S37, Tables S1–S10).<br />
-        <strong>Acknowledgements:</strong> Supported by the National Key R&amp;D Program of China (No. 2025YFE0212900), National Natural Science Foundation of China (No. 52571104), Natural Science Foundation of Sichuan Province (No. 2026NSFSCLH0002), and Sichuan Science and Technology Program (No. 2026YFHZ0403).
-      </p>
-    </div>
-  </section>
+            </div>
+            <p class="footnote" style="margin-top: 1rem;">
+              <strong>Data availability:</strong> All supporting data are included in the Electronic Supplementary Information (Figs. S1–S37, Tables S1–S10).<br />
+              <strong>Funding:</strong> National Key R&amp;D Program of China (2025YFE0212900), NSFC (52571104), NSF of Sichuan Province (2026NSFSCLH0002), Sichuan Science &amp; Technology Program (2026YFHZ0403).
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
 
   <footer>
-    <div class="wrap">
-      Project page template adapted from minimalist academic research pages (Nerfies style).
+    <div class="footer-inner">
+      <span>Asymmetric Electrode Strategy — Interactive Research Companion</span>
+      <span>Hosted on GitHub Pages</span>
     </div>
   </footer>
 
-  <!-- Full-Screen Lightbox -->
+  <!-- Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Figure viewer">
     <div class="lightbox-bar">
       <span id="lightbox-title">Figure</span>
@@ -286,6 +597,8 @@
       <img id="lb-img" src="" alt="Zoomed figure" />
     </div>
   </div>
+
+  <div class="chart-tooltip" id="chart-tooltip"></div>
 
   <script src="app.js"></script>
 </body>
